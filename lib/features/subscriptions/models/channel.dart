@@ -86,13 +86,22 @@ class Channel {
     required int? id,
     required String? image,
   }) {
-    final Color seed = ChannelColors.seedOf(context, id: id, image: image);
+    return schemeFrom(
+      context,
+      ChannelColors.seedOf(context, id: id, image: image),
+    );
+  }
+
+  static ColorScheme schemeFrom(BuildContext context, Color seed) {
     final Brightness brightness = Theme.of(context).brightness;
 
     return _schemes[(seed, brightness)] ??= ColorScheme.fromSeed(
       seedColor: seed,
       brightness: brightness,
-      dynamicSchemeVariant: .content,
+      // gray until real color comes
+      dynamicSchemeVariant: seed == ChannelColors.fallback
+          ? .monochrome
+          : .content,
     );
   }
 

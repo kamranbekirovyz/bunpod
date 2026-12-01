@@ -10,6 +10,10 @@ import 'package:motor/motor.dart';
 const double _kCoverSize = 168;
 const double _kSubscribeHeight = 58;
 
+// cover and colors fade together
+final Motion _kColorMotion = const MaterialSpringMotion.standardEffectsSlow()
+    .copyWith(stiffness: 250);
+
 class ChannelPage extends StatefulWidget {
   const ChannelPage({super.key, this.id, this.appleId, this.preview});
 
@@ -25,6 +29,7 @@ class _ChannelPageState extends State<ChannelPage> {
   late final ChannelCubit _channelCubit;
   late final ChannelEpisodesCubit _episodesCubit;
   late final ChannelFollowCubit _followCubit;
+  late final ChannelSeedCubit _seedCubit;
 
   bool _entered = false;
 
@@ -34,6 +39,9 @@ class _ChannelPageState extends State<ChannelPage> {
     _channelCubit = ChannelCubit();
     _episodesCubit = ChannelEpisodesCubit();
     _followCubit = ChannelFollowCubit();
+    _seedCubit = ChannelSeedCubit()
+      ..use(locator<ChannelColorsCubit>().state[widget.id])
+      ..load(widget.preview?.image);
     _load();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -46,6 +54,7 @@ class _ChannelPageState extends State<ChannelPage> {
     _channelCubit.close();
     _episodesCubit.close();
     _followCubit.close();
+    _seedCubit.close();
     super.dispose();
   }
 
@@ -54,12 +63,26 @@ class _ChannelPageState extends State<ChannelPage> {
 
     final Channel? channel = _channelCubit.state;
     final int? id = channel?.id;
-    if (channel == null || id == null) return;
+    if (!mounted || channel == null || id == null) return;
+
+    _seedCubit
+      ..use(locator<ChannelColorsCubit>().state[id])
+      ..load(channel.image);
+    _saveSeed();
 
     await Future.wait([
       _followCubit.load(id: id),
       _episodesCubit.load(channel: channel),
     ]);
+  }
+
+  void _saveSeed() {
+    final int? id = _channelCubit.state?.id;
+    final Color? seed = _seedCubit.state.data;
+
+    if (id != null && seed != null) {
+      locator<ChannelColorsCubit>().save(id, seed);
+    }
   }
 
   void _toggleFollow() {
@@ -83,15 +106,45 @@ class _ChannelPageState extends State<ChannelPage> {
             locator<SubscriptionsCubit>().load();
           },
           builder: (context, follow) {
-            return _ChannelView(
-              channel: channel,
-              preview: widget.preview,
-              fallbackId: widget.id,
-              subscribed: follow?.subscribed,
-              entered: _entered,
-              episodesCubit: _episodesCubit,
-              onRefresh: _load,
-              onSubscribe: _toggleFollow,
+            return BlocConsumer<ChannelSeedCubit, ViewState<Color>>(
+              bloc: _seedCubit,
+              listener: (context, seed) {
+                _saveSeed();
+              },
+              builder: (context, seed) {
+                final ColorScheme gray = Channel.schemeFrom(
+                  context,
+                  ChannelColors.fallback,
+                );
+                final ColorScheme color = Channel.schemeFrom(
+                  context,
+                  seed.data ?? ChannelColors.fallback,
+                );
+
+                return SingleMotionBuilder(
+                  motion: _kColorMotion,
+                  value: seed.isReady ? 1.0 : 0.0,
+                  active: !MediaQuery.disableAnimationsOf(context),
+                  builder: (context, t, _) {
+                    return _ChannelView(
+                      channel: channel,
+                      preview: widget.preview,
+                      scheme: ColorScheme.lerp(
+                        gray,
+                        color,
+                        t.clamp(0.0, 1.0),
+                      ),
+                      // failed one still shows colored cover
+                      grayCover: !seed.isReady && !seed.isFailed,
+                      subscribed: follow?.subscribed,
+                      entered: _entered,
+                      episodesCubit: _episodesCubit,
+                      onRefresh: _load,
+                      onSubscribe: _toggleFollow,
+                    );
+                  },
+                );
+              },
             );
           },
         );
@@ -104,7 +157,8 @@ class _ChannelView extends StatelessWidget {
   const _ChannelView({
     required this.channel,
     required this.preview,
-    required this.fallbackId,
+    required this.scheme,
+    required this.grayCover,
     required this.subscribed,
     required this.entered,
     required this.episodesCubit,
@@ -114,7 +168,8 @@ class _ChannelView extends StatelessWidget {
 
   final Channel? channel;
   final ChannelPreview? preview;
-  final int? fallbackId;
+  final ColorScheme scheme;
+  final bool grayCover;
   final bool? subscribed;
   final bool entered;
   final ChannelEpisodesCubit episodesCubit;
@@ -123,11 +178,9 @@ class _ChannelView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final int? id = channel?.id ?? fallbackId;
-    final String image = channel?.image ?? preview?.image ?? '';
-    final ColorScheme cs = id == null
-        ? Theme.of(context).colorScheme
-        : Channel.schemeOf(context, id: id, image: image);
+    // preview first, or cover changes after load
+    final String image = preview?.image ?? channel?.image ?? '';
+    final ColorScheme cs = scheme;
     final TextTheme tt = Theme.of(context).textTheme;
 
     final String title = channel?.title ?? preview?.title ?? '';
@@ -191,6 +244,7 @@ class _ChannelView extends StatelessWidget {
                   author: author,
                   image: image,
                   scheme: cs,
+                  grayCover: grayCover,
                   topPad: topPad,
                   minExtentValue: minExtent,
                   maxExtentValue: maxExtent,
@@ -282,6 +336,7 @@ class _ChannelHeaderDelegate extends SliverPersistentHeaderDelegate {
     required this.author,
     required this.image,
     required this.scheme,
+    required this.grayCover,
     required this.topPad,
     required this.minExtentValue,
     required this.maxExtentValue,
@@ -294,6 +349,7 @@ class _ChannelHeaderDelegate extends SliverPersistentHeaderDelegate {
   final String author;
   final String image;
   final ColorScheme scheme;
+  final bool grayCover;
   final double topPad;
   final double minExtentValue;
   final double maxExtentValue;
@@ -399,7 +455,11 @@ class _ChannelHeaderDelegate extends SliverPersistentHeaderDelegate {
             child: SizedBox(
               width: _kCoverSize,
               height: _kCoverSize,
-              child: _Cover(image: image, scheme: cs),
+              child: GrayscaleFade(
+                gray: grayCover,
+                motion: _kColorMotion,
+                child: _Cover(image: image, scheme: cs),
+              ),
             ),
           ),
         ),
@@ -450,6 +510,7 @@ class _ChannelHeaderDelegate extends SliverPersistentHeaderDelegate {
         old.author != author ||
         old.image != image ||
         old.scheme != scheme ||
+        old.grayCover != grayCover ||
         old.topPad != topPad ||
         old.minExtentValue != minExtentValue ||
         old.maxExtentValue != maxExtentValue ||

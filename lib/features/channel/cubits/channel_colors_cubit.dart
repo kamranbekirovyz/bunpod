@@ -16,14 +16,27 @@ class ChannelColorsCubit extends Cubit<Map<int, Color>> {
     _extract(id, image);
   }
 
+  Future<void> save(int id, Color seed) async {
+    if (state[id] == seed) return;
+
+    final Map<int, Color> seeds = {
+      ...state,
+      id: seed,
+    };
+
+    emit(seeds);
+
+    await locator<PreferencesLocalData>().cacheChannelSeeds(seeds);
+  }
+
   Future<void> _extract(int id, String image) async {
     try {
       final Color seed = await seedColorFromImage(image);
-      final Map<int, Color> seeds = {...state, id: seed};
 
-      emit(seeds);
+      // channel page may have saved it first
+      if (state.containsKey(id)) return;
 
-      await locator<PreferencesLocalData>().cacheChannelSeeds(seeds);
+      await save(id, seed);
     } catch (error) {
       // The channel keeps the fallback color and gets another try next launch.
       logarte.log('channel $id color failed: $error');

@@ -10,7 +10,7 @@ class ChannelColors extends StatelessWidget {
   final Widget child;
 
   /// Shown until a channel's cover color is ready.
-  static const Color fallback = Color(0xFF7D6D5E);
+  static const Color fallback = Color(0xFF777777);
 
   static Color seedOf(
     BuildContext context, {
