@@ -92,6 +92,9 @@ flutter_launcher_icons:
   ios: true
   image_path: assets/app-icon.png
   remove_alpha_ios: true
+  adaptive_icon_background: "#FEE086"
+  adaptive_icon_foreground: assets/icon-foreground.png
+  adaptive_icon_monochrome: assets/icon-monochrome.png
 
 flutter:
   uses-material-design: true
