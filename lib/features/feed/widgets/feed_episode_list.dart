@@ -1,5 +1,4 @@
 import 'package:bunpod/bunpod.dart';
-import 'package:expressive_loading_indicator/expressive_loading_indicator.dart';
 import 'package:material_ui/material_ui.dart';
 
 class FeedEpisodeList extends StatelessWidget {
@@ -26,7 +25,7 @@ class FeedEpisodeList extends StatelessWidget {
           child: SizedBox(height: topPadding),
         ),
         if (feed == null)
-          const _FeedLoading()
+          const FeedSkeleton()
         else ...[
           for (final (int i, FeedDateGroup group) in feed.groups.indexed)
             FeedDateGroupSliver(
@@ -40,20 +39,6 @@ class FeedEpisodeList extends StatelessWidget {
           ),
         ],
       ],
-    );
-  }
-}
-
-class _FeedLoading extends StatelessWidget {
-  const _FeedLoading();
-
-  @override
-  Widget build(BuildContext context) {
-    return SliverFillRemaining(
-      hasScrollBody: false,
-      child: Center(
-        child: LoadingIndicator(),
-      ),
     );
   }
 }

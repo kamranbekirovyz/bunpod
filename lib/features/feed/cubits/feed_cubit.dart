@@ -119,6 +119,9 @@ class FeedCubit extends Cubit<Map<int?, Feed>> {
   }
 
   Future<void> _fetch(bool force) async {
+    // nothing followed yet, or feed looks empty after
+    if (_channels?.isEmpty ?? true) return;
+
     setSyncing(true);
     try {
       await locator<FeedSync>().syncAll(_channels ?? const [], force: force);

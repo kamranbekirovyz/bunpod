@@ -18,7 +18,18 @@ class FeedNowPlaying extends StatelessWidget {
       builder: (context, playing) {
         final Episode? shown = playing ?? suggested;
 
-        if (shown == null) return const SizedBox.shrink();
+        if (shown == null) {
+          final bool loading = locator<FeedCubit>().state[null] == null;
+
+          if (!loading) return const SizedBox.shrink();
+
+          return const ShimmerScope(
+            child: ShimmerPlaceholder(
+              width: double.infinity,
+              height: FeedNowPlayingCard.height,
+            ),
+          );
+        }
 
         return EpisodeProgressBuilder(
           episode: shown,
