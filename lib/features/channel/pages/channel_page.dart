@@ -313,6 +313,7 @@ class _ChannelView extends StatelessWidget {
                           group: group,
                           first: i == 0,
                           fromChannel: true,
+                          coverSource: .episode,
                         ),
                       if (episodes.loadingMore)
                         SliverToBoxAdapter(

@@ -1,0 +1,1 @@
+enum EpisodeCoverSource { channel, episode }

@@ -11,10 +11,12 @@ class FeedEpisodeCard extends StatelessWidget {
     super.key,
     required this.episode,
     this.fromChannel = false,
+    this.coverSource = .channel,
   });
 
   final Episode episode;
   final bool fromChannel;
+  final EpisodeCoverSource coverSource;
 
   @override
   Widget build(BuildContext context) {
@@ -30,6 +32,10 @@ class FeedEpisodeCard extends StatelessWidget {
             return _EpisodeCard(
               episode: episode,
               playing: playing,
+              image: switch (coverSource) {
+                .channel => episode.cover,
+                .episode => episode.image ?? episode.cover,
+              },
               onTap: () {
                 Navigator.of(context).push(
                   MaterialPageRoute<void>(
@@ -54,11 +60,13 @@ class _EpisodeCard extends StatefulWidget {
   const _EpisodeCard({
     required this.episode,
     required this.playing,
+    required this.image,
     required this.onTap,
   });
 
   final Episode episode;
   final bool playing;
+  final String image;
   final VoidCallback onTap;
 
   @override
@@ -240,7 +248,7 @@ class _EpisodeCardState extends State<_EpisodeCard>
               child: SizedBox(
                 width: 56,
                 height: 56,
-                child: _Cover(episode: episode, scheme: cs),
+                child: _Cover(image: widget.image, scheme: cs),
               ),
             ),
           ),
@@ -421,14 +429,15 @@ class _FillClipper extends CustomClipper<Rect> {
 }
 
 class _Cover extends StatelessWidget {
-  const _Cover({required this.episode, required this.scheme});
-  final Episode episode;
+  const _Cover({required this.image, required this.scheme});
+  final String image;
   final ColorScheme scheme;
 
   @override
   Widget build(BuildContext context) {
     return SmoothImage(
-      url: episode.cover,
+      url: image,
+      width: 56,
       placeholderColor: scheme.primaryContainer,
       placeholderChild: Icon(
         Icons.podcasts_rounded,

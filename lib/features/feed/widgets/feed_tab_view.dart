@@ -46,6 +46,7 @@ class FeedTabView extends StatelessWidget {
                   controller: header.scrollFor(i),
                   topPadding: header.headerMax,
                   feed: state[channel?.id],
+                  coverSource: channel == null ? .channel : .episode,
                 ),
             ],
           );

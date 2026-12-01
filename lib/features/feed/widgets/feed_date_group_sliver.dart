@@ -8,12 +8,14 @@ class FeedDateGroupSliver extends StatelessWidget {
     required this.first,
     this.arrivals = const {},
     this.fromChannel = false,
+    this.coverSource = .channel,
   });
 
   final FeedDateGroup group;
   final bool first;
   final Map<String, int> arrivals;
   final bool fromChannel;
+  final EpisodeCoverSource coverSource;
 
   @override
   Widget build(BuildContext context) {
@@ -51,6 +53,7 @@ class FeedDateGroupSliver extends StatelessWidget {
                   child: FeedEpisodeCard(
                     episode: episode,
                     fromChannel: fromChannel,
+                    coverSource: coverSource,
                   ),
                 ),
               );

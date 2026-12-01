@@ -7,12 +7,14 @@ class FeedEpisodeList extends StatelessWidget {
     required this.feed,
     required this.controller,
     required this.topPadding,
+    required this.coverSource,
   });
 
   final Feed? feed;
   final ScrollController controller;
 
   final double topPadding;
+  final EpisodeCoverSource coverSource;
 
   @override
   Widget build(BuildContext context) {
@@ -32,6 +34,7 @@ class FeedEpisodeList extends StatelessWidget {
               key: ValueKey<String>(group.label),
               group: group,
               arrivals: feed.arrivals,
+              coverSource: coverSource,
               first: i == 0,
             ),
           SliverToBoxAdapter(
