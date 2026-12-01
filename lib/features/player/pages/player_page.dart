@@ -74,11 +74,15 @@ class _PlayerPageState extends State<PlayerPage> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    (episode.channel?.title ?? '').toUpperCase(),
-                    style: tt.labelMedium?.copyWith(
-                      color: cs.onSurfaceVariant,
-                      fontWeight: FontWeight.w700,
+                  Flexible(
+                    child: Text(
+                      (episode.channel?.title ?? '').toUpperCase(),
+                      maxLines: 1,
+                      overflow: .ellipsis,
+                      style: tt.labelMedium?.copyWith(
+                        color: cs.onSurfaceVariant,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
                   4.gap,
@@ -91,17 +95,16 @@ class _PlayerPageState extends State<PlayerPage> {
               ),
             ),
             12.gap,
-            Padding(
-              padding: const EdgeInsets.only(right: 56),
-              child: Text(
-                episode.title ?? '',
-                style: tt.headlineLarge?.copyWith(
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(right: 56),
+                child: PlayerTitle(
+                  title: episode.title ?? '',
                   color: cs.primary,
-                  fontWeight: FontWeight.w800,
                 ),
               ),
             ),
-            const Spacer(),
+            24.gap,
             EpisodeProgressBuilder(
               episode: episode,
               builder: (context, episode) {
