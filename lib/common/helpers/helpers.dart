@@ -9,3 +9,4 @@ export 'haptics_helper.dart';
 export 'contact_support.dart';
 export 'rss_parser.dart';
 export 'map_with_limit.dart';
+export 'feed_decoder.dart';

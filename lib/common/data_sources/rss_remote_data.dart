@@ -25,13 +25,13 @@ class RssRemoteData {
   }) async {
     final CancelToken cancelToken = CancelToken();
 
-    final Response<String> response =
+    final Response<List<int>> response =
         await RssEndpoints.feed(
           url,
           etag: etag,
           lastModified: lastModified,
-        ).send<String>(
-          responseType: .plain,
+        ).send<List<int>>(
+          responseType: .bytes,
           cancelToken: cancelToken,
           onReceiveProgress: (received, _) {
             if (maxBytes != null && received > maxBytes) cancelToken.cancel();
@@ -44,7 +44,10 @@ class RssRemoteData {
     if (response.statusCode == 304) return null;
 
     return RssBody(
-      xml: response.data ?? '',
+      xml: FeedDecoder.decode(
+        response.data ?? const [],
+        contentType: response.headers.value('content-type'),
+      ),
       etag: response.headers.value('etag'),
       lastModified: response.headers.value('last-modified'),
     );
