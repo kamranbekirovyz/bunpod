@@ -92,9 +92,6 @@ class _BodyState extends State<_Body> {
             ),
             _ => OpmlImportIdleView(
               onPick: _cubit.pickAndImport,
-              onTest: () {
-                _cubit.import(opmlTestFile);
-              },
             ),
           },
         );
