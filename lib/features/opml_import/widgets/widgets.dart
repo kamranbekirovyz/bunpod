@@ -1,7 +1,8 @@
-export 'opml_cover_cluster.dart';
+export 'opml_arrived_name.dart';
+export 'opml_cover_deck.dart';
 export 'opml_cover_stack.dart';
+export 'opml_deck_cover.dart';
 export 'opml_failure_row.dart';
-export 'opml_flying_cover.dart';
 export 'opml_import_failed_view.dart';
 export 'opml_import_hero.dart';
 export 'opml_import_idle_view.dart';

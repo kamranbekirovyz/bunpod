@@ -10,9 +10,6 @@ class OpmlImportCubit extends Cubit<ViewState<OpmlImport>> {
   static const int _maxFeeds = 500;
   static const int _concurrency = 4;
 
-  // last cover needs time to land
-  static const Duration _landing = Duration(milliseconds: 900);
-
   OpmlImport? get _import {
     return state.data;
   }
@@ -60,10 +57,14 @@ class OpmlImportCubit extends Cubit<ViewState<OpmlImport>> {
 
   Future<void> _move(List<OpmlFeed> feeds) async {
     await mapWithLimit(feeds, _concurrency, _moveOne);
-    await Future<void>.delayed(_landing);
 
+    // otherwise finishes after last cover lands
+    if (_import?.arrived.isEmpty ?? false) finish();
+  }
+
+  void finish() {
     final OpmlImport? import = _import;
-    if (isClosed || import == null) return;
+    if (isClosed || import == null || !import.moving) return;
 
     // counts only, links may be secret
     logarte.log(

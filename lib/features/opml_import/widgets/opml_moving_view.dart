@@ -3,9 +3,14 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
 class OpmlMovingView extends StatelessWidget {
-  const OpmlMovingView({super.key, required this.import});
+  const OpmlMovingView({
+    super.key,
+    required this.import,
+    required this.onSettled,
+  });
 
   final OpmlImport import;
+  final VoidCallback onSettled;
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +22,11 @@ class OpmlMovingView extends StatelessWidget {
       child: Column(
         children: [
           Expanded(
-            child: OpmlCoverCluster(channels: import.arrived),
+            child: OpmlCoverDeck(
+              channels: import.arrived,
+              complete: import.done == import.total,
+              onSettled: onSettled,
+            ),
           ),
           32.gap,
           Text(

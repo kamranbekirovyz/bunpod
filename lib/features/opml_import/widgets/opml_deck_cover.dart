@@ -1,54 +1,58 @@
+import 'dart:math' as math;
+
 import 'package:bunpod/bunpod.dart';
 import 'package:expressive_shapes/expressive_shapes.dart';
 import 'package:material_ui/material_ui.dart'
     hide MaterialShapes, MaterialShapeBorder, RoundedPolygon, CornerRounding;
 import 'package:motor/motor.dart';
 
-class OpmlFlyingCover extends StatelessWidget {
-  const OpmlFlyingCover({
+class OpmlDeckCover extends StatelessWidget {
+  const OpmlDeckCover({
     super.key,
     required this.channel,
-    required this.index,
-    required this.spot,
+    required this.size,
+    required this.depth,
+    required this.side,
   });
 
   final Channel channel;
-  final int index;
-  final Offset spot;
+  final double size;
+  final int depth;
+  final int side;
 
-  static const double size = 88;
-  static const double _border = 3;
-  static const double _fall = 420;
+  static const double maxSize = 240;
+  static const double _border = 5;
 
-  static final List<MaterialShapeBorder> _shapes = [
-    MaterialShapeBorder(shape: MaterialShapes.clover4Leaf),
-    MaterialShapeBorder(shape: MaterialShapes.cookie7Sided),
-    MaterialShapeBorder(shape: MaterialShapes.square),
-    MaterialShapeBorder(shape: MaterialShapes.cookie9Sided),
-    MaterialShapeBorder(shape: MaterialShapes.circle),
-  ];
+  static final MaterialShapeBorder _shape = MaterialShapeBorder(
+    shape: ShapeValues.cover,
+  );
 
   @override
   Widget build(BuildContext context) {
     final ColorScheme cs = Theme.of(context).colorScheme;
     final bool reduceMotion = MediaQuery.disableAnimationsOf(context);
-    final MaterialShapeBorder shape = _shapes[index % _shapes.length];
-    final int side = index.isEven ? 1 : -1;
 
     return SingleMotionBuilder(
-      motion: const MaterialSpringMotion.expressiveSpatialSlow(),
-      from: reduceMotion ? 1 : 0,
-      value: 1,
+      motion: const MaterialSpringMotion.expressiveSpatialDefault(),
+      // starts below the deck
+      from: reduceMotion ? depth.toDouble() : -1,
+      value: depth.toDouble(),
       active: !reduceMotion,
       builder: (context, t, child) {
+        final double below = math.max(0, -t);
+        final double behind = math.max(0, t);
+
         return Transform.translate(
-          // jumps in from below
-          offset: spot + Offset(side * 80 * (1 - t), _fall * (1 - t)),
+          offset: Offset(side * size * 0.16 * behind, size * 1.8 * below),
           child: Transform.rotate(
-            angle: side * 1.2 * (1 - t),
-            child: Opacity(
-              opacity: (t * 2).clamp(0.0, 1.0),
-              child: child,
+            angle: side * (0.1 * behind + 0.2 * below),
+            child: Transform.scale(
+              scale: math.max(0, 1 - 0.1 * behind),
+              child: Opacity(
+                // last ones fade away
+                opacity: (3.5 - behind).clamp(0.0, 1.0),
+                child: child,
+              ),
             ),
           ),
         );
@@ -59,16 +63,17 @@ class OpmlFlyingCover extends StatelessWidget {
         padding: const .all(_border),
         decoration: ShapeDecoration(
           color: cs.surface,
-          shape: shape,
+          shape: _shape,
         ),
         child: ClipPath(
-          clipper: ShapeBorderClipper(shape: shape),
+          clipper: ShapeBorderClipper(shape: _shape),
           child: SmoothImage(
             url: channel.image ?? '',
-            width: size,
+            width: maxSize,
             placeholderColor: cs.secondaryContainer,
             errorChild: Icon(
               Icons.podcasts_rounded,
+              size: size * 0.3,
               color: cs.onSecondaryContainer,
             ),
           ),

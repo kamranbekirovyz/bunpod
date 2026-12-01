@@ -61,12 +61,7 @@ class _BodyState extends State<_Body> {
 
   void _onStateChanged(BuildContext context, ViewState<OpmlImport> state) {
     final OpmlImport? import = state.data;
-    if (import == null) return;
-
-    if (import.moving) {
-      if (import.arrived.isNotEmpty) HapticsHelper.selection();
-      return;
-    }
+    if (import == null || import.moving) return;
 
     import.arrived.isEmpty ? HapticsHelper.error() : HapticsHelper.success();
     locator<SubscriptionsCubit>().load();
@@ -85,6 +80,7 @@ class _BodyState extends State<_Body> {
           child: switch (state) {
             ViewReady() when import != null && import.moving => OpmlMovingView(
               import: import,
+              onSettled: _cubit.finish,
             ),
             ViewReady() when import != null => OpmlImportReadyView(
               result: import,
