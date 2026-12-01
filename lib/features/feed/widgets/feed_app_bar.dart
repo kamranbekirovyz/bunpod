@@ -41,7 +41,13 @@ class FeedAppBar extends StatelessWidget implements PreferredSizeWidget {
               clipBehavior: Clip.antiAlias,
               child: InkWell(
                 onTap: () {
-                  ExplorePage.show(context);
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) {
+                        return const ExplorePage();
+                      },
+                    ),
+                  );
                 },
                 child: SizedBox(
                   width: 40,
