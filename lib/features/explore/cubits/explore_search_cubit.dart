@@ -50,6 +50,12 @@ class ExploreSearchCubit extends Cubit<ExploreSearch> {
       return;
     }
 
+    // link may be secret, so it is not searched
+    if (FeedLink.isLink(query)) {
+      yield (query: query, results: const [], loading: false);
+      return;
+    }
+
     yield (query: query, results: const [], loading: true);
 
     final List<ChannelPreview> results =

@@ -9,7 +9,12 @@ class ExploreLinkButton extends StatelessWidget {
     return IconButton(
       tooltip: 'Add by link',
       onPressed: () {
-        ComingSoon.show(context);
+        // or keyboard comes back
+        FocusManager.instance.primaryFocus?.unfocus();
+
+        Navigator.of(context).push(
+          const AddLinkPage().asAdaptiveSheetRoute<void>(),
+        );
       },
       icon: const Icon(Icons.add_link_rounded),
     );

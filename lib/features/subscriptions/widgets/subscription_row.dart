@@ -38,6 +38,7 @@ class _SubscriptionRowState extends State<SubscriptionRow> {
         builder: (_) {
           return ChannelPage(
             id: widget.channel.id,
+            channel: widget.channel,
             preview: ChannelPreview.fromChannel(widget.channel),
           );
         },

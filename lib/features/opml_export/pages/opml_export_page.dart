@@ -7,13 +7,17 @@ class OpmlExportPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final List<Channel>? channels = locator<SubscriptionsCubit>().state;
+    // links may be secret, so they stay here
+    final List<Channel> channels = [
+      for (final Channel channel in locator<SubscriptionsCubit>().state ?? [])
+        if (!channel.addedByLink) channel,
+    ];
 
     return Scaffold(
       appBar: AppBar(
         leading: const StyledBackButton(),
       ),
-      body: channels == null || channels.isEmpty
+      body: channels.isEmpty
           ? const _NoSubscriptions()
           : _Body(
               channels: channels,

@@ -30,6 +30,7 @@ Future<void> setupLocator() async {
   locator.registerSingleton<PlaybackLocalData>(const PlaybackLocalData());
 
   locator.registerSingleton<FeedSync>(FeedSync());
+  locator.registerSingleton<FeedLinkFetcher>(const FeedLinkFetcher());
   locator.registerSingleton<OpmlImporter>(const OpmlImporter());
   locator.registerSingleton<LegacySubscriptionsMigration>(
     const LegacySubscriptionsMigration(),

@@ -76,8 +76,11 @@ class FeedSync {
         '${timer.elapsedMilliseconds} ms',
       );
     } catch (error) {
+      // error may have the link in it, and link may be secret
+      final Object reason = channel.addedByLink ? error.runtimeType : error;
+
       logarte.log(
-        '❌ ${channel.title} · failed · ${timer.elapsedMilliseconds} ms · $error',
+        '❌ ${channel.title} · failed · ${timer.elapsedMilliseconds} ms · $reason',
       );
     }
   }

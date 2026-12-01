@@ -82,6 +82,7 @@ class _Tabs extends StatelessWidget {
           builder: (_) {
             return ChannelPage(
               id: channel.id,
+              channel: channel,
               preview: ChannelPreview.fromChannel(channel),
             );
           },

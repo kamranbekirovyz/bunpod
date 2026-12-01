@@ -15,11 +15,18 @@ final Motion _kColorMotion = const MaterialSpringMotion.standardEffectsSlow()
     .copyWith(stiffness: 250);
 
 class ChannelPage extends StatefulWidget {
-  const ChannelPage({super.key, this.id, this.appleId, this.preview});
+  const ChannelPage({
+    super.key,
+    this.id,
+    this.appleId,
+    this.preview,
+    this.channel,
+  });
 
   final int? id;
   final int? appleId;
   final ChannelPreview? preview;
+  final Channel? channel;
 
   @override
   State<ChannelPage> createState() => _ChannelPageState();
@@ -59,7 +66,11 @@ class _ChannelPageState extends State<ChannelPage> {
   }
 
   Future<void> _load() async {
-    await _channelCubit.load(id: widget.id, appleId: widget.appleId);
+    await _channelCubit.load(
+      id: widget.id,
+      appleId: widget.appleId,
+      known: widget.channel,
+    );
 
     final Channel? channel = _channelCubit.state;
     final int? id = channel?.id;

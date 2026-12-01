@@ -21,7 +21,10 @@ class RssRemoteData {
     String url, {
     String? etag,
     String? lastModified,
+    int? maxBytes,
   }) async {
+    final CancelToken cancelToken = CancelToken();
+
     final Response<String> response =
         await RssEndpoints.feed(
           url,
@@ -29,6 +32,10 @@ class RssRemoteData {
           lastModified: lastModified,
         ).send<String>(
           responseType: .plain,
+          cancelToken: cancelToken,
+          onReceiveProgress: (received, _) {
+            if (maxBytes != null && received > maxBytes) cancelToken.cancel();
+          },
           validateStatus: (int? status) {
             return status == 200 || status == 304;
           },

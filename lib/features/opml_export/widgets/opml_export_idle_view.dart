@@ -30,7 +30,8 @@ class OpmlExportIdleView extends StatelessWidget {
           OpmlImportHero(
             title: 'Your shows are yours',
             message:
-                'They’ll fit right into any podcast app. No hard feelings.',
+                'They’ll fit right into any podcast app. No hard feelings. '
+                'Shows you added by link stay here.',
           ),
           64.gap,
           ExpressiveActionButton(

@@ -44,8 +44,15 @@ class RequestLogInterceptor extends Interceptor {
             _ => '📡',
           };
 
+    // feed path may have a secret in it
+    final String path = _known(uri) ? uri.path : '';
+
     logarte.log(
-      '$emoji ${options.method} ${uri.host}${uri.path} · $status · $ms ms',
+      '$emoji ${options.method} ${uri.host}$path · $status · $ms ms',
     );
+  }
+
+  bool _known(Uri uri) {
+    return uri.host == 'api.podcastindex.org' || uri.host == 'itunes.apple.com';
   }
 }

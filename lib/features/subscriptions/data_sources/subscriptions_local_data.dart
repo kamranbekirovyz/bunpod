@@ -48,6 +48,18 @@ class SubscriptionsLocalData {
     return row == null ? null : _channel(row);
   }
 
+  Future<Channel?> channelByFeedUrl(String feedUrl) async {
+    final Subscription? row =
+        await (database.select(database.subscriptions)
+              ..where((row) {
+                return row.feedUrl.equals(feedUrl);
+              })
+              ..limit(1))
+            .getSingleOrNull();
+
+    return row == null ? null : _channel(row);
+  }
+
   // Missing fields keep what Podcast Index gave at follow time.
   Future<void> updateFromFeed(String feedUrl, ParsedFeed parsed) {
     final DateTime? newest = parsed.episodes.firstOrNull?.publishedAt;

@@ -23,7 +23,7 @@ class RssParser {
   const RssParser._();
 
   static ParsedFeed parse(String xml) {
-    final XmlElement root = XmlDocument.parse(xml).rootElement;
+    final XmlElement root = XmlDocument.parse(xml.trim()).rootElement;
 
     return root.name.local == 'feed' ? _atom(root) : _rss(root);
   }

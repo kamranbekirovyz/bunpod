@@ -24,6 +24,12 @@ class Channel {
   final DateTime? lastEpisodeAt;
   final String? feedUrl;
 
+  bool get addedByLink {
+    final int? id = this.id;
+
+    return id != null && id < 0;
+  }
+
   factory Channel.fromJson(Map<String, dynamic> json) {
     return Channel(
       id: json['id'],

@@ -30,6 +30,7 @@ class _PlayerPageState extends State<PlayerPage> {
         builder: (_) {
           return ChannelPage(
             id: widget.episode.channelId,
+            channel: widget.episode.channel,
             preview: ChannelPreview.fromChannel(widget.episode.channel),
           );
         },

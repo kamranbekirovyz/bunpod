@@ -3,6 +3,7 @@ export 'features/welcome/welcome.dart';
 export 'features/onboarding/onboarding.dart';
 export 'features/feed/feed.dart';
 export 'features/explore/explore.dart';
+export 'features/add_link/add_link.dart';
 export 'features/player/player.dart';
 export 'features/channel/channel.dart';
 export 'features/subscriptions/subscriptions.dart';

@@ -2,7 +2,10 @@ import 'package:bunpod/bunpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ExploreSearchResults extends StatelessWidget {
-  const ExploreSearchResults({super.key, required this.search});
+  const ExploreSearchResults({
+    super.key,
+    required this.search,
+  });
 
   final ExploreSearch search;
 
@@ -13,6 +16,17 @@ class ExploreSearchResults extends StatelessWidget {
         hasScrollBody: false,
         child: Center(
           child: ExploreSearchIdle(),
+        ),
+      );
+    }
+
+    if (FeedLink.isLink(search.query)) {
+      return SliverPadding(
+        padding: const .all(16),
+        sliver: SliverToBoxAdapter(
+          child: ExploreLinkCard(
+            link: search.query,
+          ),
         ),
       );
     }
