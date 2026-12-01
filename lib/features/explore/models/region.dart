@@ -6,10 +6,12 @@ class Region {
   const Region({
     required this.code,
     required this.name,
+    required this.color,
   });
 
   final String code;
   final String name;
+  final Color color;
 
   // turns "us" into a flag
   String get flag {
@@ -22,7 +24,11 @@ class Region {
     );
   }
 
-  static const Region fallback = Region(code: 'us', name: 'United States');
+  static const Region fallback = Region(
+    code: 'us',
+    name: 'United States',
+    color: Color(0xFF3C3B6E),
+  );
 
   static Region get device {
     return of(PlatformDispatcher.instance.locale.countryCode) ?? fallback;

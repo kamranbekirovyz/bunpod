@@ -1,3 +1,5 @@
+import 'package:bunpod/bunpod.dart';
+import 'package:material_color_utilities/material_color_utilities.dart';
 import 'package:material_ui/material_ui.dart';
 
 class Category {
@@ -15,7 +17,7 @@ class Category {
     final ThemeData theme = Theme.of(context);
     final Color? seed = this.seed;
 
-    if (seed == null) return _ink(theme.colorScheme);
+    if (seed == null) return _ink(context);
 
     return _schemes[(seed, theme.brightness)] ??= ColorScheme.fromSeed(
       seedColor: seed,
@@ -23,21 +25,23 @@ class Category {
     );
   }
 
-  static ColorScheme _ink(ColorScheme cs) {
-    // black card is not visible in dark mode
-    if (cs.brightness == .dark) {
-      return cs.copyWith(
-        primaryContainer: cs.surfaceContainerHighest,
-        onPrimaryContainer: cs.onSurface,
-      );
-    }
+  static ColorScheme _ink(BuildContext context) {
+    final ColorScheme cs = Theme.of(context).colorScheme;
+    final bool dark = cs.brightness == .dark;
 
     return cs.copyWith(
-      primary: cs.inverseSurface,
-      onPrimary: cs.onInverseSurface,
-      primaryContainer: cs.inverseSurface,
-      onPrimaryContainer: cs.onInverseSurface,
+      primary: _tone(context, dark ? 80 : 40),
+      onPrimary: _tone(context, dark ? 20 : 100),
+      // dark mode needs lighter one, or card is not visible
+      primaryContainer: _tone(context, dark ? 26 : 20),
+      onPrimaryContainer: dark ? cs.onSurface : cs.onInverseSurface,
     );
+  }
+
+  static Color _tone(BuildContext context, double tone) {
+    final Hct ink = Hct.fromInt(RegionInk.of(context).toARGB32());
+
+    return Color(Hct.from(ink.hue, ink.chroma, tone).toInt());
   }
 
   static final Map<(Color, Brightness), ColorScheme> _schemes = {};

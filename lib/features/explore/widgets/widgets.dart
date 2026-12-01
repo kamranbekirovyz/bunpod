@@ -26,3 +26,4 @@ export 'explore_search_view.dart';
 export 'explore_see_all_button.dart';
 export 'explore_stack_cover.dart';
 export 'explore_subscribed_badge.dart';
+export 'region_ink.dart';
