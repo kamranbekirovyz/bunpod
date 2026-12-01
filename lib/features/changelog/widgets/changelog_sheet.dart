@@ -32,6 +32,9 @@ class ChangelogSheet extends StatelessWidget {
   static const Duration _firstRowDelay = Duration(milliseconds: 220);
   static const Duration _rowStagger = Duration(milliseconds: 70);
 
+  // list scrolls behind button and signature
+  static const double _footerHeight = 148;
+
   @override
   Widget build(BuildContext context) {
     final ColorScheme cs = Theme.of(context).colorScheme;
@@ -87,7 +90,7 @@ class ChangelogSheet extends StatelessWidget {
                     ),
                     12.gap,
                     Text(
-                      'What\'s new',
+                      'What\'s new?!',
                       textAlign: .center,
                       style: GoogleFonts.unbounded(
                         textStyle: tt.headlineSmall,
@@ -110,44 +113,63 @@ class ChangelogSheet extends StatelessWidget {
                     ],
                     24.gap,
                     Flexible(
-                      child: ListView.separated(
-                        shrinkWrap: true,
-                        padding: .zero,
-                        itemCount: changes.length,
+                      child: Stack(
+                        children: [
+                          ProgressiveFade(
+                            edge: .bottomCenter,
+                            inset: 24,
+                            height: 120,
+                            child: ListView.separated(
+                              shrinkWrap: true,
+                              padding: const .only(bottom: _footerHeight),
+                              itemCount: changes.length,
 
-                        itemBuilder: (context, index) {
-                          final String change = changes.elementAt(index);
+                              itemBuilder: (context, index) {
+                                final String change = changes.elementAt(index);
 
-                          return _RiseIn(
-                            delay: _firstRowDelay + _rowStagger * index,
-                            child: _ChangeRow(
-                              index: index,
-                              total: changes.length,
-                              text: change,
+                                return _RiseIn(
+                                  delay: _firstRowDelay + _rowStagger * index,
+                                  child: _ChangeRow(
+                                    index: index,
+                                    total: changes.length,
+                                    text: change,
+                                  ),
+                                );
+                              },
+                              separatorBuilder: (_, _) {
+                                return MenuSection.tileGap.gap;
+                              },
                             ),
-                          );
-                        },
-                        separatorBuilder: (_, _) {
-                          return MenuSection.tileGap.gap;
-                        },
+                          ),
+                          Positioned(
+                            left: 0,
+                            right: 0,
+                            bottom: 0,
+                            child: Column(
+                              mainAxisSize: .min,
+                              crossAxisAlignment: .stretch,
+                              children: [
+                                ExpressiveActionButton(
+                                  label: 'Nice, got it',
+                                  background: cs.primary,
+                                  foreground: cs.onPrimary,
+                                  onTap: () {
+                                    locator<ChangelogCubit>().dismiss();
+
+                                    Navigator.of(context).pop();
+
+                                    HapticsHelper.light();
+                                  },
+                                ),
+                                8.gap,
+                                const Center(
+                                  child: DeveloperSignature(),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                    24.gap,
-                    ExpressiveActionButton(
-                      label: 'Nice, got it',
-                      background: cs.primary,
-                      foreground: cs.onPrimary,
-                      onTap: () {
-                        locator<ChangelogCubit>().dismiss();
-
-                        Navigator.of(context).pop();
-
-                        HapticsHelper.light();
-                      },
-                    ),
-                    8.gap,
-                    const Center(
-                      child: DeveloperSignature(),
                     ),
                   ],
                 ),
