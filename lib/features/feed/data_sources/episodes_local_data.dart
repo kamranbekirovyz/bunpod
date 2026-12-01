@@ -41,7 +41,7 @@ class EpisodesLocalData {
             RssFeedsCompanion.insert(
               feedUrl: feedUrl,
               channelId: Value(channel.id),
-              title: Value(channel.title ?? parsed.title),
+              title: Value(parsed.title ?? channel.title),
               image: Value(channel.image ?? parsed.image),
               etag: Value(etag),
               lastModified: Value(lastModified),
