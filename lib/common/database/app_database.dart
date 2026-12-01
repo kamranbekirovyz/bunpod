@@ -85,7 +85,7 @@ class AppDatabase extends _$AppDatabase {
     : super(executor ?? driftDatabase(name: 'bunpod'));
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   // cached_subscriptions stays for LegacySubscriptionsMigration.
   @override
@@ -113,6 +113,20 @@ class AppDatabase extends _$AppDatabase {
           await customStatement(
             'UPDATE subscriptions SET is_private = 1 WHERE channel_id < 0',
           );
+        }
+
+        if (from < 5) {
+          // broken letters, so download again
+          await customStatement('''
+            UPDATE rss_feeds
+            SET etag = NULL, last_modified = NULL, refreshed_at = 0
+            WHERE instr(title, char(65533)) > 0
+              OR feed_url IN (
+                SELECT feed_url FROM rss_episodes
+                WHERE instr(title, char(65533)) > 0
+                  OR instr(description, char(65533)) > 0
+              )
+          ''');
         }
       },
     );
