@@ -6,10 +6,14 @@ class ExploreChartCubit extends Cubit<ViewState<List<ChannelPreview>>> {
 
   static const int _limit = 50;
 
+  String? _region;
+
   Future<void> load({
     required String region,
     int? categoryId,
   }) async {
+    _region = region;
+
     emit(const ViewBusy());
 
     final ViewState<List<ChannelPreview>> result = await ViewState.guard(() {
@@ -20,7 +24,7 @@ class ExploreChartCubit extends Cubit<ViewState<List<ChannelPreview>>> {
       );
     });
 
-    // page may be closed
-    if (!isClosed) emit(result);
+    // page may be closed, or region changed
+    if (!isClosed && region == _region) emit(result);
   }
 }

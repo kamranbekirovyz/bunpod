@@ -7,11 +7,15 @@ class ExploreChartTile extends StatelessWidget {
     required this.show,
     required this.borderRadius,
     this.rank,
+    this.picked,
+    this.onTap,
   });
 
   final ChannelPreview show;
   final BorderRadius borderRadius;
   final int? rank;
+  final bool? picked;
+  final VoidCallback? onTap;
 
   static const double height = 96;
 
@@ -37,16 +41,20 @@ class ExploreChartTile extends StatelessWidget {
     final TextTheme tt = Theme.of(context).textTheme;
     final String author = show.author ?? '';
     final int? rank = this.rank;
+    final bool highlighted = picked ?? false;
 
     return Semantics(
       button: true,
+      selected: picked,
       child: ExploreMorphCard(
-        color: cs.surfaceContainer,
-        radius: borderRadius,
+        color: highlighted ? cs.secondaryContainer : cs.surfaceContainer,
+        radius: highlighted ? .circular(MenuSection.outerRadius) : borderRadius,
         pressedRadius: .circular(MenuSection.outerRadius),
-        onTap: () {
-          _openChannel(context);
-        },
+        onTap:
+            onTap ??
+            () {
+              _openChannel(context);
+            },
         child: Padding(
           padding: .fromLTRB(rank == null ? 12 : 8, 0, 16, 0),
           child: Row(
@@ -57,7 +65,7 @@ class ExploreChartTile extends StatelessWidget {
               ],
               SizedBox.square(
                 dimension: ExploreCover.size,
-                child: ExploreCover(show: show),
+                child: ExploreCover(show: show, picked: picked),
               ),
               14.gap,
               Expanded(

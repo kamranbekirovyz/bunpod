@@ -4,7 +4,9 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ExploreRegionTitle extends StatelessWidget {
-  const ExploreRegionTitle({super.key});
+  const ExploreRegionTitle({super.key, required this.label});
+
+  final String label;
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +32,7 @@ class ExploreRegionTitle extends StatelessWidget {
               crossAxisAlignment: .start,
               children: [
                 Text(
-                  'Top Charts in',
+                  label,
                   style: tt.titleMedium?.copyWith(
                     color: cs.onPrimaryContainer,
                   ),

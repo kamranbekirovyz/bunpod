@@ -5,20 +5,25 @@ class ExploreChart extends StatelessWidget {
   const ExploreChart({
     super.key,
     required this.chart,
-    required this.preview,
     required this.onRetry,
+    this.preview = const [],
+    this.tileBuilder,
   });
 
   final ViewState<List<ChannelPreview>> chart;
-  final List<ChannelPreview> preview;
   final VoidCallback onRetry;
+  final List<ChannelPreview> preview;
+  final ExploreTileBuilder? tileBuilder;
 
   @override
   Widget build(BuildContext context) {
     if (chart.isFailed) {
       return SliverMainAxisGroup(
         slivers: [
-          ExploreChartList(shows: preview),
+          ExploreChartList(
+            shows: preview,
+            tileBuilder: tileBuilder,
+          ),
           SliverToBoxAdapter(
             child: ExploreMessage(
               icon: Icons.cloud_off_rounded,
@@ -42,6 +47,7 @@ class ExploreChart extends StatelessWidget {
     return ExploreChartList(
       shows: chart.data,
       preview: preview,
+      tileBuilder: tileBuilder,
     );
   }
 }

@@ -6,9 +6,10 @@ import 'package:expressive_shapes/expressive_shapes.dart';
 import 'package:motor/motor.dart';
 
 class ExploreCover extends StatelessWidget {
-  const ExploreCover({super.key, required this.show});
+  const ExploreCover({super.key, required this.show, this.picked});
 
   final ChannelPreview show;
+  final bool? picked;
 
   static const double size = 72;
 
@@ -34,7 +35,7 @@ class ExploreCover extends StatelessWidget {
 
         return SingleMotionBuilder(
           motion: const MaterialSpringMotion.expressiveSpatialFast(),
-          value: subscribed ? 1.0 : 0.0,
+          value: picked ?? subscribed ? 1.0 : 0.0,
           active: !MediaQuery.disableAnimationsOf(context),
           builder: (context, t, image) {
             final double tc = t.clamp(0.0, 1.0);

@@ -18,21 +18,34 @@ class OnboardingPage extends StatefulWidget {
 }
 
 class _OnboardingPageState extends State<OnboardingPage> {
-  late final TrendingCubit _trendingCubit;
+  late final ExploreChartCubit _chartCubit;
   late final FollowPicksCubit _followPicksCubit;
+
+  String? _region;
 
   @override
   void initState() {
     super.initState();
-    _trendingCubit = TrendingCubit()..load();
+    _chartCubit = ExploreChartCubit();
     _followPicksCubit = FollowPicksCubit();
+    _load();
   }
 
   @override
   void dispose() {
-    _trendingCubit.close();
+    _chartCubit.close();
     _followPicksCubit.close();
     super.dispose();
+  }
+
+  void _load() {
+    _region = locator<RegionsCubit>().selected.code;
+    _chartCubit.load(region: _region!);
+  }
+
+  void _onRegionsChanged() {
+    // also called while typing in region search
+    if (_region != locator<RegionsCubit>().selected.code) _load();
   }
 
   Future<void> _import() async {
@@ -49,60 +62,75 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<FollowPicksCubit, bool?>(
-      bloc: _followPicksCubit,
-      listener: (context, followed) {
-        if (followed == true) {
-          HapticsHelper.success();
-          Navigator.of(context).pop(true);
-        }
-      },
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<FollowPicksCubit, bool?>(
+          bloc: _followPicksCubit,
+          listener: (context, followed) {
+            if (followed == true) {
+              HapticsHelper.success();
+              Navigator.of(context).pop(true);
+            }
+          },
+        ),
+        BlocListener<RegionsCubit, List<Region>>(
+          bloc: locator<RegionsCubit>(),
+          listener: (context, _) {
+            _onRegionsChanged();
+          },
+        ),
+      ],
       child: Scaffold(
-        body: Stack(
+        body: Column(
           children: [
-            ProgressiveFade(
-              edge: .bottomCenter,
-              inset: BottomPadding.of(context),
-              height: 96,
-              child: CustomScrollView(
-                slivers: [
-                  SliverPadding(
-                    padding: .fromLTRB(
-                      24,
-                      TopPadding.of(context) + 24,
-                      24,
-                      24,
-                    ),
-                    sliver: SliverToBoxAdapter(
-                      child: OnboardingHeader(),
+            OnboardingHeader(onImport: _import),
+            Expanded(
+              child: Stack(
+                children: [
+                  ProgressiveFade(
+                    edge: .bottomCenter,
+                    inset: BottomPadding.of(context),
+                    height: 96,
+                    child: CustomScrollView(
+                      slivers: [
+                        SliverPadding(
+                          padding: const .fromLTRB(16, 16, 16, 0),
+                          sliver:
+                              BlocBuilder<
+                                ExploreChartCubit,
+                                ViewState<List<ChannelPreview>>
+                              >(
+                                bloc: _chartCubit,
+                                builder: (context, chart) {
+                                  return ExploreChart(
+                                    chart: chart,
+                                    onRetry: _load,
+                                    tileBuilder: (show, rank, borderRadius) {
+                                      return OnboardingPickTile(
+                                        show: show,
+                                        rank: rank,
+                                        borderRadius: borderRadius,
+                                        followPicksCubit: _followPicksCubit,
+                                      );
+                                    },
+                                  );
+                                },
+                              ),
+                        ),
+                        // Clearance so the last row scrolls out from under the CTA.
+                        SliverToBoxAdapter(
+                          child: SizedBox(
+                            height: 120 + BottomPadding.of(context),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  SliverPadding(
-                    padding: const .fromLTRB(20, 0, 20, 28),
-                    sliver: SliverToBoxAdapter(
-                      child: OpmlImportEntryCard(onTap: _import),
-                    ),
-                  ),
-                  BlocBuilder<TrendingCubit, List<ChannelPreview>?>(
-                    bloc: _trendingCubit,
-                    builder: (context, trending) {
-                      return OnboardingShowGrid(
-                        shows: trending,
-                        followPicksCubit: _followPicksCubit,
-                      );
-                    },
-                  ),
-                  // Clearance so the last row scrolls out from under the CTA.
-                  SliverToBoxAdapter(
-                    child: SizedBox(
-                      height: 120 + BottomPadding.of(context),
-                    ),
+                  OnboardingFollowButton(
+                    followPicksCubit: _followPicksCubit,
                   ),
                 ],
               ),
-            ),
-            OnboardingFollowButton(
-              followPicksCubit: _followPicksCubit,
             ),
           ],
         ),
