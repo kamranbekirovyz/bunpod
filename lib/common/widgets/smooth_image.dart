@@ -51,10 +51,18 @@ class SmoothImage extends StatelessWidget {
       child: child,
     );
 
+    final double? width = this.width;
+
     return ImageFade(
-      image: ExtendedNetworkImageProvider(
-        url,
-        cache: true,
+      image: ResizeImage.resizeIfNeeded(
+        width == null
+            ? null
+            : (width * MediaQuery.devicePixelRatioOf(context)).round(),
+        null,
+        ExtendedNetworkImageProvider(
+          url,
+          cache: true,
+        ),
       ),
       fit: fit,
       width: width,
