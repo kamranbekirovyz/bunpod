@@ -99,8 +99,8 @@ class _PlayerPageState extends State<PlayerPage> {
               child: Padding(
                 padding: const EdgeInsets.only(right: 56),
                 child: PlayerTitle(
-                  title: episode.title ?? '',
-                  color: cs.primary,
+                  episode: episode,
+                  scheme: cs,
                 ),
               ),
             ),

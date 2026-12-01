@@ -4,6 +4,8 @@ export 'styled_back_button.dart';
 export 'bottom_padding.dart';
 export 'smooth_image.dart';
 export 'shimmer_placeholder.dart';
+export 'expandable_cover/cover_art.dart';
+export 'expandable_cover/expandable_cover.dart';
 export 'expandable_text.dart';
 export 'load_more_listener.dart';
 export 'progressive_fade.dart';

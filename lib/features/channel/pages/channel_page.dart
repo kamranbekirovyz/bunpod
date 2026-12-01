@@ -1,10 +1,8 @@
 import 'package:bunpod/bunpod.dart';
 import 'package:expressive_loading_indicator/expressive_loading_indicator.dart';
 import 'package:expressive_refresh_indicator/expressive_refresh_indicator.dart';
-import 'package:material_ui/material_ui.dart'
-    hide MaterialShapes, MaterialShapeBorder, RoundedPolygon, CornerRounding;
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:expressive_shapes/expressive_shapes.dart';
 import 'package:motor/motor.dart';
 
 const double _kCoverSize = 168;
@@ -481,19 +479,14 @@ class _ChannelHeaderDelegate extends SliverPersistentHeaderDelegate {
               ),
             );
           },
-          child: ClipPath(
-            clipper: ShapeBorderClipper(
-              shape: MaterialShapeBorder(
-                shape: ShapeValues.cover,
-              ),
-            ),
-            child: SizedBox(
-              width: _kCoverSize,
-              height: _kCoverSize,
-              child: GrayscaleFade(
-                gray: grayCover,
-                motion: _kColorMotion,
-                child: _Cover(
+          child: SizedBox.square(
+            dimension: _kCoverSize,
+            child: GrayscaleFade(
+              gray: grayCover,
+              motion: _kColorMotion,
+              child: ExpandableCover(
+                art: CoverArt(
+                  tag: 'channel-cover-$image',
                   image: image,
                   scheme: cs,
                 ),
@@ -554,31 +547,6 @@ class _ChannelHeaderDelegate extends SliverPersistentHeaderDelegate {
         old.maxExtentValue != maxExtentValue ||
         old.entered != entered ||
         old.subscribed != subscribed;
-  }
-}
-
-class _Cover extends StatelessWidget {
-  const _Cover({
-    required this.image,
-    required this.scheme,
-  });
-
-  final String image;
-  final ColorScheme scheme;
-
-  @override
-  Widget build(BuildContext context) {
-    final Widget glyph = Icon(
-      Icons.podcasts_rounded,
-      color: scheme.onPrimaryContainer,
-      size: 48,
-    );
-    return SmoothImage(
-      url: image,
-      placeholderColor: scheme.primaryContainer,
-      placeholderChild: glyph,
-      errorChild: glyph,
-    );
   }
 }
 
