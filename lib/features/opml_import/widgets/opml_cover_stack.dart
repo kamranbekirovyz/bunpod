@@ -9,12 +9,13 @@ class OpmlCoverStack extends StatefulWidget {
 
   final List<Channel> channels;
 
+  static const double size = 72;
+
   @override
   State<OpmlCoverStack> createState() => _OpmlCoverStackState();
 }
 
 class _OpmlCoverStackState extends State<OpmlCoverStack> {
-  static const double _size = 72;
   static const double _step = 46;
   static const double _ring = 3;
 
@@ -49,8 +50,8 @@ class _OpmlCoverStackState extends State<OpmlCoverStack> {
         scrollDirection: .horizontal,
         clipBehavior: .none,
         child: SizedBox(
-          height: _size,
-          width: _size + _step * (count - 1),
+          height: OpmlCoverStack.size,
+          width: OpmlCoverStack.size + _step * (count - 1),
           child: SingleMotionBuilder(
             // fans out from a pile
             motion: const MaterialSpringMotion.expressiveSpatialDefault(),
@@ -67,8 +68,8 @@ class _OpmlCoverStackState extends State<OpmlCoverStack> {
                       child: Transform.rotate(
                         angle: (1 - t.clamp(0.0, 1.0)) * (i % 5 - 2) * 0.12,
                         child: Container(
-                          width: _size,
-                          height: _size,
+                          width: OpmlCoverStack.size,
+                          height: OpmlCoverStack.size,
                           padding: const .all(_ring),
                           decoration: ShapeDecoration(
                             color: cs.surface,
@@ -80,6 +81,7 @@ class _OpmlCoverStackState extends State<OpmlCoverStack> {
                             ),
                             child: SmoothImage(
                               url: widget.channels[i].image ?? '',
+                              width: OpmlCoverStack.size,
                               placeholderColor: widget.channels[i].seed(
                                 context,
                               ),
