@@ -20,8 +20,6 @@ class PlayerPage extends StatefulWidget {
 }
 
 class _PlayerPageState extends State<PlayerPage> {
-  bool _fav = false;
-
   void _openChannel() {
     if (widget.fromChannel) {
       Navigator.of(context).pop();
@@ -34,6 +32,18 @@ class _PlayerPageState extends State<PlayerPage> {
             id: widget.episode.channelId,
             preview: ChannelPreview.fromChannel(widget.episode.channel),
           );
+        },
+      ),
+    );
+  }
+
+  void _openFavorites() {
+    HapticsHelper.medium();
+
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) {
+          return const FavoritesPage();
         },
       ),
     );
@@ -105,43 +115,48 @@ class _PlayerPageState extends State<PlayerPage> {
               bloc: locator<PlayerCubit>(),
               builder: (context, playback) {
                 final PlayerCubit player = locator<PlayerCubit>();
+                final FavoritesCubit favorites = locator<FavoritesCubit>();
                 final bool current = playback.episode?.id == episode.id;
 
-                return PlayerControls(
-                  scheme: cs,
-                  playing: current && playback.playing,
-                  loading: current && playback.loading,
-                  fav: _fav,
-                  onPlayPause: () {
-                    if (current && playback.playing) {
-                      HapticsHelper.light();
-                      player.toggle();
-                      return;
-                    }
+                return BlocBuilder<FavoritesCubit, List<Episode>?>(
+                  bloc: favorites,
+                  builder: (context, _) {
+                    return PlayerControls(
+                      scheme: cs,
+                      playing: current && playback.playing,
+                      loading: current && playback.loading,
+                      fav: favorites.contains(episode),
+                      onPlayPause: () {
+                        if (current && playback.playing) {
+                          HapticsHelper.light();
+                          player.toggle();
+                          return;
+                        }
 
-                    HapticsHelper.medium();
-                    current ? player.toggle() : player.play(episode);
-                  },
-                  onRewind: () {
-                    if (!current) return;
+                        HapticsHelper.medium();
+                        current ? player.toggle() : player.play(episode);
+                      },
+                      onRewind: () {
+                        if (!current) return;
 
-                    HapticsHelper.light();
-                    player.rewind();
-                  },
-                  onFastForward: () {
-                    if (!current) return;
+                        HapticsHelper.light();
+                        player.rewind();
+                      },
+                      onFastForward: () {
+                        if (!current) return;
 
-                    HapticsHelper.light();
-                    player.fastForward();
-                  },
-                  onFav: () {
-                    // TODO(kamran): remove once favorites ship.
-                    ComingSoon.show(context);
-                    return;
+                        HapticsHelper.light();
+                        player.fastForward();
+                      },
+                      onFav: () {
+                        favorites.contains(episode)
+                            ? HapticsHelper.light()
+                            : HapticsHelper.success();
 
-                    // ignore: dead_code
-                    _fav ? HapticsHelper.light() : HapticsHelper.success();
-                    setState(() => _fav = !_fav);
+                        favorites.toggle(episode);
+                      },
+                      onFavLongPress: _openFavorites,
+                    );
                   },
                 );
               },

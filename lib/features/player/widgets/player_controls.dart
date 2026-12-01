@@ -12,6 +12,7 @@ class PlayerControls extends StatelessWidget {
     required this.onRewind,
     required this.onFastForward,
     required this.onFav,
+    required this.onFavLongPress,
   });
 
   final ColorScheme scheme;
@@ -22,6 +23,7 @@ class PlayerControls extends StatelessWidget {
   final VoidCallback onRewind;
   final VoidCallback onFastForward;
   final VoidCallback onFav;
+  final VoidCallback onFavLongPress;
 
   static const double _heroGap = 8;
   static const double _innerGap = 6;
@@ -96,6 +98,7 @@ class PlayerControls extends StatelessWidget {
                               fav: fav,
                               scheme: cs,
                               onTap: onFav,
+                              onLongPress: onFavLongPress,
                             ),
                           ),
                         ],

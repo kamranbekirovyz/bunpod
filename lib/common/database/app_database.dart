@@ -44,6 +44,17 @@ class EpisodeProgress extends Table {
   Set<Column<Object>> get primaryKey => {feedUrl, guid};
 }
 
+// Own copy of episode, unfollowing a show deletes its episodes.
+class Favorites extends Table {
+  TextColumn get feedUrl => text()();
+  TextColumn get guid => text()();
+  TextColumn get episode => text()();
+  DateTimeColumn get addedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {feedUrl, guid};
+}
+
 class Subscriptions extends Table {
   IntColumn get channelId => integer()();
   IntColumn get appleId => integer().nullable()();
@@ -65,6 +76,7 @@ class Subscriptions extends Table {
     RssEpisodes,
     EpisodeProgress,
     Subscriptions,
+    Favorites,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -72,7 +84,7 @@ class AppDatabase extends _$AppDatabase {
     : super(executor ?? driftDatabase(name: 'bunpod'));
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   // cached_subscriptions stays for LegacySubscriptionsMigration.
   @override
@@ -88,6 +100,8 @@ class AppDatabase extends _$AppDatabase {
             await customStatement('DROP TABLE IF EXISTS $table');
           }
           await migrator.createAll();
+        } else if (from < 3) {
+          await migrator.createTable(favorites);
         }
       },
     );

@@ -65,6 +65,19 @@ class _BodyState extends State<_Body> {
                 Navigator.of(context).push(SubscriptionsPage.route());
               },
             ),
+            MenuTile(
+              icon: Icons.favorite_outline_rounded,
+              title: 'Favorites',
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) {
+                      return const FavoritesPage();
+                    },
+                  ),
+                );
+              },
+            ),
           ],
         ),
         32.gap,

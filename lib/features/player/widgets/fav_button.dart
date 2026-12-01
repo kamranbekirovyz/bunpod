@@ -10,11 +10,13 @@ class FavButton extends StatefulWidget {
     required this.fav,
     required this.scheme,
     required this.onTap,
+    required this.onLongPress,
   });
 
   final bool fav;
   final ColorScheme scheme;
   final VoidCallback onTap;
+  final VoidCallback onLongPress;
 
   @override
   State<FavButton> createState() => _FavButtonState();
@@ -62,6 +64,7 @@ class _FavButtonState extends State<FavButton> {
       },
       child: InkWell(
         onTap: widget.onTap,
+        onLongPress: widget.onLongPress,
         onTapDown: (_) {
           _setDown(true);
         },

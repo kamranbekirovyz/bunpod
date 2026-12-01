@@ -26,6 +26,7 @@ Future<void> setupLocator() async {
     const SubscriptionsLocalData(),
   );
   locator.registerSingleton<EpisodesLocalData>(const EpisodesLocalData());
+  locator.registerSingleton<FavoritesLocalData>(const FavoritesLocalData());
   locator.registerSingleton<PlaybackLocalData>(const PlaybackLocalData());
 
   locator.registerSingleton<FeedSync>(FeedSync());
@@ -46,5 +47,6 @@ Future<void> setupLocator() async {
   locator.registerSingleton<FeedCubit>(FeedCubit());
   locator.registerSingleton<RegionsCubit>(RegionsCubit());
   locator.registerSingleton<ExploreCoversCubit>(ExploreCoversCubit());
+  locator.registerSingleton<FavoritesCubit>(FavoritesCubit()..load());
   locator.registerSingleton<PlayerCubit>(PlayerCubit());
 }
