@@ -1,19 +1,8 @@
 import 'package:bunpod/bunpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ExplorePage extends StatefulWidget {
   const ExplorePage({super.key});
-
-  static Future<void> show(BuildContext context) {
-    return Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) {
-          return const ExplorePage();
-        },
-      ),
-    );
-  }
 
   @override
   State<ExplorePage> createState() => _ExplorePageState();
@@ -23,120 +12,87 @@ class _ExplorePageState extends State<ExplorePage> {
   final TextEditingController _search = TextEditingController();
   final FocusNode _searchFocus = FocusNode();
 
-  late final ExploreTrendingCubit _trendingCubit;
   late final ExploreSearchCubit _searchCubit;
 
-  Category? _category;
-
-  bool get _browsing => _search.text.trim().isEmpty;
+  final ValueNotifier<bool> _searching = ValueNotifier<bool>(false);
 
   @override
   void initState() {
     super.initState();
-    _trendingCubit = ExploreTrendingCubit()..load();
     _searchCubit = ExploreSearchCubit();
+    _searchFocus.addListener(_onFocusChanged);
   }
 
   @override
   void dispose() {
     _search.dispose();
     _searchFocus.dispose();
-    _trendingCubit.close();
+    _searching.dispose();
     _searchCubit.close();
     super.dispose();
   }
 
+  void _onFocusChanged() {
+    if (_searchFocus.hasFocus) _searching.value = true;
+  }
+
   void _onQueryChanged(String query) {
-    setState(() {});
-    _searchCubit.search(query);
+    _searchCubit.search(
+      query,
+      region: locator<RegionsCubit>().selected.code,
+    );
   }
 
   void _clearSearch() {
     _search.clear();
     _onQueryChanged('');
+    _searchFocus.requestFocus();
   }
 
-  void _pickCategory(Category? category) {
-    if (category?.id == _category?.id) return;
-
-    HapticsHelper.selection();
-    setState(() => _category = category);
-    _trendingCubit.load(categoryId: category?.id);
+  void _closeSearch() {
+    _search.clear();
+    _onQueryChanged('');
+    _searchFocus.unfocus();
+    _searching.value = false;
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        leading: const StyledBackButton(),
-        title: const Text('Explore'),
-      ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const .fromLTRB(16, 16, 16, 16),
-            child: ExploreSearchField(
+    return ValueListenableBuilder<bool>(
+      valueListenable: _searching,
+      builder: (context, searching, _) {
+        return PopScope<void>(
+          // first back closes search
+          canPop: !searching,
+          onPopInvokedWithResult: (didPop, _) {
+            if (!didPop) _closeSearch();
+          },
+          child: Scaffold(
+            extendBodyBehindAppBar: true,
+            appBar: ExploreAppBar(
               controller: _search,
               focusNode: _searchFocus,
               onChanged: _onQueryChanged,
               onClear: _clearSearch,
             ),
-          ),
-          if (_browsing)
-            Padding(
-              padding: const .only(bottom: 16),
-              child: ExploreCategoryChips(
-                categories: exploreCategories,
-                selected: _category,
-                onSelected: _pickCategory,
-              ),
-            ),
-          Expanded(
-            child: CustomScrollView(
-              keyboardDismissBehavior: .onDrag,
-              slivers: [
-                if (_browsing)
-                  BlocBuilder<ExploreTrendingCubit, List<ChannelPreview>?>(
-                    bloc: _trendingCubit,
-                    builder: (context, shows) {
-                      return ExploreShowGrid(
-                        shows: shows,
-                      );
-                    },
-                  )
-                else
-                  BlocBuilder<ExploreSearchCubit, ExploreSearch>(
-                    bloc: _searchCubit,
-                    builder: (context, search) {
-                      if (search.loading) {
-                        return const ExploreShowGrid(
-                          shows: null,
-                        );
-                      }
-
-                      if (search.query.isEmpty) {
-                        return const SliverToBoxAdapter();
-                      }
-
-                      if (search.results.isEmpty) {
-                        return const SliverToBoxAdapter(
-                          child: ExploreNoResults(),
-                        );
-                      }
-
-                      return ExploreShowGrid(
-                        shows: search.results,
-                      );
-                    },
-                  ),
-                SliverToBoxAdapter(
-                  child: (24 + BottomPadding.of(context)).gap,
+            body: Stack(
+              fit: .expand,
+              children: [
+                ExcludeSemantics(
+                  excluding: searching,
+                  child: const ExploreBrowse(),
+                ),
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 200),
+                  child: searching
+                      ? ExploreSearchView(searchCubit: _searchCubit)
+                      : const SizedBox.shrink(),
                 ),
               ],
             ),
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 }
