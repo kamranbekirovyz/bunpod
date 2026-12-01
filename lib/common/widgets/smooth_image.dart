@@ -36,6 +36,23 @@ class SmoothImage extends StatelessWidget {
   /// broken-image icon.
   final Widget? errorChild;
 
+  static ImageProvider providerOf(
+    BuildContext context,
+    String url, {
+    double? width,
+  }) {
+    return ResizeImage.resizeIfNeeded(
+      width == null
+          ? null
+          : (width * MediaQuery.devicePixelRatioOf(context)).round(),
+      null,
+      ExtendedNetworkImageProvider(
+        url,
+        cache: true,
+      ),
+    );
+  }
+
   /// Material 3 emphasized-decelerate easing — fast in, soft landing — the
   /// expressive curve for an element entering the screen.
   static const Curve _emphasizedDecelerate = Cubic(0.05, 0.7, 0.1, 1.0);
@@ -51,19 +68,8 @@ class SmoothImage extends StatelessWidget {
       child: child,
     );
 
-    final double? width = this.width;
-
     return ImageFade(
-      image: ResizeImage.resizeIfNeeded(
-        width == null
-            ? null
-            : (width * MediaQuery.devicePixelRatioOf(context)).round(),
-        null,
-        ExtendedNetworkImageProvider(
-          url,
-          cache: true,
-        ),
-      ),
+      image: providerOf(context, url, width: width),
       fit: fit,
       width: width,
       height: height,
