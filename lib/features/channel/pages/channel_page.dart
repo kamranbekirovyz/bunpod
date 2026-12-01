@@ -317,15 +317,19 @@ class _ChannelView extends StatelessWidget {
                       if (episodes.loadingMore)
                         SliverToBoxAdapter(
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 16),
-                            child: Center(child: LoadingIndicator()),
+                            padding: const .symmetric(vertical: 16),
+                            child: Center(
+                              child: LoadingIndicator(),
+                            ),
                           ),
                         ),
                     ],
                   );
                 },
               ),
-              const SliverToBoxAdapter(child: SizedBox(height: 32)),
+              SliverToBoxAdapter(
+                child: 32.gap,
+              ),
             ],
           ),
         ),
@@ -341,8 +345,10 @@ class _EpisodesLoader extends StatelessWidget {
   Widget build(BuildContext context) {
     return SliverToBoxAdapter(
       child: Padding(
-        padding: const EdgeInsets.only(top: 48),
-        child: Center(child: LoadingIndicator()),
+        padding: const .only(top: 48),
+        child: Center(
+          child: LoadingIndicator(),
+        ),
       ),
     );
   }
