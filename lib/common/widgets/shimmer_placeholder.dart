@@ -87,13 +87,11 @@ class ShimmerPlaceholder extends StatelessWidget {
           clock: reduceMotion ? null : clock,
           shape: shape,
           color: Color.alphaBlend(
-            cs.onSurface.withValues(alpha: 0.1),
+            cs.onSurface.withValues(alpha: 0.03),
             cs.surfaceContainer,
           ),
-          // Wear is dark only, where onSurface is the light tone. In light
-          // mode that would sweep dark, so use the lightest surface instead.
           shimmerColor: cs.brightness == Brightness.dark
-              ? cs.onSurface
+              ? cs.surfaceBright
               : cs.surfaceContainerLowest,
           screen: MediaQuery.sizeOf(context).longestSide,
         ),
