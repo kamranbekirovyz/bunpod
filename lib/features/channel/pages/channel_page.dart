@@ -463,7 +463,9 @@ class _ChannelHeaderDelegate extends SliverPersistentHeaderDelegate {
     return Column(
       children: [
         // Reserve the pinned bar's space so the cover sits below the back button.
-        SizedBox(height: topPad + kToolbarHeight),
+        SizedBox(
+          height: topPad + kToolbarHeight,
+        ),
         8.gap,
         SingleMotionBuilder(
           motion: const MaterialSpringMotion.expressiveSpatialSlow(),
@@ -472,12 +474,17 @@ class _ChannelHeaderDelegate extends SliverPersistentHeaderDelegate {
             final double tc = t.clamp(0.0, 1.0);
             return Opacity(
               opacity: tc,
-              child: Transform.scale(scale: 0.8 + 0.2 * t, child: child),
+              child: Transform.scale(
+                scale: 0.8 + 0.2 * t,
+                child: child,
+              ),
             );
           },
           child: ClipPath(
             clipper: ShapeBorderClipper(
-              shape: MaterialShapeBorder(shape: ShapeValues.cover),
+              shape: MaterialShapeBorder(
+                shape: ShapeValues.cover,
+              ),
             ),
             child: SizedBox(
               width: _kCoverSize,
@@ -485,42 +492,45 @@ class _ChannelHeaderDelegate extends SliverPersistentHeaderDelegate {
               child: GrayscaleFade(
                 gray: grayCover,
                 motion: _kColorMotion,
-                child: _Cover(image: image, scheme: cs),
+                child: _Cover(
+                  image: image,
+                  scheme: cs,
+                ),
               ),
             ),
           ),
         ),
         20.gap,
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
+          padding: const .symmetric(horizontal: 24),
           child: Text(
             author.toUpperCase(),
-            textAlign: TextAlign.center,
+            textAlign: .center,
             maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+            overflow: .ellipsis,
             style: tt.labelMedium?.copyWith(
               color: cs.onSurfaceVariant,
-              fontWeight: FontWeight.w700,
+              fontWeight: .w700,
               letterSpacing: 0.8,
             ),
           ),
         ),
         8.gap,
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
+          padding: const .symmetric(horizontal: 24),
           child: Text(
             title,
-            textAlign: TextAlign.center,
+            textAlign: .center,
             style: tt.displaySmall?.copyWith(
               color: cs.primary,
-              fontWeight: FontWeight.w800,
+              fontWeight: .w800,
               height: 1.05,
             ),
           ),
         ),
         24.gap,
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+          padding: const .symmetric(horizontal: 20),
           child: _SubscribeButton(
             subscribed: subscribed,
             scheme: cs,
@@ -547,7 +557,10 @@ class _ChannelHeaderDelegate extends SliverPersistentHeaderDelegate {
 }
 
 class _Cover extends StatelessWidget {
-  const _Cover({required this.image, required this.scheme});
+  const _Cover({
+    required this.image,
+    required this.scheme,
+  });
 
   final String image;
   final ColorScheme scheme;
@@ -596,10 +609,21 @@ class _SubscribeButtonState extends State<_SubscribeButton> {
     final TextTheme tt = Theme.of(context).textTheme;
 
     return GestureDetector(
-      onTapDown: (_) => setState(() => _pressed = true),
-      onTapCancel: () => setState(() => _pressed = false),
+      onTapDown: (_) {
+        setState(() {
+          _pressed = true;
+        });
+      },
+      onTapCancel: () {
+        setState(() {
+          _pressed = false;
+        });
+      },
       onTapUp: (_) {
-        setState(() => _pressed = false);
+        setState(() {
+          _pressed = false;
+        });
+
         widget.onTap();
       },
       child: AnimatedScale(
@@ -618,15 +642,16 @@ class _SubscribeButtonState extends State<_SubscribeButton> {
             )!;
             final Color fg = Color.lerp(cs.onPrimary, cs.onSurface, tc)!;
             final double radius = 30 - 12 * tc;
+
             return Container(
               height: _kSubscribeHeight,
               width: double.infinity,
               decoration: BoxDecoration(
                 color: bg,
-                borderRadius: BorderRadius.circular(radius < 0 ? 0 : radius),
+                borderRadius: .circular(radius < 0 ? 0 : radius),
               ),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisAlignment: .center,
                 children: [
                   Icon(
                     widget.subscribed == true
@@ -640,7 +665,7 @@ class _SubscribeButtonState extends State<_SubscribeButton> {
                     widget.subscribed == true ? 'Subscribed' : 'Subscribe',
                     style: tt.titleMedium?.copyWith(
                       color: fg,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: .w700,
                     ),
                   ),
                 ],
