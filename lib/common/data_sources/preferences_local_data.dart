@@ -9,6 +9,7 @@ const String _themeMode = 'theme_mode';
 const String _channelSeeds = 'channel_seeds';
 const String _lastSeenVersion = 'last_seen_version';
 const String _welcomed = 'welcomed';
+const String _exploreRegion = 'explore_region';
 
 class PreferencesLocalData {
   const PreferencesLocalData({required this.sharedPreferences});
@@ -73,5 +74,13 @@ class PreferencesLocalData {
 
   Future<void> cacheWelcomed() {
     return sharedPreferences.setBool(_welcomed, true);
+  }
+
+  String? get exploreRegion {
+    return sharedPreferences.getString(_exploreRegion);
+  }
+
+  Future<void> cacheExploreRegion(String code) {
+    return sharedPreferences.setString(_exploreRegion, code);
   }
 }

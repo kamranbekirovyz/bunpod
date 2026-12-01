@@ -44,5 +44,7 @@ Future<void> setupLocator() async {
   locator.registerSingleton<ChangelogCubit>(ChangelogCubit());
   locator.registerSingleton<SubscriptionsCubit>(SubscriptionsCubit());
   locator.registerSingleton<FeedCubit>(FeedCubit());
+  locator.registerSingleton<RegionsCubit>(RegionsCubit());
+  locator.registerSingleton<ExploreCoversCubit>(ExploreCoversCubit());
   locator.registerSingleton<PlayerCubit>(PlayerCubit());
 }
