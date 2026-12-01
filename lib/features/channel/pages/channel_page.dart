@@ -45,7 +45,7 @@ class _ChannelPageState extends State<ChannelPage> {
     super.initState();
     _channelCubit = ChannelCubit();
     _episodesCubit = ChannelEpisodesCubit();
-    _followCubit = ChannelFollowCubit();
+    _followCubit = ChannelFollowCubit(_subscribed);
     _seedCubit = ChannelSeedCubit()
       ..use(locator<ChannelColorsCubit>().state[widget.id])
       ..load(widget.preview?.image);
@@ -63,6 +63,16 @@ class _ChannelPageState extends State<ChannelPage> {
     _followCubit.close();
     _seedCubit.close();
     super.dispose();
+  }
+
+  bool? get _subscribed {
+    final int? id = widget.id;
+    final int? appleId = widget.appleId;
+
+    return locator<SubscriptionsCubit>().state?.any((channel) {
+      return id != null && channel.id == id ||
+          appleId != null && channel.appleId == appleId;
+    });
   }
 
   Future<void> _load() async {
