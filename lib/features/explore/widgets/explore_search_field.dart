@@ -9,14 +9,20 @@ class ExploreSearchField extends StatelessWidget {
     super.key,
     required this.controller,
     required this.focusNode,
-    required this.onChanged,
     required this.onClear,
+    required this.hint,
+    this.onChanged,
+    this.leading,
+    this.trailing,
   });
 
   final TextEditingController controller;
   final FocusNode focusNode;
-  final ValueChanged<String> onChanged;
   final VoidCallback onClear;
+  final String hint;
+  final ValueChanged<String>? onChanged;
+  final Widget? leading;
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -31,12 +37,15 @@ class ExploreSearchField extends StatelessWidget {
         height: 56,
         child: Row(
           children: [
-            16.gap,
-            Icon(
-              Icons.search_rounded,
-              color: cs.onSurface,
-            ),
-            12.gap,
+            4.gap,
+            leading ??
+                SizedBox.square(
+                  dimension: 48,
+                  child: Icon(
+                    Icons.search_rounded,
+                    color: cs.onSurface,
+                  ),
+                ),
             Expanded(
               child: TextField(
                 controller: controller,
@@ -52,7 +61,7 @@ class ExploreSearchField extends StatelessWidget {
                 decoration: InputDecoration(
                   isCollapsed: true,
                   border: .none,
-                  hintText: 'Search shows and hosts',
+                  hintText: hint,
                   hintStyle: tt.bodyLarge?.copyWith(
                     color: cs.onSurfaceVariant,
                     height: 1,
@@ -62,9 +71,18 @@ class ExploreSearchField extends StatelessWidget {
             ),
             Padding(
               padding: const .only(right: 4),
-              child: _ClearButton(
-                visible: controller.text.isNotEmpty,
-                onPressed: onClear,
+              child: ValueListenableBuilder<TextEditingValue>(
+                valueListenable: controller,
+                builder: (context, value, _) {
+                  final Widget? trailing = this.trailing;
+
+                  if (value.text.isEmpty && trailing != null) return trailing;
+
+                  return _ClearButton(
+                    visible: value.text.isNotEmpty,
+                    onPressed: onClear,
+                  );
+                },
               ),
             ),
           ],

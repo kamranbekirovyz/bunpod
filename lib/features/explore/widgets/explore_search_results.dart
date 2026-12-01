@@ -1,0 +1,40 @@
+import 'package:bunpod/bunpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+class ExploreSearchResults extends StatelessWidget {
+  const ExploreSearchResults({super.key, required this.search});
+
+  final ExploreSearch search;
+
+  @override
+  Widget build(BuildContext context) {
+    if (search.query.isEmpty) {
+      return const SliverFillRemaining(
+        hasScrollBody: false,
+        child: Center(
+          child: ExploreSearchIdle(),
+        ),
+      );
+    }
+
+    if (!search.loading && search.results.isEmpty) {
+      return const SliverFillRemaining(
+        hasScrollBody: false,
+        child: Center(
+          child: ExploreMessage(
+            icon: Icons.search_off_rounded,
+            message: 'No shows match that.',
+          ),
+        ),
+      );
+    }
+
+    return SliverPadding(
+      padding: .fromLTRB(16, 16, 16, 24 + BottomPadding.of(context)),
+      sliver: ExploreChartList(
+        shows: search.loading ? null : search.results,
+        ranked: false,
+      ),
+    );
+  }
+}
