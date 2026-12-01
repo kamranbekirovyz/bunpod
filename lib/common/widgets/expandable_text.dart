@@ -23,6 +23,8 @@ class ExpandableText extends StatefulWidget {
 }
 
 class _ExpandableTextState extends State<ExpandableText> {
+  static const double _bottomSpace = 16;
+
   bool _expanded = false;
 
   void _expand() {
@@ -57,7 +59,12 @@ class _ExpandableTextState extends State<ExpandableText> {
         final double lineHeight = clamped.preferredLineHeight;
         clamped.dispose();
 
-        if (!overflows) return Text(widget.text, style: widget.style);
+        if (!overflows) {
+          return Padding(
+            padding: const .only(bottom: _bottomSpace),
+            child: Text(widget.text, style: widget.style),
+          );
+        }
 
         final TextPainter full = TextPainter(
           text: span,
@@ -124,6 +131,8 @@ class _ExpandableTextState extends State<ExpandableText> {
                     scheme: widget.scheme,
                     onPressed: _expanded ? null : _expand,
                   ),
+                // takes place of arrow when it goes
+                SizedBox(height: _bottomSpace * (1 - hint)),
               ],
             );
           },
