@@ -58,7 +58,9 @@ class FeedDockedPlayer extends StatelessWidget {
             ),
           ],
         ),
-        child: FeedNowPlaying(suggested: suggested, collapse: 1),
+        child: FeedNowPlaying(
+          suggested: suggested,
+        ),
       ),
     );
   }

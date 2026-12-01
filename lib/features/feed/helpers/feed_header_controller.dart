@@ -2,9 +2,8 @@ import 'package:bunpod/bunpod.dart';
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Drives the feed header from the visible list's scroll. The first [range]
-/// shrinks the card into a pill, the next [pillArea] pushes the pill out of
-/// the top, and past [total] it docks at the bottom.
+/// Drives the feed header from the visible list's scroll. The first [total]
+/// pushes the pill out of the top, and past it the pill docks at the bottom.
 class FeedHeaderController {
   FeedHeaderController({required this.tabController});
 
@@ -14,24 +13,16 @@ class FeedHeaderController {
 
   final Map<int, ScrollController> _scrolls = {};
 
-  static const double cardHeight = FeedNowPlayingCard.expandedHeight;
   static const double tabsHeight = 64;
-  static const double pillHeight = 64;
+  static const double pillHeight = FeedNowPlayingCard.height;
   static const EdgeInsets cardPadding = EdgeInsets.fromLTRB(16, 24, 16, 16);
 
-  double get headerMax => cardHeight + cardPadding.vertical + tabsHeight;
-
-  /// Scroll spent shrinking the card into the pill.
-  double get range => cardHeight - pillHeight;
+  double get headerMax => total + tabsHeight;
 
   /// Scroll spent pushing the pill out of the top.
-  double get pillArea => pillHeight + cardPadding.vertical;
+  double get total => pillHeight + cardPadding.vertical;
 
-  double get total => range + pillArea;
-
-  double get collapse => (shrink.value / range).clamp(0.0, 1.0);
-
-  double get pushed => ((shrink.value - range) / pillArea).clamp(0.0, 1.0);
+  double get pushed => (shrink.value / total).clamp(0.0, 1.0);
 
   bool get docked => shrink.value >= total;
 
@@ -76,17 +67,15 @@ class FeedHeaderController {
     }
   }
 
-  /// Settles a half shrunk card or a half pushed pill at the nearer end.
+  /// Settles a half pushed pill at the nearer end.
   void snap({required bool reduceMotion}) {
     final ScrollController controller = scrollFor(tabController.index);
     if (!controller.hasClients) return;
 
     final double offset = controller.offset;
-    if (offset <= 0 || offset >= total || offset == range) return;
+    if (offset <= 0 || offset >= total) return;
 
-    final double target = offset < range
-        ? (offset < range / 2 ? 0 : range)
-        : (offset < (range + total) / 2 ? range : total);
+    final double target = offset < total / 2 ? 0 : total;
 
     Future<void>.microtask(() {
       if (!controller.hasClients) return;

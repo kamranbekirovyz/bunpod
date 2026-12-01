@@ -1,8 +1,6 @@
 import 'package:bunpod/bunpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The now playing card above the channel tabs. The card shrinks into a
-/// pill, then rides up and out with the list.
 class FeedHeader extends StatelessWidget {
   const FeedHeader({
     super.key,
@@ -40,7 +38,6 @@ class FeedHeader extends StatelessWidget {
                       padding: FeedHeaderController.cardPadding,
                       child: FeedNowPlaying(
                         suggested: suggested,
-                        collapse: header.collapse,
                       ),
                     ),
                   ),
@@ -106,7 +103,9 @@ class _Tabs extends StatelessWidget {
         return FeedChannelTabs(
           channels: channels,
           selected: tabs[highlighted],
-          onSelected: (channel) => _select(context, channel),
+          onSelected: (Channel? channel) {
+            _select(context, channel);
+          },
         );
       },
     );

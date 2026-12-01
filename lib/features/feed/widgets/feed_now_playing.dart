@@ -2,16 +2,13 @@ import 'package:bunpod/bunpod.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The playing episode, or [suggested] when nothing has played yet.
 class FeedNowPlaying extends StatelessWidget {
   const FeedNowPlaying({
     super.key,
     required this.suggested,
-    required this.collapse,
   });
 
   final Episode? suggested;
-  final double collapse;
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +25,6 @@ class FeedNowPlaying extends StatelessWidget {
           builder: (context, episode) {
             return FeedNowPlayingCard(
               episode: episode,
-              collapse: collapse,
             );
           },
         );
