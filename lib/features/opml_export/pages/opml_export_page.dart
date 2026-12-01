@@ -7,10 +7,10 @@ class OpmlExportPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // links may be secret, so they stay here
+    final List<Channel> all = locator<SubscriptionsCubit>().state ?? [];
     final List<Channel> channels = [
-      for (final Channel channel in locator<SubscriptionsCubit>().state ?? [])
-        if (!channel.addedByLink) channel,
+      for (final Channel channel in all)
+        if (!channel.isPrivate) channel,
     ];
 
     return Scaffold(
@@ -21,6 +21,7 @@ class OpmlExportPage extends StatelessWidget {
           ? const _NoSubscriptions()
           : _Body(
               channels: channels,
+              hasPrivate: channels.length < all.length,
             ),
     );
   }
@@ -28,9 +29,11 @@ class OpmlExportPage extends StatelessWidget {
 
 class _Body extends StatefulWidget {
   final List<Channel> channels;
+  final bool hasPrivate;
 
   const _Body({
     required this.channels,
+    required this.hasPrivate,
   });
 
   @override
@@ -75,6 +78,7 @@ class _BodyState extends State<_Body> {
 
         return OpmlExportIdleView(
           channels: widget.channels,
+          hasPrivate: widget.hasPrivate,
           busy: state.isBusy,
           onSave: _save,
         );

@@ -7,18 +7,32 @@ class OpmlImportPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return const Scaffold(
+      appBar: _AppBar(),
+      body: _Body(),
+    );
+  }
+}
+
+class _AppBar extends StatelessWidget implements PreferredSizeWidget {
+  const _AppBar();
+
+  @override
+  Size get preferredSize {
+    return const Size.fromHeight(kToolbarHeight);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     // sheets close, pages go back
     final bool sheet = ModalRoute.of(context) is PopupRoute;
 
-    return Scaffold(
-      appBar: AppBar(
-        leading: sheet
-            ? Center(
-                child: CloseButton(),
-              )
-            : const StyledBackButton(),
-      ),
-      body: const _Body(),
+    return AppBar(
+      leading: sheet
+          ? const Center(
+              child: CloseButton(),
+            )
+          : const StyledBackButton(),
     );
   }
 }
@@ -45,28 +59,48 @@ class _BodyState extends State<_Body> {
     super.dispose();
   }
 
+  void _onStateChanged(BuildContext context, ViewState<OpmlImport> state) {
+    final OpmlImport? import = state.data;
+    if (import == null) return;
+
+    if (import.moving) {
+      if (import.arrived.isNotEmpty) HapticsHelper.selection();
+      return;
+    }
+
+    import.arrived.isEmpty ? HapticsHelper.error() : HapticsHelper.success();
+    locator<SubscriptionsCubit>().load();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<OpmlImportCubit, ViewState<OpmlImport>>(
+    return BlocConsumer<OpmlImportCubit, ViewState<OpmlImport>>(
       bloc: _cubit,
+      listener: _onStateChanged,
       builder: (context, state) {
-        if (state.isBusy) {
-          return const OpmlImportBusyView();
-        } else if (state.isReady) {
-          HapticsHelper.success();
+        final OpmlImport? import = state.data;
 
-          return OpmlImportReadyView(
-            result: state.requireData,
-            onPick: _cubit.pickAndImport,
-          );
-        } else if (state.isFailed) {
-          return OpmlImportFailedView(
-            onPick: _cubit.pickAndImport,
-          );
-        }
-
-        return OpmlImportIdleView(
-          onPick: _cubit.pickAndImport,
+        return AnimatedSwitcher(
+          duration: const Duration(milliseconds: 300),
+          child: switch (state) {
+            ViewReady() when import != null && import.moving => OpmlMovingView(
+              import: import,
+            ),
+            ViewReady() when import != null => OpmlImportReadyView(
+              result: import,
+              onPick: _cubit.pickAndImport,
+              onRetry: _cubit.retry,
+            ),
+            ViewFailed() => OpmlImportFailedView(
+              onPick: _cubit.pickAndImport,
+            ),
+            _ => OpmlImportIdleView(
+              onPick: _cubit.pickAndImport,
+              onTest: () {
+                _cubit.import(opmlTestFile);
+              },
+            ),
+          },
         );
       },
     );

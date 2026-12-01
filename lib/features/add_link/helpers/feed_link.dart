@@ -28,6 +28,28 @@ abstract final class FeedLink {
     'overcast.fm': 'Overcast',
   };
 
+  static const Set<String> _secrets = {
+    'auth',
+    'token',
+    'access_token',
+    'key',
+    'secret',
+    'sig',
+    'signature',
+    'uid',
+    'user',
+    'password',
+  };
+
+  // not always right, some hide the secret in the path
+  static bool looksPrivate(Uri uri) {
+    if (uri.userInfo.isNotEmpty) return true;
+
+    return uri.queryParametersAll.keys.any((key) {
+      return _secrets.contains(key.toLowerCase());
+    });
+  }
+
   static bool isLink(String text) {
     return _schemed.matchAsPrefix(text.trim()) != null;
   }

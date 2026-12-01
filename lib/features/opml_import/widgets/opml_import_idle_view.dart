@@ -1,13 +1,17 @@
 import 'package:bunpod/bunpod.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 class OpmlImportIdleView extends StatelessWidget {
   const OpmlImportIdleView({
     super.key,
     required this.onPick,
+    required this.onTest,
   });
 
   final VoidCallback onPick;
+  final VoidCallback onTest;
+
   @override
   Widget build(BuildContext context) {
     final ColorScheme cs = Theme.of(context).colorScheme;
@@ -58,7 +62,14 @@ class OpmlImportIdleView extends StatelessWidget {
               ),
             ),
           ),
-          64.gap,
+          48.gap,
+          if (kDebugMode) ...[
+            TextButton(
+              onPressed: onTest,
+              child: const Text('Use test file (debug only)'),
+            ),
+            8.gap,
+          ],
           ExpressiveActionButton(
             label: 'Choose OPML file',
             icon: Icons.upload_file_rounded,

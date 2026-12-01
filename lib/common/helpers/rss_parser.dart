@@ -1,3 +1,5 @@
+import 'dart:isolate';
+
 import 'package:bunpod/bunpod.dart';
 import 'package:xml/xml.dart';
 
@@ -8,6 +10,7 @@ class ParsedFeed {
     this.description,
     this.image,
     this.language,
+    this.blocked = false,
     this.episodes = const [],
   });
 
@@ -16,11 +19,21 @@ class ParsedFeed {
   final String? description;
   final String? image;
   final String? language;
+
+  // asks apps not to list it, private ones do this
+  final bool blocked;
   final List<Episode> episodes;
 }
 
 class RssParser {
   const RssParser._();
+
+  // big feeds freeze the screen otherwise
+  static Future<ParsedFeed> parseInBackground(String xml) {
+    return Isolate.run(() {
+      return parse(xml);
+    });
+  }
 
   static ParsedFeed parse(String xml) {
     final XmlElement root = XmlDocument.parse(xml.trim()).rootElement;
@@ -75,6 +88,7 @@ class RssParser {
           _text(channel, 'description') ?? _text(channel, 'itunes:summary'),
       image: image,
       language: _text(channel, 'language'),
+      blocked: _text(channel, 'itunes:block')?.toLowerCase() == 'yes',
       episodes: episodes,
     );
   }

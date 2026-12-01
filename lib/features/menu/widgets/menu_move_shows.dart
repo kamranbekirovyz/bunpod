@@ -31,8 +31,8 @@ class MenuMoveShows extends StatelessWidget {
                 left: outer,
                 right: inner,
               ),
-              onTap: () {
-                Navigator.of(context).push(
+              onTap: () async {
+                await Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) {
                       return const OpmlImportPage();

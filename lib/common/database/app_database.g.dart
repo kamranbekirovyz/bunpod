@@ -1472,6 +1472,21 @@ class $SubscriptionsTable extends Subscriptions
         type: DriftSqlType.dateTime,
         requiredDuringInsert: false,
       );
+  static const VerificationMeta _isPrivateMeta = const VerificationMeta(
+    'isPrivate',
+  );
+  @override
+  late final GeneratedColumn<bool> isPrivate = GeneratedColumn<bool>(
+    'is_private',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_private" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     channelId,
@@ -1483,6 +1498,7 @@ class $SubscriptionsTable extends Subscriptions
     image,
     language,
     lastEpisodeAt,
+    isPrivate,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1558,6 +1574,12 @@ class $SubscriptionsTable extends Subscriptions
         ),
       );
     }
+    if (data.containsKey('is_private')) {
+      context.handle(
+        _isPrivateMeta,
+        isPrivate.isAcceptableOrUnknown(data['is_private']!, _isPrivateMeta),
+      );
+    }
     return context;
   }
 
@@ -1603,6 +1625,10 @@ class $SubscriptionsTable extends Subscriptions
         DriftSqlType.dateTime,
         data['${effectivePrefix}last_episode_at'],
       ),
+      isPrivate: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_private'],
+      )!,
     );
   }
 
@@ -1622,6 +1648,7 @@ class Subscription extends DataClass implements Insertable<Subscription> {
   final String? image;
   final String? language;
   final DateTime? lastEpisodeAt;
+  final bool isPrivate;
   const Subscription({
     required this.channelId,
     this.appleId,
@@ -1632,6 +1659,7 @@ class Subscription extends DataClass implements Insertable<Subscription> {
     this.image,
     this.language,
     this.lastEpisodeAt,
+    required this.isPrivate,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1659,6 +1687,7 @@ class Subscription extends DataClass implements Insertable<Subscription> {
     if (!nullToAbsent || lastEpisodeAt != null) {
       map['last_episode_at'] = Variable<DateTime>(lastEpisodeAt);
     }
+    map['is_private'] = Variable<bool>(isPrivate);
     return map;
   }
 
@@ -1687,6 +1716,7 @@ class Subscription extends DataClass implements Insertable<Subscription> {
       lastEpisodeAt: lastEpisodeAt == null && nullToAbsent
           ? const Value.absent()
           : Value(lastEpisodeAt),
+      isPrivate: Value(isPrivate),
     );
   }
 
@@ -1705,6 +1735,7 @@ class Subscription extends DataClass implements Insertable<Subscription> {
       image: serializer.fromJson<String?>(json['image']),
       language: serializer.fromJson<String?>(json['language']),
       lastEpisodeAt: serializer.fromJson<DateTime?>(json['lastEpisodeAt']),
+      isPrivate: serializer.fromJson<bool>(json['isPrivate']),
     );
   }
   @override
@@ -1720,6 +1751,7 @@ class Subscription extends DataClass implements Insertable<Subscription> {
       'image': serializer.toJson<String?>(image),
       'language': serializer.toJson<String?>(language),
       'lastEpisodeAt': serializer.toJson<DateTime?>(lastEpisodeAt),
+      'isPrivate': serializer.toJson<bool>(isPrivate),
     };
   }
 
@@ -1733,6 +1765,7 @@ class Subscription extends DataClass implements Insertable<Subscription> {
     Value<String?> image = const Value.absent(),
     Value<String?> language = const Value.absent(),
     Value<DateTime?> lastEpisodeAt = const Value.absent(),
+    bool? isPrivate,
   }) => Subscription(
     channelId: channelId ?? this.channelId,
     appleId: appleId.present ? appleId.value : this.appleId,
@@ -1745,6 +1778,7 @@ class Subscription extends DataClass implements Insertable<Subscription> {
     lastEpisodeAt: lastEpisodeAt.present
         ? lastEpisodeAt.value
         : this.lastEpisodeAt,
+    isPrivate: isPrivate ?? this.isPrivate,
   );
   Subscription copyWithCompanion(SubscriptionsCompanion data) {
     return Subscription(
@@ -1761,6 +1795,7 @@ class Subscription extends DataClass implements Insertable<Subscription> {
       lastEpisodeAt: data.lastEpisodeAt.present
           ? data.lastEpisodeAt.value
           : this.lastEpisodeAt,
+      isPrivate: data.isPrivate.present ? data.isPrivate.value : this.isPrivate,
     );
   }
 
@@ -1775,7 +1810,8 @@ class Subscription extends DataClass implements Insertable<Subscription> {
           ..write('description: $description, ')
           ..write('image: $image, ')
           ..write('language: $language, ')
-          ..write('lastEpisodeAt: $lastEpisodeAt')
+          ..write('lastEpisodeAt: $lastEpisodeAt, ')
+          ..write('isPrivate: $isPrivate')
           ..write(')'))
         .toString();
   }
@@ -1791,6 +1827,7 @@ class Subscription extends DataClass implements Insertable<Subscription> {
     image,
     language,
     lastEpisodeAt,
+    isPrivate,
   );
   @override
   bool operator ==(Object other) =>
@@ -1804,7 +1841,8 @@ class Subscription extends DataClass implements Insertable<Subscription> {
           other.description == this.description &&
           other.image == this.image &&
           other.language == this.language &&
-          other.lastEpisodeAt == this.lastEpisodeAt);
+          other.lastEpisodeAt == this.lastEpisodeAt &&
+          other.isPrivate == this.isPrivate);
 }
 
 class SubscriptionsCompanion extends UpdateCompanion<Subscription> {
@@ -1817,6 +1855,7 @@ class SubscriptionsCompanion extends UpdateCompanion<Subscription> {
   final Value<String?> image;
   final Value<String?> language;
   final Value<DateTime?> lastEpisodeAt;
+  final Value<bool> isPrivate;
   const SubscriptionsCompanion({
     this.channelId = const Value.absent(),
     this.appleId = const Value.absent(),
@@ -1827,6 +1866,7 @@ class SubscriptionsCompanion extends UpdateCompanion<Subscription> {
     this.image = const Value.absent(),
     this.language = const Value.absent(),
     this.lastEpisodeAt = const Value.absent(),
+    this.isPrivate = const Value.absent(),
   });
   SubscriptionsCompanion.insert({
     this.channelId = const Value.absent(),
@@ -1838,6 +1878,7 @@ class SubscriptionsCompanion extends UpdateCompanion<Subscription> {
     this.image = const Value.absent(),
     this.language = const Value.absent(),
     this.lastEpisodeAt = const Value.absent(),
+    this.isPrivate = const Value.absent(),
   }) : feedUrl = Value(feedUrl);
   static Insertable<Subscription> custom({
     Expression<int>? channelId,
@@ -1849,6 +1890,7 @@ class SubscriptionsCompanion extends UpdateCompanion<Subscription> {
     Expression<String>? image,
     Expression<String>? language,
     Expression<DateTime>? lastEpisodeAt,
+    Expression<bool>? isPrivate,
   }) {
     return RawValuesInsertable({
       if (channelId != null) 'channel_id': channelId,
@@ -1860,6 +1902,7 @@ class SubscriptionsCompanion extends UpdateCompanion<Subscription> {
       if (image != null) 'image': image,
       if (language != null) 'language': language,
       if (lastEpisodeAt != null) 'last_episode_at': lastEpisodeAt,
+      if (isPrivate != null) 'is_private': isPrivate,
     });
   }
 
@@ -1873,6 +1916,7 @@ class SubscriptionsCompanion extends UpdateCompanion<Subscription> {
     Value<String?>? image,
     Value<String?>? language,
     Value<DateTime?>? lastEpisodeAt,
+    Value<bool>? isPrivate,
   }) {
     return SubscriptionsCompanion(
       channelId: channelId ?? this.channelId,
@@ -1884,6 +1928,7 @@ class SubscriptionsCompanion extends UpdateCompanion<Subscription> {
       image: image ?? this.image,
       language: language ?? this.language,
       lastEpisodeAt: lastEpisodeAt ?? this.lastEpisodeAt,
+      isPrivate: isPrivate ?? this.isPrivate,
     );
   }
 
@@ -1917,6 +1962,9 @@ class SubscriptionsCompanion extends UpdateCompanion<Subscription> {
     if (lastEpisodeAt.present) {
       map['last_episode_at'] = Variable<DateTime>(lastEpisodeAt.value);
     }
+    if (isPrivate.present) {
+      map['is_private'] = Variable<bool>(isPrivate.value);
+    }
     return map;
   }
 
@@ -1931,7 +1979,8 @@ class SubscriptionsCompanion extends UpdateCompanion<Subscription> {
           ..write('description: $description, ')
           ..write('image: $image, ')
           ..write('language: $language, ')
-          ..write('lastEpisodeAt: $lastEpisodeAt')
+          ..write('lastEpisodeAt: $lastEpisodeAt, ')
+          ..write('isPrivate: $isPrivate')
           ..write(')'))
         .toString();
   }
@@ -3030,6 +3079,7 @@ typedef $$SubscriptionsTableCreateCompanionBuilder =
       Value<String?> image,
       Value<String?> language,
       Value<DateTime?> lastEpisodeAt,
+      Value<bool> isPrivate,
     });
 typedef $$SubscriptionsTableUpdateCompanionBuilder =
     SubscriptionsCompanion Function({
@@ -3042,6 +3092,7 @@ typedef $$SubscriptionsTableUpdateCompanionBuilder =
       Value<String?> image,
       Value<String?> language,
       Value<DateTime?> lastEpisodeAt,
+      Value<bool> isPrivate,
     });
 
 class $$SubscriptionsTableFilterComposer
@@ -3095,6 +3146,11 @@ class $$SubscriptionsTableFilterComposer
 
   ColumnFilters<DateTime> get lastEpisodeAt => $composableBuilder(
     column: $table.lastEpisodeAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isPrivate => $composableBuilder(
+    column: $table.isPrivate,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -3152,6 +3208,11 @@ class $$SubscriptionsTableOrderingComposer
     column: $table.lastEpisodeAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<bool> get isPrivate => $composableBuilder(
+    column: $table.isPrivate,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$SubscriptionsTableAnnotationComposer
@@ -3193,6 +3254,9 @@ class $$SubscriptionsTableAnnotationComposer
     column: $table.lastEpisodeAt,
     builder: (column) => column,
   );
+
+  GeneratedColumn<bool> get isPrivate =>
+      $composableBuilder(column: $table.isPrivate, builder: (column) => column);
 }
 
 class $$SubscriptionsTableTableManager
@@ -3235,6 +3299,7 @@ class $$SubscriptionsTableTableManager
                 Value<String?> image = const Value.absent(),
                 Value<String?> language = const Value.absent(),
                 Value<DateTime?> lastEpisodeAt = const Value.absent(),
+                Value<bool> isPrivate = const Value.absent(),
               }) => SubscriptionsCompanion(
                 channelId: channelId,
                 appleId: appleId,
@@ -3245,6 +3310,7 @@ class $$SubscriptionsTableTableManager
                 image: image,
                 language: language,
                 lastEpisodeAt: lastEpisodeAt,
+                isPrivate: isPrivate,
               ),
           createCompanionCallback:
               ({
@@ -3257,6 +3323,7 @@ class $$SubscriptionsTableTableManager
                 Value<String?> image = const Value.absent(),
                 Value<String?> language = const Value.absent(),
                 Value<DateTime?> lastEpisodeAt = const Value.absent(),
+                Value<bool> isPrivate = const Value.absent(),
               }) => SubscriptionsCompanion.insert(
                 channelId: channelId,
                 appleId: appleId,
@@ -3267,6 +3334,7 @@ class $$SubscriptionsTableTableManager
                 image: image,
                 language: language,
                 lastEpisodeAt: lastEpisodeAt,
+                isPrivate: isPrivate,
               ),
           withReferenceMapper: (p0) => p0
               .map(

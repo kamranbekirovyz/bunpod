@@ -12,6 +12,7 @@ class Channel {
     this.language,
     this.lastEpisodeAt,
     this.feedUrl,
+    this.isPrivate = false,
   });
 
   final int? id;
@@ -23,6 +24,7 @@ class Channel {
   final String? language;
   final DateTime? lastEpisodeAt;
   final String? feedUrl;
+  final bool isPrivate;
 
   bool get addedByLink {
     final int? id = this.id;
@@ -43,6 +45,7 @@ class Channel {
         json['last_episode_at'] ?? '',
       ),
       feedUrl: json['feed_url'],
+      isPrivate: json['is_private'] ?? false,
     );
   }
 
@@ -76,6 +79,7 @@ class Channel {
       'language': language,
       'last_episode_at': lastEpisodeAt?.toIso8601String(),
       'feed_url': feedUrl,
+      'is_private': isPrivate,
     };
   }
 

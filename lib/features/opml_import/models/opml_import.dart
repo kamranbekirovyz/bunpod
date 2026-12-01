@@ -2,28 +2,55 @@ import 'package:bunpod/bunpod.dart';
 
 class OpmlImport {
   const OpmlImport({
-    required this.subscribed,
-    required this.suggestions,
-    required this.unavailable,
+    required this.total,
+    this.arrived = const [],
+    this.failed = const [],
+    this.moving = true,
   });
 
-  final List<Channel> subscribed;
+  final int total;
+  final List<Channel> arrived;
+  final List<OpmlFailure> failed;
+  final bool moving;
 
-  final List<OpmlSuggestion> suggestions;
+  int get done {
+    return arrived.length + failed.length;
+  }
 
-  final List<OpmlFeed> unavailable;
-}
+  OpmlImport arrive(Channel channel) {
+    final bool known = arrived.any((other) {
+      return other.id == channel.id;
+    });
 
-class OpmlFeed {
-  const OpmlFeed({this.title, this.url});
+    return OpmlImport(
+      // two links can be the same show
+      total: known ? total - 1 : total,
+      arrived: known ? arrived : [...arrived, channel],
+      failed: failed,
+    );
+  }
 
-  final String? title;
-  final String? url;
-}
+  OpmlImport fail(OpmlFailure failure) {
+    return OpmlImport(
+      total: total,
+      arrived: arrived,
+      failed: [...failed, failure],
+    );
+  }
 
-class OpmlSuggestion {
-  const OpmlSuggestion({required this.feed, required this.options});
+  OpmlImport retry() {
+    return OpmlImport(
+      total: total,
+      arrived: arrived,
+    );
+  }
 
-  final OpmlFeed feed;
-  final List<Channel> options;
+  OpmlImport finish() {
+    return OpmlImport(
+      total: total,
+      arrived: arrived,
+      failed: failed,
+      moving: false,
+    );
+  }
 }

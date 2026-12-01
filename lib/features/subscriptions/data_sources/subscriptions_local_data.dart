@@ -98,6 +98,7 @@ class SubscriptionsLocalData {
               image: Value(channel.image),
               language: Value(channel.language),
               lastEpisodeAt: Value(channel.lastEpisodeAt),
+              isPrivate: Value(channel.isPrivate),
             ),
       ]);
     });
@@ -121,6 +122,7 @@ class SubscriptionsLocalData {
       image: row.image,
       language: row.language,
       lastEpisodeAt: row.lastEpisodeAt,
+      isPrivate: row.isPrivate,
     );
   }
 }

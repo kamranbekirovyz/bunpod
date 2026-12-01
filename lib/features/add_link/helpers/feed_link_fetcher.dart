@@ -29,7 +29,7 @@ class FeedLinkFetcher {
 
   Future<Channel> _fetch(Uri uri, {required bool page}) async {
     final RssBody body = await _download('$uri');
-    final ParsedFeed? feed = _parse(body.xml);
+    final ParsedFeed? feed = await _parse(body.xml);
 
     if (feed == null) {
       // a website can tell where its feed is
@@ -54,7 +54,7 @@ class FeedLinkFetcher {
       );
     }
 
-    return _save('$uri', body, feed, host: uri.host);
+    return _save(uri, body, feed);
   }
 
   Future<RssBody> _download(String url) async {
@@ -70,9 +70,9 @@ class FeedLinkFetcher {
     }
   }
 
-  ParsedFeed? _parse(String xml) {
+  Future<ParsedFeed?> _parse(String xml) async {
     try {
-      final ParsedFeed feed = RssParser.parse(xml);
+      final ParsedFeed feed = await RssParser.parseInBackground(xml);
       final bool empty = feed.title == null && feed.episodes.isEmpty;
 
       return empty ? null : feed;
@@ -99,20 +99,21 @@ class FeedLinkFetcher {
   }
 
   Future<Channel> _save(
-    String url,
+    Uri uri,
     RssBody body,
-    ParsedFeed feed, {
-    required String host,
-  }) async {
+    ParsedFeed feed,
+  ) async {
+    final String url = '$uri';
     final Channel channel = Channel(
       id: FeedLink.idOf(url),
       feedUrl: url,
-      title: feed.title ?? host,
+      title: feed.title ?? uri.host,
       author: feed.author,
       description: feed.description,
       image: feed.image,
       language: feed.language,
       lastEpisodeAt: feed.episodes.firstOrNull?.publishedAt,
+      isPrivate: feed.blocked || FeedLink.looksPrivate(uri),
     );
 
     await locator<EpisodesLocalData>().saveFeed(

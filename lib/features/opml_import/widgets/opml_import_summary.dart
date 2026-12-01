@@ -11,33 +11,23 @@ class OpmlImportSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final int added = result.subscribed.length;
-    final int open = result.suggestions.length;
-    final String unsure = open == 1
-        ? 'Not sure about 1 show, help us out below.'
-        : 'Not sure about $open shows, help us out below.';
+    final int added = result.arrived.length;
 
-    final String title;
-    final String message;
-    if (added > 0) {
-      title = added == 1 ? '1 show moved in' : '$added shows moved in';
-      message = open > 0 ? unsure : 'They’re in your feed now.';
-    } else if (open > 0) {
-      title = 'Almost there';
-      message = unsure;
-    } else {
-      title = 'Hmm, nothing came along';
-      message =
-          'We couldn’t find any of these shows. They might be private, '
-          'paid, or gone for good.';
-    }
+    final String title = switch (added) {
+      0 => 'Hmm, nothing came along',
+      1 => '1 show moved in',
+      _ => '$added shows moved in',
+    };
+    final String message = added == 0
+        ? 'None of these shows answered. Check your internet and try again.'
+        : 'They’re in your feed now.';
 
     return Column(
       crossAxisAlignment: .start,
       children: [
         if (added > 0) ...[
           OpmlCoverStack(
-            channels: result.subscribed,
+            channels: result.arrived,
           ),
           24.gap,
         ],

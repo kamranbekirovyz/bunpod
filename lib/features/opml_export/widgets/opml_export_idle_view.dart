@@ -5,11 +5,13 @@ class OpmlExportIdleView extends StatelessWidget {
   const OpmlExportIdleView({
     super.key,
     required this.channels,
+    required this.hasPrivate,
     required this.busy,
     required this.onSave,
   });
 
   final List<Channel> channels;
+  final bool hasPrivate;
   final bool busy;
   final VoidCallback onSave;
 
@@ -30,8 +32,8 @@ class OpmlExportIdleView extends StatelessWidget {
           OpmlImportHero(
             title: 'Your shows are yours',
             message:
-                'They’ll fit right into any podcast app. No hard feelings. '
-                'Shows you added by link stay here.',
+                'They’ll fit right into any podcast app. No hard feelings.'
+                '${hasPrivate ? ' Your private shows stay here.' : ''}',
           ),
           64.gap,
           ExpressiveActionButton(

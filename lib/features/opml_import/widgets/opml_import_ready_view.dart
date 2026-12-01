@@ -6,16 +6,17 @@ class OpmlImportReadyView extends StatelessWidget {
     super.key,
     required this.result,
     required this.onPick,
+    required this.onRetry,
   });
 
   final OpmlImport result;
   final VoidCallback onPick;
+  final VoidCallback onRetry;
 
   @override
   Widget build(BuildContext context) {
     final ColorScheme cs = Theme.of(context).colorScheme;
-    final bool nothing =
-        result.subscribed.isEmpty && result.suggestions.isEmpty;
+    final bool nothing = result.arrived.isEmpty;
 
     return Stack(
       children: [
@@ -37,16 +38,11 @@ class OpmlImportReadyView extends StatelessWidget {
                   result: result,
                 ),
               ),
-              if (result.suggestions.isNotEmpty) ...[
-                40.gap,
-                OpmlSuggestionDeck(
-                  suggestions: result.suggestions,
-                ),
-              ],
-              if (result.unavailable.isNotEmpty) ...[
+              if (result.failed.isNotEmpty) ...[
                 32.gap,
-                OpmlMissingTile(
-                  feeds: result.unavailable,
+                OpmlMissingSection(
+                  failures: result.failed,
+                  onRetry: onRetry,
                 ),
               ],
             ],

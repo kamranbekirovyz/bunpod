@@ -65,6 +65,7 @@ class Subscriptions extends Table {
   TextColumn get image => text().nullable()();
   TextColumn get language => text().nullable()();
   DateTimeColumn get lastEpisodeAt => dateTime().nullable()();
+  BoolColumn get isPrivate => boolean().withDefault(const Constant(false))();
 
   @override
   Set<Column<Object>> get primaryKey => {channelId};
@@ -84,7 +85,7 @@ class AppDatabase extends _$AppDatabase {
     : super(executor ?? driftDatabase(name: 'bunpod'));
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   // cached_subscriptions stays for LegacySubscriptionsMigration.
   @override
@@ -100,8 +101,18 @@ class AppDatabase extends _$AppDatabase {
             await customStatement('DROP TABLE IF EXISTS $table');
           }
           await migrator.createAll();
-        } else if (from < 3) {
-          await migrator.createTable(favorites);
+          return;
+        }
+
+        if (from < 3) await migrator.createTable(favorites);
+
+        if (from < 4) {
+          await migrator.addColumn(subscriptions, subscriptions.isPrivate);
+
+          // added by link before, could be private
+          await customStatement(
+            'UPDATE subscriptions SET is_private = 1 WHERE channel_id < 0',
+          );
         }
       },
     );

@@ -14,18 +14,6 @@ abstract final class PodcastIndexEndpoints {
     return _endpoint('/podcasts/byitunesid', {'id': appleId});
   }
 
-  static Endpoint byFeedUrl(String url) {
-    return _endpoint('/podcasts/byfeedurl', {'url': url});
-  }
-
-  static Endpoint searchByTitle(String title, {required int max}) {
-    return _endpoint('/search/bytitle', {'q': title, 'max': max});
-  }
-
-  static Endpoint searchByTerm(String term, {required int max}) {
-    return _endpoint('/search/byterm', {'q': term, 'max': max});
-  }
-
   static Endpoint _endpoint(String path, Map<String, dynamic> query) {
     return Endpoint(
       url: '$_baseUrl$path',
