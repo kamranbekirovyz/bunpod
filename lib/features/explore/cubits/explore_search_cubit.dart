@@ -10,10 +10,11 @@ typedef ExploreSearch = ({
   bool loading,
 });
 
+typedef _Request = ({String query, String region});
+
 class ExploreSearchCubit extends Cubit<ExploreSearch> {
   ExploreSearchCubit() : super(_idle) {
     _subscription = _queries
-        .map((text) => text.trim())
         .debounce(_wait)
         .distinct()
         .switchMap(_search)
@@ -24,22 +25,26 @@ class ExploreSearchCubit extends Cubit<ExploreSearch> {
   static const Duration _delay = Duration(milliseconds: 400);
   static const int _minLength = 2;
 
-  final PublishSubject<String> _queries = PublishSubject<String>();
+  final PublishSubject<_Request> _queries = PublishSubject<_Request>();
   late final StreamSubscription<ExploreSearch> _subscription;
 
   ExploreSearch get _failed {
     return (query: state.query, results: state.results, loading: false);
   }
 
-  void search(String text) => _queries.add(text);
+  void search(String text, {required String region}) {
+    _queries.add((query: text.trim(), region: region));
+  }
 
-  Stream<void> _wait(String query) {
-    if (query.length < _minLength) return Stream<void>.value(null);
+  Stream<void> _wait(_Request request) {
+    if (request.query.length < _minLength) return Stream<void>.value(null);
 
     return TimerStream<void>(null, _delay);
   }
 
-  Stream<ExploreSearch> _search(String query) async* {
+  Stream<ExploreSearch> _search(_Request request) async* {
+    final String query = request.query;
+
     if (query.length < _minLength) {
       yield _idle;
       return;
@@ -48,7 +53,10 @@ class ExploreSearchCubit extends Cubit<ExploreSearch> {
     yield (query: query, results: const [], loading: true);
 
     final List<ChannelPreview> results =
-        await locator<ApplePodcastsRemoteData>().search(query);
+        await locator<ApplePodcastsRemoteData>().search(
+          query,
+          country: request.region,
+        );
 
     yield (query: query, results: results, loading: false);
   }
