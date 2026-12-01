@@ -80,6 +80,7 @@ class PlayerCubit extends Cubit<Playback> {
     await locator<PlaybackLocalData>().saveProgress(
       episode,
       position: position,
+      completed: false,
     );
   }
 
@@ -102,10 +103,10 @@ class PlayerCubit extends Cubit<Playback> {
     );
 
     if (started) _save();
-    if (paused) _save(completed: completed);
+    if (paused) _save();
   }
 
-  Future<void> _save({bool completed = false}) async {
+  Future<void> _save() async {
     final Episode? episode = state.episode;
     final String? id = episode?.id;
     if (episode == null || id == null) return;
@@ -113,7 +114,9 @@ class PlayerCubit extends Cubit<Playback> {
     final Duration position = _handler.position;
 
     locator<PreferencesLocalData>()
-        .cacheLastEpisode(episode.withPosition(position))
+        .cacheLastEpisode(
+          episode.withPosition(position).withTotal(_handler.duration),
+        )
         .ignore();
 
     emit(
@@ -131,7 +134,7 @@ class PlayerCubit extends Cubit<Playback> {
     await locator<PlaybackLocalData>().saveProgress(
       episode,
       position: position,
-      completed: completed ? true : null,
+      completed: _handler.completed,
     );
   }
 

@@ -74,7 +74,13 @@ class Episode {
   Episode withPosition(Duration? listened) {
     if (listened == null) return this;
 
-    return _copyWith(position: listened.inSeconds);
+    // played before, but listening again
+    final bool again = total - listened > const Duration(seconds: 30);
+
+    return _copyWith(
+      position: listened.inSeconds,
+      completed: again ? false : completed,
+    );
   }
 
   /// Replaces the listed length with the audio's real one, which can differ
@@ -85,7 +91,7 @@ class Episode {
     return _copyWith(duration: total.inSeconds);
   }
 
-  Episode _copyWith({int? duration, num? position}) {
+  Episode _copyWith({int? duration, num? position, bool? completed}) {
     return Episode(
       id: id,
       feedUrl: feedUrl,
@@ -99,7 +105,7 @@ class Episode {
       audioUrl: audioUrl,
       audioBytes: audioBytes,
       position: position ?? this.position,
-      completed: completed,
+      completed: completed ?? this.completed,
     );
   }
 

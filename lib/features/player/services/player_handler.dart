@@ -73,7 +73,8 @@ class PlayerHandler extends BaseAudioHandler with SeekHandler {
       ),
     );
 
-    final Duration? start = episode.completed == true ? null : episode.listened;
+    // played one starts over
+    final Duration? start = episode.played ? null : episode.listened;
     _position = start ?? Duration.zero;
     final Uri url = Uri.parse(episode.audioUrl ?? '');
     _url = url;
@@ -113,8 +114,17 @@ class PlayerHandler extends BaseAudioHandler with SeekHandler {
     }
   }
 
+  bool get completed {
+    return _player.processingState == ProcessingState.completed;
+  }
+
   @override
-  Future<void> play() => _player.play();
+  Future<void> play() async {
+    // at the end, so from the start again
+    if (completed) await _player.seek(Duration.zero);
+
+    await _player.play();
+  }
 
   @override
   Future<void> pause() => _player.pause();
