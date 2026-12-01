@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:ui';
 
 import 'package:bunpod/bunpod.dart';
 import 'package:dio/dio.dart';
@@ -7,40 +6,50 @@ import 'package:dio/dio.dart';
 class ApplePodcastsRemoteData {
   const ApplePodcastsRemoteData();
 
-  static const String _fallbackCountry = 'us';
+  Future<List<ChannelPreview>> topShows({
+    String? country,
+    int? genre,
+    int limit = 30,
+  }) async {
+    final Map<String, dynamic> body = await _get(
+      ApplePodcastsEndpoints.topShows(
+        country: country ?? Region.device.code,
+        limit: limit,
+        genre: genre,
+      ),
+    );
 
-  Future<List<ChannelPreview>> topShows({int? genre, int limit = 30}) {
-    return _withFallbackCountry((country) async {
-      final Map<String, dynamic> body = await _get(
-        ApplePodcastsEndpoints.topShows(
-          country: country,
-          limit: limit,
-          genre: genre,
-        ),
-      );
+    // `entry` is an object for one show, and missing for none.
+    final Object? entry = body['feed']?['entry'];
+    final List<dynamic> entries = switch (entry) {
+      final List<dynamic> list => list,
+      null => const [],
+      _ => [entry],
+    };
 
-      // `entry` is an object for one show, and missing for none.
-      final Object? entry = body['feed']?['entry'];
-      final List<dynamic> entries = switch (entry) {
-        final List<dynamic> list => list,
-        null => const [],
-        _ => [entry],
-      };
-
-      return [for (final dynamic entry in entries) _fromChartEntry(entry)];
-    });
+    return [
+      for (final dynamic entry in entries) _fromChartEntry(entry),
+    ];
   }
 
-  Future<List<ChannelPreview>> search(String term, {int limit = 25}) {
-    return _withFallbackCountry((country) async {
-      final Map<String, dynamic> body = await _get(
-        ApplePodcastsEndpoints.search(term, country: country, limit: limit),
-      );
+  Future<List<ChannelPreview>> search(
+    String term, {
+    String? country,
+    int limit = 25,
+  }) async {
+    final Map<String, dynamic> body = await _get(
+      ApplePodcastsEndpoints.search(
+        term,
+        country: country ?? Region.device.code,
+        limit: limit,
+      ),
+    );
 
-      final List<dynamic> results = body['results'] ?? [];
+    final List<dynamic> results = body['results'] ?? [];
 
-      return [for (final dynamic result in results) _fromSearchResult(result)];
-    });
+    return [
+      for (final dynamic result in results) _fromSearchResult(result),
+    ];
   }
 
   ChannelPreview _fromChartEntry(Map<String, dynamic> entry) {
@@ -66,23 +75,6 @@ class ApplePodcastsRemoteData {
 
   String? _resize(String? url) {
     return url?.replaceFirst(RegExp(r'/\d+x\d+bb\.\w+$'), '/600x600bb.jpg');
-  }
-
-  Future<T> _withFallbackCountry<T>(
-    Future<T> Function(String country) call,
-  ) async {
-    final String country =
-        PlatformDispatcher.instance.locale.countryCode?.toLowerCase() ??
-        _fallbackCountry;
-
-    try {
-      return await call(country);
-    } catch (error) {
-      if (country == _fallbackCountry) rethrow;
-
-      logarte.log('apple failed for "$country", using $_fallbackCountry');
-      return call(_fallbackCountry);
-    }
   }
 
   // Apple sometimes sends JSON as `text/javascript`.
