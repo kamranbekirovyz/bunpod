@@ -5,10 +5,14 @@ import 'package:motor/motor.dart';
 class PlayerSheet extends StatefulWidget {
   const PlayerSheet({
     super.key,
+    required this.episode,
+    required this.chapters,
     required this.scheme,
     required this.child,
   });
 
+  final Episode episode;
+  final ChaptersCubit chapters;
   final ColorScheme scheme;
   final Widget child;
 
@@ -36,6 +40,9 @@ class _PlayerSheetState extends State<PlayerSheet>
   // distance between closed and open, known after layout
   double _travel = 1;
 
+  // a list inside is dragging the sheet down
+  bool _pulled = false;
+
   @override
   void initState() {
     super.initState();
@@ -58,6 +65,38 @@ class _PlayerSheetState extends State<PlayerSheet>
 
     _open.value = open;
     _extent.animateTo(open ? 1 : 0, withVelocity: velocity);
+  }
+
+  bool _onScroll(ScrollNotification notification) {
+    if (notification.metrics.axis != Axis.vertical) return false;
+
+    // a list at its top, pulled down, takes the sheet with it
+    if (notification is OverscrollNotification &&
+        notification.dragDetails != null &&
+        notification.overscroll < 0) {
+      _pulled = true;
+      _extent.stop();
+      _extent.value = (_extent.value + notification.overscroll / _travel).clamp(
+        0.0,
+        1.0,
+      );
+    }
+
+    if (notification is ScrollEndNotification && _pulled) {
+      _pulled = false;
+
+      final double velocity =
+          -(notification.dragDetails?.primaryVelocity ?? 0) / _travel;
+
+      _settle(
+        velocity.abs() > PlayerSheet._flick
+            ? velocity > 0
+            : _extent.value > 0.5,
+        velocity: velocity,
+      );
+    }
+
+    return false;
   }
 
   @override
@@ -163,8 +202,24 @@ class _PlayerSheetState extends State<PlayerSheet>
                             ),
                           ),
                         ),
-                        const Expanded(
-                          child: SizedBox(),
+                        Expanded(
+                          child: NotificationListener<ScrollNotification>(
+                            onNotification: _onScroll,
+                            child: ScrollConfiguration(
+                              // no bounce or stretch, the sheet moves instead
+                              behavior: ScrollConfiguration.of(context)
+                                  .copyWith(
+                                    overscroll: false,
+                                    physics: const ClampingScrollPhysics(),
+                                  ),
+                              child: PlayerSheetBody(
+                                section: _section,
+                                episode: widget.episode,
+                                chapters: widget.chapters,
+                                scheme: cs,
+                              ),
+                            ),
+                          ),
                         ),
                       ],
                     ),

@@ -20,6 +20,20 @@ class PlayerPage extends StatefulWidget {
 }
 
 class _PlayerPageState extends State<PlayerPage> {
+  late final ChaptersCubit _chaptersCubit;
+
+  @override
+  void initState() {
+    super.initState();
+    _chaptersCubit = ChaptersCubit()..load(widget.episode);
+  }
+
+  @override
+  void dispose() {
+    _chaptersCubit.close();
+    super.dispose();
+  }
+
   void _openChannel() {
     if (widget.fromChannel) {
       Navigator.of(context).pop();
@@ -57,6 +71,8 @@ class _PlayerPageState extends State<PlayerPage> {
     final TextTheme tt = Theme.of(context).textTheme;
 
     return PlayerSheet(
+      episode: episode,
+      chapters: _chaptersCubit,
       scheme: cs,
       child: Scaffold(
         backgroundColor: cs.surface,

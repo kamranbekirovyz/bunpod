@@ -1,0 +1,42 @@
+import 'package:bunpod/bunpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+class PlayerSheetBody extends StatelessWidget {
+  const PlayerSheetBody({
+    super.key,
+    required this.section,
+    required this.episode,
+    required this.chapters,
+    required this.scheme,
+  });
+
+  final ValueNotifier<PlayerSection> section;
+  final Episode episode;
+  final ChaptersCubit chapters;
+  final ColorScheme scheme;
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<PlayerSection>(
+      valueListenable: section,
+      builder: (context, selected, _) {
+        return AnimatedSwitcher(
+          duration: const Duration(milliseconds: 200),
+          child: KeyedSubtree(
+            key: ValueKey(selected),
+            child: switch (selected) {
+              .chapters => PlayerChapters(
+                episode: episode,
+                cubit: chapters,
+                scheme: scheme,
+              ),
+              .notes => const SizedBox.expand(),
+              .people => const SizedBox.expand(),
+              .transcript => const SizedBox.expand(),
+            },
+          ),
+        );
+      },
+    );
+  }
+}

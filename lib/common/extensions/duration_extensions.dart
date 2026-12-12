@@ -9,4 +9,15 @@ extension DurationX on Duration {
 
     return '${inSeconds}s';
   }
+
+  // 13:43, or 1:02:03 from an hour on
+  String get clockLabel {
+    final int h = inHours;
+    final String m = inMinutes.remainder(60).toString();
+    final String s = inSeconds.remainder(60).toString().padLeft(2, '0');
+
+    if (h > 0) return '$h:${m.padLeft(2, '0')}:$s';
+
+    return '$m:$s';
+  }
 }
