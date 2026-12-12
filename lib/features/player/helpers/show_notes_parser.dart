@@ -142,38 +142,7 @@ abstract final class ShowNotesParser {
 
     add(_decode(html.substring(cursor)));
 
-    final List<NoteSpan> spans = _tidy(raw);
-    final Map<String, NoteLink> links = {};
-    String? previous;
-
-    for (final NoteSpan span in spans) {
-      final String? url = span.url;
-      final bool continues = url != null && url == previous;
-      previous = url;
-
-      if (url == null) continue;
-
-      final NoteLink? known = links[_key(url)];
-
-      // a link styled in pieces is still one link
-      if (known != null && continues) {
-        links[_key(url)] = NoteLink(
-          title: '${known.title}${span.text}',
-          url: url,
-        );
-      }
-
-      links.putIfAbsent(_key(url), () {
-        return NoteLink(title: span.text, url: url);
-      });
-    }
-
-    return ShowNotes(
-      spans: spans,
-      links: links.values.map((link) {
-        return NoteLink(title: link.title.trim(), url: link.url);
-      }).toList(),
-    );
+    return ShowNotes(spans: _tidy(raw));
   }
 
   // Collapses spaces, keeps at most one empty line, trims both ends and
@@ -280,11 +249,6 @@ abstract final class ShowNotesParser {
 
       return String.fromCharCode(code);
     });
-  }
-
-  // the same page with and without the last slash is one link
-  static String _key(String url) {
-    return url.endsWith('/') ? url.substring(0, url.length - 1) : url;
   }
 
   static String? _url(String value) {

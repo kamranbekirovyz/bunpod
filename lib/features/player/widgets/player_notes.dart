@@ -59,25 +59,6 @@ class PlayerNotes extends StatelessWidget {
                 spans: notes.spans,
                 scheme: scheme,
               ),
-            if (notes.links.isNotEmpty)
-              Padding(
-                padding: const .only(top: 32, bottom: 12),
-                child: Text(
-                  'Links',
-                  style: tt.labelLarge?.copyWith(
-                    color: scheme.onSurfaceVariant,
-                    fontWeight: .w700,
-                  ),
-                ),
-              ),
-            for (final NoteLink link in notes.links)
-              Padding(
-                padding: const .only(bottom: 8),
-                child: PlayerLinkTile(
-                  link: link,
-                  scheme: scheme,
-                ),
-              ),
           ],
         ),
       ),
