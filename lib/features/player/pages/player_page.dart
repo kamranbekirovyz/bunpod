@@ -56,117 +56,122 @@ class _PlayerPageState extends State<PlayerPage> {
     final ColorScheme cs = episode.scheme(context);
     final TextTheme tt = Theme.of(context).textTheme;
 
-    return Scaffold(
-      backgroundColor: cs.surface,
-      appBar: AppBar(
+    return PlayerSheet(
+      scheme: cs,
+      child: Scaffold(
         backgroundColor: cs.surface,
-        leading: const StyledBackButton(),
-      ),
-      body: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            16.gap,
-            GestureDetector(
-              onTap: _openChannel,
-              behavior: HitTestBehavior.opaque,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Flexible(
-                    child: Text(
-                      (episode.channel?.title ?? '').toUpperCase(),
-                      maxLines: 1,
-                      overflow: .ellipsis,
-                      style: tt.labelMedium?.copyWith(
-                        color: cs.onSurfaceVariant,
-                        fontWeight: FontWeight.w700,
+        appBar: AppBar(
+          backgroundColor: cs.surface,
+          leading: const StyledBackButton(),
+        ),
+        body: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              16.gap,
+              GestureDetector(
+                onTap: _openChannel,
+                behavior: HitTestBehavior.opaque,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        (episode.channel?.title ?? '').toUpperCase(),
+                        maxLines: 1,
+                        overflow: .ellipsis,
+                        style: tt.labelMedium?.copyWith(
+                          color: cs.onSurfaceVariant,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
-                  ),
-                  4.gap,
-                  Icon(
-                    Icons.chevron_right_rounded,
-                    size: 18,
-                    color: cs.onSurfaceVariant,
-                  ),
-                ],
-              ),
-            ),
-            12.gap,
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.only(right: 56),
-                child: PlayerTitle(
-                  episode: episode,
-                  scheme: cs,
+                    4.gap,
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      size: 18,
+                      color: cs.onSurfaceVariant,
+                    ),
+                  ],
                 ),
               ),
-            ),
-            24.gap,
-            EpisodeProgressBuilder(
-              episode: episode,
-              builder: (context, episode) {
-                return PlayerProgress(
-                  episode: episode,
-                  scheme: cs,
-                );
-              },
-            ),
-            8.gap,
-            BlocBuilder<PlayerCubit, Playback>(
-              bloc: locator<PlayerCubit>(),
-              builder: (context, playback) {
-                final PlayerCubit player = locator<PlayerCubit>();
-                final FavoritesCubit favorites = locator<FavoritesCubit>();
-                final bool current = playback.episode?.id == episode.id;
+              12.gap,
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.only(right: 56),
+                  child: PlayerTitle(
+                    episode: episode,
+                    scheme: cs,
+                  ),
+                ),
+              ),
+              24.gap,
+              EpisodeProgressBuilder(
+                episode: episode,
+                builder: (context, episode) {
+                  return PlayerProgress(
+                    episode: episode,
+                    scheme: cs,
+                  );
+                },
+              ),
+              8.gap,
+              BlocBuilder<PlayerCubit, Playback>(
+                bloc: locator<PlayerCubit>(),
+                builder: (context, playback) {
+                  final PlayerCubit player = locator<PlayerCubit>();
+                  final FavoritesCubit favorites = locator<FavoritesCubit>();
+                  final bool current = playback.episode?.id == episode.id;
 
-                return BlocBuilder<FavoritesCubit, List<Episode>?>(
-                  bloc: favorites,
-                  builder: (context, _) {
-                    return PlayerControls(
-                      scheme: cs,
-                      playing: current && playback.playing,
-                      loading: current && playback.loading,
-                      fav: favorites.contains(episode),
-                      onPlayPause: () {
-                        if (current && playback.playing) {
+                  return BlocBuilder<FavoritesCubit, List<Episode>?>(
+                    bloc: favorites,
+                    builder: (context, _) {
+                      return PlayerControls(
+                        scheme: cs,
+                        playing: current && playback.playing,
+                        loading: current && playback.loading,
+                        fav: favorites.contains(episode),
+                        onPlayPause: () {
+                          if (current && playback.playing) {
+                            HapticsHelper.light();
+                            player.toggle();
+                            return;
+                          }
+
+                          HapticsHelper.medium();
+                          current ? player.toggle() : player.play(episode);
+                        },
+                        onRewind: () {
+                          if (!current) return;
+
                           HapticsHelper.light();
-                          player.toggle();
-                          return;
-                        }
+                          player.rewind();
+                        },
+                        onFastForward: () {
+                          if (!current) return;
 
-                        HapticsHelper.medium();
-                        current ? player.toggle() : player.play(episode);
-                      },
-                      onRewind: () {
-                        if (!current) return;
+                          HapticsHelper.light();
+                          player.fastForward();
+                        },
+                        onFav: () {
+                          favorites.contains(episode)
+                              ? HapticsHelper.light()
+                              : HapticsHelper.success();
 
-                        HapticsHelper.light();
-                        player.rewind();
-                      },
-                      onFastForward: () {
-                        if (!current) return;
-
-                        HapticsHelper.light();
-                        player.fastForward();
-                      },
-                      onFav: () {
-                        favorites.contains(episode)
-                            ? HapticsHelper.light()
-                            : HapticsHelper.success();
-
-                        favorites.toggle(episode);
-                      },
-                      onFavLongPress: _openFavorites,
-                    );
-                  },
-                );
-              },
-            ),
-            const BottomPadding(),
-          ],
+                          favorites.toggle(episode);
+                        },
+                        onFavLongPress: _openFavorites,
+                      );
+                    },
+                  );
+                },
+              ),
+              SizedBox(
+                height: PlayerSheet.reservedOf(context),
+              ),
+            ],
+          ),
         ),
       ),
     );
