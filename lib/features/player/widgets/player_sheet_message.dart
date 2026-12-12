@@ -1,3 +1,4 @@
+import 'package:bunpod/bunpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 class PlayerSheetMessage extends StatelessWidget {
@@ -19,8 +20,10 @@ class PlayerSheetMessage extends StatelessWidget {
     final String? action = this.action;
 
     return Padding(
-      padding: const .fromLTRB(32, 48, 32, 0),
+      padding: .fromLTRB(32, 0, 32, BottomPadding.of(context)),
       child: Column(
+        mainAxisAlignment: .center,
+        crossAxisAlignment: .stretch,
         children: [
           Text(
             text,
@@ -32,12 +35,14 @@ class PlayerSheetMessage extends StatelessWidget {
           if (action != null)
             Padding(
               padding: const .only(top: 8),
-              child: TextButton(
-                onPressed: onAction,
-                style: TextButton.styleFrom(
-                  foregroundColor: scheme.primary,
+              child: Center(
+                child: TextButton(
+                  onPressed: onAction,
+                  style: TextButton.styleFrom(
+                    foregroundColor: scheme.primary,
+                  ),
+                  child: Text(action),
                 ),
-                child: Text(action),
               ),
             ),
         ],

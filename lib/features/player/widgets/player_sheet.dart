@@ -195,7 +195,7 @@ class _PlayerSheetState extends State<PlayerSheet>
                             );
                           },
                           child: Padding(
-                            padding: const .fromLTRB(20, 24, 20, 12),
+                            padding: const .fromLTRB(16, 24, 16, 16),
                             child: PlayerSheetTabs(
                               section: _section,
                               scheme: cs,

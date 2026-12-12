@@ -66,9 +66,9 @@ class PlayerChapters extends StatelessWidget {
 
             return ListView.separated(
               padding: .fromLTRB(
-                12,
-                4,
-                12,
+                8,
+                8,
+                8,
                 BottomPadding.of(context) + 16,
               ),
               itemCount: chapters.length,

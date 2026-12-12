@@ -32,14 +32,14 @@ class PlayerChapterTile extends StatelessWidget {
         final double t = progress.clamp(0.0, 1.0);
         final Color foreground = Color.lerp(
           resting,
-          scheme.onPrimaryContainer,
+          scheme.onPrimary,
           t,
         )!;
 
         return Material(
           color: Color.lerp(
-            scheme.primaryContainer.withValues(alpha: 0),
-            scheme.primaryContainer,
+            scheme.primary.withValues(alpha: 0),
+            scheme.primary,
             t,
           ),
           clipBehavior: .antiAlias,

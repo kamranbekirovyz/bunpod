@@ -14,8 +14,8 @@ class PlayerSheetTabs extends StatelessWidget {
   final ValueNotifier<PlayerSection> section;
   final ColorScheme scheme;
 
-  static const double height = 44;
-  static const double _narrow = 48;
+  static const double height = 48;
+  static const double _narrow = 56;
   static const double _gap = 4;
 
   @override

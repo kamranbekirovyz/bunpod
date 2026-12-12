@@ -30,7 +30,10 @@ class PlayerSheetBody extends StatelessWidget {
                 cubit: chapters,
                 scheme: scheme,
               ),
-              .notes => const SizedBox.expand(),
+              .notes => PlayerNotes(
+                episode: episode,
+                scheme: scheme,
+              ),
               .people => const SizedBox.expand(),
               .transcript => const SizedBox.expand(),
             },
