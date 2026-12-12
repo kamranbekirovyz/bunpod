@@ -7,12 +7,14 @@ class PlayerSheet extends StatefulWidget {
     super.key,
     required this.episode,
     required this.chapters,
+    required this.transcript,
     required this.scheme,
     required this.child,
   });
 
   final Episode episode;
   final ChaptersCubit chapters;
+  final TranscriptCubit transcript;
   final ColorScheme scheme;
   final Widget child;
 
@@ -50,6 +52,15 @@ class _PlayerSheetState extends State<PlayerSheet>
       motion: const MaterialSpringMotion.expressiveSpatialDefault(),
       vsync: this,
     );
+    _section.addListener(_onSection);
+  }
+
+  // the file is big, fetched only once the tab is looked at
+  void _onSection() {
+    if (_section.value != .transcript) return;
+    if (widget.transcript.state is! ViewIdle) return;
+
+    widget.transcript.load(widget.episode);
   }
 
   @override
@@ -216,6 +227,7 @@ class _PlayerSheetState extends State<PlayerSheet>
                                 section: _section,
                                 episode: widget.episode,
                                 chapters: widget.chapters,
+                                transcript: widget.transcript,
                                 scheme: cs,
                               ),
                             ),

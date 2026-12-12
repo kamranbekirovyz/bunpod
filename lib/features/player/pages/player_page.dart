@@ -21,16 +21,19 @@ class PlayerPage extends StatefulWidget {
 
 class _PlayerPageState extends State<PlayerPage> {
   late final ChaptersCubit _chaptersCubit;
+  late final TranscriptCubit _transcriptCubit;
 
   @override
   void initState() {
     super.initState();
     _chaptersCubit = ChaptersCubit()..load(widget.episode);
+    _transcriptCubit = TranscriptCubit();
   }
 
   @override
   void dispose() {
     _chaptersCubit.close();
+    _transcriptCubit.close();
     super.dispose();
   }
 
@@ -73,6 +76,7 @@ class _PlayerPageState extends State<PlayerPage> {
     return PlayerSheet(
       episode: episode,
       chapters: _chaptersCubit,
+      transcript: _transcriptCubit,
       scheme: cs,
       child: Scaffold(
         backgroundColor: cs.surface,

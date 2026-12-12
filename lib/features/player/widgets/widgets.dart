@@ -20,4 +20,6 @@ export 'player_sheet_message.dart';
 export 'player_sheet_tab.dart';
 export 'player_sheet_tabs.dart';
 export 'player_title.dart';
+export 'player_transcript.dart';
+export 'player_transcript_tile.dart';
 export 'seek_button.dart';

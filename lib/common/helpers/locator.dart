@@ -16,6 +16,9 @@ Future<void> setupLocator() async {
   );
   locator.registerSingleton<RssRemoteData>(const RssRemoteData());
   locator.registerSingleton<ChaptersRemoteData>(const ChaptersRemoteData());
+  locator.registerSingleton<TranscriptRemoteData>(
+    const TranscriptRemoteData(),
+  );
 
   locator.registerSingleton<PreferencesLocalData>(
     PreferencesLocalData(

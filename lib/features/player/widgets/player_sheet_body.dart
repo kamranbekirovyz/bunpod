@@ -7,12 +7,14 @@ class PlayerSheetBody extends StatelessWidget {
     required this.section,
     required this.episode,
     required this.chapters,
+    required this.transcript,
     required this.scheme,
   });
 
   final ValueNotifier<PlayerSection> section;
   final Episode episode;
   final ChaptersCubit chapters;
+  final TranscriptCubit transcript;
   final ColorScheme scheme;
 
   @override
@@ -38,7 +40,11 @@ class PlayerSheetBody extends StatelessWidget {
                 episode: episode,
                 scheme: scheme,
               ),
-              .transcript => const SizedBox.expand(),
+              .transcript => PlayerTranscript(
+                episode: episode,
+                cubit: transcript,
+                scheme: scheme,
+              ),
             },
           ),
         );
