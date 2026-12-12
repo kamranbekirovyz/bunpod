@@ -20,7 +20,12 @@ class PlayerSheetMessage extends StatelessWidget {
     final String? action = this.action;
 
     return Padding(
-      padding: .fromLTRB(32, 0, 32, BottomPadding.of(context)),
+      padding: .fromLTRB(
+        32,
+        0,
+        32,
+        BottomPadding.of(context) + PlayerMiniBar.reserved,
+      ),
       child: Column(
         mainAxisAlignment: .center,
         crossAxisAlignment: .stretch,

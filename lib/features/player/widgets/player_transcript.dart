@@ -73,7 +73,7 @@ class PlayerTranscript extends StatelessWidget {
                     8,
                     0,
                     8,
-                    BottomPadding.of(context) + 16,
+                    BottomPadding.of(context) + PlayerMiniBar.reserved + 16,
                   ),
                   itemCount: lines.length,
                   itemBuilder: (context, index) {

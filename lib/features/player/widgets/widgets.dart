@@ -7,6 +7,8 @@ export 'player_chapters.dart';
 export 'player_controls.dart';
 export 'player_inline_cover.dart';
 export 'player_link_icon.dart';
+export 'player_mini_bar.dart';
+export 'player_mini_play_button.dart';
 export 'player_notes.dart';
 export 'player_notes_text.dart';
 export 'player_people.dart';

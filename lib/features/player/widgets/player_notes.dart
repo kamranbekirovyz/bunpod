@@ -38,7 +38,7 @@ class PlayerNotes extends StatelessWidget {
           24,
           8,
           24,
-          BottomPadding.of(context) + 16,
+          BottomPadding.of(context) + PlayerMiniBar.reserved + 16,
         ),
         child: Column(
           crossAxisAlignment: .stretch,

@@ -214,23 +214,39 @@ class _PlayerSheetState extends State<PlayerSheet>
                           ),
                         ),
                         Expanded(
-                          child: NotificationListener<ScrollNotification>(
-                            onNotification: _onScroll,
-                            child: ScrollConfiguration(
-                              // no bounce or stretch, the sheet moves instead
-                              behavior: ScrollConfiguration.of(context)
-                                  .copyWith(
-                                    overscroll: false,
-                                    physics: const ClampingScrollPhysics(),
+                          child: Stack(
+                            children: [
+                              NotificationListener<ScrollNotification>(
+                                onNotification: _onScroll,
+                                child: ScrollConfiguration(
+                                  // no bounce or stretch, the sheet moves
+                                  behavior: ScrollConfiguration.of(context)
+                                      .copyWith(
+                                        overscroll: false,
+                                        physics: const ClampingScrollPhysics(),
+                                      ),
+                                  child: PlayerSheetBody(
+                                    section: _section,
+                                    episode: widget.episode,
+                                    chapters: widget.chapters,
+                                    transcript: widget.transcript,
+                                    scheme: cs,
                                   ),
-                              child: PlayerSheetBody(
-                                section: _section,
-                                episode: widget.episode,
-                                chapters: widget.chapters,
-                                transcript: widget.transcript,
-                                scheme: cs,
+                                ),
                               ),
-                            ),
+                              Positioned(
+                                left: 16,
+                                right: 16,
+                                bottom: BottomPadding.of(context),
+                                child: PlayerMiniBar(
+                                  episode: widget.episode,
+                                  scheme: cs,
+                                  onTap: () {
+                                    _settle(false);
+                                  },
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ],

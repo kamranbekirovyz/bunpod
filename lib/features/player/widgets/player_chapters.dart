@@ -69,7 +69,7 @@ class PlayerChapters extends StatelessWidget {
                 8,
                 8,
                 8,
-                BottomPadding.of(context) + 16,
+                BottomPadding.of(context) + PlayerMiniBar.reserved + 16,
               ),
               itemCount: chapters.length,
               separatorBuilder: (context, index) {

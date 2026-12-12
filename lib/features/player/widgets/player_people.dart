@@ -32,7 +32,7 @@ class PlayerPeople extends StatelessWidget {
           16,
           8,
           16,
-          BottomPadding.of(context) + 16,
+          BottomPadding.of(context) + PlayerMiniBar.reserved + 16,
         ),
         itemCount: people.length,
 
