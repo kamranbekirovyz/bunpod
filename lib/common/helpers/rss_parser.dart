@@ -49,6 +49,9 @@ class RssParser {
         _url(_child(channel, 'itunes:image')?.getAttribute('href')) ??
         _url(_text(_child(channel, 'image'), 'url'));
 
+    // people set on the show count for every episode without its own
+    final List<Person>? hosts = _people(channel);
+
     final List<Episode> episodes = [];
     DateTime? newest;
 
@@ -77,6 +80,17 @@ class RssParser {
           audioBytes: int.tryParse(enclosure?.getAttribute('length') ?? ''),
           duration: _duration(_text(item, 'itunes:duration')),
           publishedAt: publishedAt,
+          number: int.tryParse(
+            _text(item, 'itunes:episode') ??
+                _text(item, 'podcast:episode') ??
+                '',
+          ),
+          chapters: _chapters(item),
+          chaptersUrl: _url(
+            _child(item, 'podcast:chapters')?.getAttribute('url'),
+          ),
+          people: _people(item) ?? hosts,
+          transcripts: _transcripts(item),
         ),
       );
     }
@@ -139,6 +153,77 @@ class RssParser {
     );
   }
 
+  static List<Chapter>? _chapters(XmlElement item) {
+    final XmlElement? list = _child(item, 'psc:chapters');
+    if (list == null) return null;
+
+    final List<Chapter> chapters = [];
+
+    for (final XmlElement chapter in _children(list, 'psc:chapter')) {
+      final int? start = _duration(chapter.getAttribute('start'));
+      if (start == null) continue;
+
+      chapters.add(
+        Chapter(
+          start: start,
+          title: _attribute(chapter, 'title'),
+          url: _url(chapter.getAttribute('href')),
+          image: _url(chapter.getAttribute('image')),
+        ),
+      );
+    }
+
+    return chapters.isEmpty ? null : chapters;
+  }
+
+  static List<Person>? _people(XmlElement parent) {
+    final List<Person> people = [];
+
+    for (final XmlElement person in _children(parent, 'podcast:person')) {
+      final String name = person.innerText.trim();
+      if (name.isEmpty) continue;
+
+      people.add(
+        Person(
+          name: name,
+          role: _attribute(person, 'role')?.toLowerCase(),
+          url: _url(person.getAttribute('href')),
+          image: _url(person.getAttribute('img')),
+        ),
+      );
+    }
+
+    return people.isEmpty ? null : people;
+  }
+
+  static List<Transcript>? _transcripts(XmlElement item) {
+    final List<Transcript> transcripts = [];
+
+    for (final XmlElement transcript in _children(
+      item,
+      'podcast:transcript',
+    )) {
+      final String? url = _url(transcript.getAttribute('url'));
+      if (url == null) continue;
+
+      transcripts.add(
+        Transcript(
+          url: url,
+          type: _attribute(transcript, 'type')?.toLowerCase(),
+          language: _attribute(transcript, 'language'),
+        ),
+      );
+    }
+
+    return transcripts.isEmpty ? null : transcripts;
+  }
+
+  static String? _attribute(XmlElement element, String name) {
+    final String? value = element.getAttribute(name)?.trim();
+
+    return value == null || value.isEmpty ? null : value;
+  }
+
   static Iterable<XmlElement> _children(XmlElement parent, String name) {
     return parent.childElements.where((child) => child.name.qualified == name);
   }
@@ -169,7 +254,8 @@ class RssParser {
     int seconds = 0;
     for (final String part in value.split(':')) {
       final double? number = double.tryParse(part.trim());
-      if (number == null) return null;
+      // "NaN" and "Infinity" parse as numbers but cannot be rounded
+      if (number == null || !number.isFinite || number < 0) return null;
 
       seconds = seconds * 60 + number.round();
     }
