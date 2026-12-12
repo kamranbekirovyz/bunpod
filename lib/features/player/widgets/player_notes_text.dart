@@ -79,7 +79,18 @@ class _PlayerNotesTextState extends State<PlayerNotesText> {
           height: 1.5,
         ),
         children: [
-          for (int index = 0; index < widget.spans.length; index++)
+          for (int index = 0; index < widget.spans.length; index++) ...[
+            // once per link, not per styled piece of it
+            if (widget.spans[index].url != null &&
+                (index == 0 ||
+                    widget.spans[index - 1].url != widget.spans[index].url))
+              WidgetSpan(
+                alignment: .middle,
+                child: PlayerLinkIcon(
+                  url: widget.spans[index].url!,
+                  scheme: cs,
+                ),
+              ),
             TextSpan(
               text: widget.spans[index].text,
               recognizer: _taps[index],
@@ -91,6 +102,7 @@ class _PlayerNotesTextState extends State<PlayerNotesText> {
                 decorationColor: cs.primary.withValues(alpha: 0.4),
               ),
             ),
+          ],
         ],
       ),
     );
