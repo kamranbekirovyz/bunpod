@@ -16,6 +16,11 @@ class Episode {
     this.audioBytes,
     this.position,
     this.completed,
+    this.number,
+    this.chapters,
+    this.chaptersUrl,
+    this.people,
+    this.transcripts,
   });
 
   // The item's guid, or its audio URL when it has none.
@@ -32,6 +37,11 @@ class Episode {
   final int? audioBytes;
   final num? position;
   final bool? completed;
+  final int? number;
+  final List<Chapter>? chapters;
+  final String? chaptersUrl;
+  final List<Person>? people;
+  final List<Transcript>? transcripts;
 
   factory Episode.fromJson(Map<String, dynamic> json) {
     return Episode(
@@ -50,6 +60,17 @@ class Episode {
       audioBytes: json['audio_bytes'],
       position: json['position'],
       completed: json['completed'],
+      number: json['number'],
+      chapters: (json['chapters'] as List?)?.map((chapter) {
+        return Chapter.fromJson(chapter);
+      }).toList(),
+      chaptersUrl: json['chapters_url'],
+      people: (json['people'] as List?)?.map((person) {
+        return Person.fromJson(person);
+      }).toList(),
+      transcripts: (json['transcripts'] as List?)?.map((transcript) {
+        return Transcript.fromJson(transcript);
+      }).toList(),
     );
   }
 
@@ -68,6 +89,17 @@ class Episode {
       'audio_bytes': audioBytes,
       'position': position,
       'completed': completed,
+      'number': number,
+      'chapters': chapters?.map((chapter) {
+        return chapter.toJson();
+      }).toList(),
+      'chapters_url': chaptersUrl,
+      'people': people?.map((person) {
+        return person.toJson();
+      }).toList(),
+      'transcripts': transcripts?.map((transcript) {
+        return transcript.toJson();
+      }).toList(),
     };
   }
 
@@ -106,6 +138,11 @@ class Episode {
       audioBytes: audioBytes,
       position: position ?? this.position,
       completed: completed ?? this.completed,
+      number: number,
+      chapters: chapters,
+      chaptersUrl: chaptersUrl,
+      people: people,
+      transcripts: transcripts,
     );
   }
 
