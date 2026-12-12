@@ -578,6 +578,57 @@ class $RssEpisodesTable extends RssEpisodes
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _numberMeta = const VerificationMeta('number');
+  @override
+  late final GeneratedColumn<int> number = GeneratedColumn<int>(
+    'number',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _chaptersMeta = const VerificationMeta(
+    'chapters',
+  );
+  @override
+  late final GeneratedColumn<String> chapters = GeneratedColumn<String>(
+    'chapters',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _chaptersUrlMeta = const VerificationMeta(
+    'chaptersUrl',
+  );
+  @override
+  late final GeneratedColumn<String> chaptersUrl = GeneratedColumn<String>(
+    'chapters_url',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _peopleMeta = const VerificationMeta('people');
+  @override
+  late final GeneratedColumn<String> people = GeneratedColumn<String>(
+    'people',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _transcriptsMeta = const VerificationMeta(
+    'transcripts',
+  );
+  @override
+  late final GeneratedColumn<String> transcripts = GeneratedColumn<String>(
+    'transcripts',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     feedUrl,
@@ -589,6 +640,11 @@ class $RssEpisodesTable extends RssEpisodes
     audioBytes,
     duration,
     publishedAt,
+    number,
+    chapters,
+    chaptersUrl,
+    people,
+    transcripts,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -666,6 +722,42 @@ class $RssEpisodesTable extends RssEpisodes
         ),
       );
     }
+    if (data.containsKey('number')) {
+      context.handle(
+        _numberMeta,
+        number.isAcceptableOrUnknown(data['number']!, _numberMeta),
+      );
+    }
+    if (data.containsKey('chapters')) {
+      context.handle(
+        _chaptersMeta,
+        chapters.isAcceptableOrUnknown(data['chapters']!, _chaptersMeta),
+      );
+    }
+    if (data.containsKey('chapters_url')) {
+      context.handle(
+        _chaptersUrlMeta,
+        chaptersUrl.isAcceptableOrUnknown(
+          data['chapters_url']!,
+          _chaptersUrlMeta,
+        ),
+      );
+    }
+    if (data.containsKey('people')) {
+      context.handle(
+        _peopleMeta,
+        people.isAcceptableOrUnknown(data['people']!, _peopleMeta),
+      );
+    }
+    if (data.containsKey('transcripts')) {
+      context.handle(
+        _transcriptsMeta,
+        transcripts.isAcceptableOrUnknown(
+          data['transcripts']!,
+          _transcriptsMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -711,6 +803,26 @@ class $RssEpisodesTable extends RssEpisodes
         DriftSqlType.dateTime,
         data['${effectivePrefix}published_at'],
       ),
+      number: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}number'],
+      ),
+      chapters: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}chapters'],
+      ),
+      chaptersUrl: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}chapters_url'],
+      ),
+      people: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}people'],
+      ),
+      transcripts: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}transcripts'],
+      ),
     );
   }
 
@@ -730,6 +842,11 @@ class RssEpisode extends DataClass implements Insertable<RssEpisode> {
   final int? audioBytes;
   final int? duration;
   final DateTime? publishedAt;
+  final int? number;
+  final String? chapters;
+  final String? chaptersUrl;
+  final String? people;
+  final String? transcripts;
   const RssEpisode({
     required this.feedUrl,
     required this.guid,
@@ -740,6 +857,11 @@ class RssEpisode extends DataClass implements Insertable<RssEpisode> {
     this.audioBytes,
     this.duration,
     this.publishedAt,
+    this.number,
+    this.chapters,
+    this.chaptersUrl,
+    this.people,
+    this.transcripts,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -766,6 +888,21 @@ class RssEpisode extends DataClass implements Insertable<RssEpisode> {
     }
     if (!nullToAbsent || publishedAt != null) {
       map['published_at'] = Variable<DateTime>(publishedAt);
+    }
+    if (!nullToAbsent || number != null) {
+      map['number'] = Variable<int>(number);
+    }
+    if (!nullToAbsent || chapters != null) {
+      map['chapters'] = Variable<String>(chapters);
+    }
+    if (!nullToAbsent || chaptersUrl != null) {
+      map['chapters_url'] = Variable<String>(chaptersUrl);
+    }
+    if (!nullToAbsent || people != null) {
+      map['people'] = Variable<String>(people);
+    }
+    if (!nullToAbsent || transcripts != null) {
+      map['transcripts'] = Variable<String>(transcripts);
     }
     return map;
   }
@@ -795,6 +932,21 @@ class RssEpisode extends DataClass implements Insertable<RssEpisode> {
       publishedAt: publishedAt == null && nullToAbsent
           ? const Value.absent()
           : Value(publishedAt),
+      number: number == null && nullToAbsent
+          ? const Value.absent()
+          : Value(number),
+      chapters: chapters == null && nullToAbsent
+          ? const Value.absent()
+          : Value(chapters),
+      chaptersUrl: chaptersUrl == null && nullToAbsent
+          ? const Value.absent()
+          : Value(chaptersUrl),
+      people: people == null && nullToAbsent
+          ? const Value.absent()
+          : Value(people),
+      transcripts: transcripts == null && nullToAbsent
+          ? const Value.absent()
+          : Value(transcripts),
     );
   }
 
@@ -813,6 +965,11 @@ class RssEpisode extends DataClass implements Insertable<RssEpisode> {
       audioBytes: serializer.fromJson<int?>(json['audioBytes']),
       duration: serializer.fromJson<int?>(json['duration']),
       publishedAt: serializer.fromJson<DateTime?>(json['publishedAt']),
+      number: serializer.fromJson<int?>(json['number']),
+      chapters: serializer.fromJson<String?>(json['chapters']),
+      chaptersUrl: serializer.fromJson<String?>(json['chaptersUrl']),
+      people: serializer.fromJson<String?>(json['people']),
+      transcripts: serializer.fromJson<String?>(json['transcripts']),
     );
   }
   @override
@@ -828,6 +985,11 @@ class RssEpisode extends DataClass implements Insertable<RssEpisode> {
       'audioBytes': serializer.toJson<int?>(audioBytes),
       'duration': serializer.toJson<int?>(duration),
       'publishedAt': serializer.toJson<DateTime?>(publishedAt),
+      'number': serializer.toJson<int?>(number),
+      'chapters': serializer.toJson<String?>(chapters),
+      'chaptersUrl': serializer.toJson<String?>(chaptersUrl),
+      'people': serializer.toJson<String?>(people),
+      'transcripts': serializer.toJson<String?>(transcripts),
     };
   }
 
@@ -841,6 +1003,11 @@ class RssEpisode extends DataClass implements Insertable<RssEpisode> {
     Value<int?> audioBytes = const Value.absent(),
     Value<int?> duration = const Value.absent(),
     Value<DateTime?> publishedAt = const Value.absent(),
+    Value<int?> number = const Value.absent(),
+    Value<String?> chapters = const Value.absent(),
+    Value<String?> chaptersUrl = const Value.absent(),
+    Value<String?> people = const Value.absent(),
+    Value<String?> transcripts = const Value.absent(),
   }) => RssEpisode(
     feedUrl: feedUrl ?? this.feedUrl,
     guid: guid ?? this.guid,
@@ -851,6 +1018,11 @@ class RssEpisode extends DataClass implements Insertable<RssEpisode> {
     audioBytes: audioBytes.present ? audioBytes.value : this.audioBytes,
     duration: duration.present ? duration.value : this.duration,
     publishedAt: publishedAt.present ? publishedAt.value : this.publishedAt,
+    number: number.present ? number.value : this.number,
+    chapters: chapters.present ? chapters.value : this.chapters,
+    chaptersUrl: chaptersUrl.present ? chaptersUrl.value : this.chaptersUrl,
+    people: people.present ? people.value : this.people,
+    transcripts: transcripts.present ? transcripts.value : this.transcripts,
   );
   RssEpisode copyWithCompanion(RssEpisodesCompanion data) {
     return RssEpisode(
@@ -869,6 +1041,15 @@ class RssEpisode extends DataClass implements Insertable<RssEpisode> {
       publishedAt: data.publishedAt.present
           ? data.publishedAt.value
           : this.publishedAt,
+      number: data.number.present ? data.number.value : this.number,
+      chapters: data.chapters.present ? data.chapters.value : this.chapters,
+      chaptersUrl: data.chaptersUrl.present
+          ? data.chaptersUrl.value
+          : this.chaptersUrl,
+      people: data.people.present ? data.people.value : this.people,
+      transcripts: data.transcripts.present
+          ? data.transcripts.value
+          : this.transcripts,
     );
   }
 
@@ -883,7 +1064,12 @@ class RssEpisode extends DataClass implements Insertable<RssEpisode> {
           ..write('audioUrl: $audioUrl, ')
           ..write('audioBytes: $audioBytes, ')
           ..write('duration: $duration, ')
-          ..write('publishedAt: $publishedAt')
+          ..write('publishedAt: $publishedAt, ')
+          ..write('number: $number, ')
+          ..write('chapters: $chapters, ')
+          ..write('chaptersUrl: $chaptersUrl, ')
+          ..write('people: $people, ')
+          ..write('transcripts: $transcripts')
           ..write(')'))
         .toString();
   }
@@ -899,6 +1085,11 @@ class RssEpisode extends DataClass implements Insertable<RssEpisode> {
     audioBytes,
     duration,
     publishedAt,
+    number,
+    chapters,
+    chaptersUrl,
+    people,
+    transcripts,
   );
   @override
   bool operator ==(Object other) =>
@@ -912,7 +1103,12 @@ class RssEpisode extends DataClass implements Insertable<RssEpisode> {
           other.audioUrl == this.audioUrl &&
           other.audioBytes == this.audioBytes &&
           other.duration == this.duration &&
-          other.publishedAt == this.publishedAt);
+          other.publishedAt == this.publishedAt &&
+          other.number == this.number &&
+          other.chapters == this.chapters &&
+          other.chaptersUrl == this.chaptersUrl &&
+          other.people == this.people &&
+          other.transcripts == this.transcripts);
 }
 
 class RssEpisodesCompanion extends UpdateCompanion<RssEpisode> {
@@ -925,6 +1121,11 @@ class RssEpisodesCompanion extends UpdateCompanion<RssEpisode> {
   final Value<int?> audioBytes;
   final Value<int?> duration;
   final Value<DateTime?> publishedAt;
+  final Value<int?> number;
+  final Value<String?> chapters;
+  final Value<String?> chaptersUrl;
+  final Value<String?> people;
+  final Value<String?> transcripts;
   final Value<int> rowid;
   const RssEpisodesCompanion({
     this.feedUrl = const Value.absent(),
@@ -936,6 +1137,11 @@ class RssEpisodesCompanion extends UpdateCompanion<RssEpisode> {
     this.audioBytes = const Value.absent(),
     this.duration = const Value.absent(),
     this.publishedAt = const Value.absent(),
+    this.number = const Value.absent(),
+    this.chapters = const Value.absent(),
+    this.chaptersUrl = const Value.absent(),
+    this.people = const Value.absent(),
+    this.transcripts = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   RssEpisodesCompanion.insert({
@@ -948,6 +1154,11 @@ class RssEpisodesCompanion extends UpdateCompanion<RssEpisode> {
     this.audioBytes = const Value.absent(),
     this.duration = const Value.absent(),
     this.publishedAt = const Value.absent(),
+    this.number = const Value.absent(),
+    this.chapters = const Value.absent(),
+    this.chaptersUrl = const Value.absent(),
+    this.people = const Value.absent(),
+    this.transcripts = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : feedUrl = Value(feedUrl),
        guid = Value(guid);
@@ -961,6 +1172,11 @@ class RssEpisodesCompanion extends UpdateCompanion<RssEpisode> {
     Expression<int>? audioBytes,
     Expression<int>? duration,
     Expression<DateTime>? publishedAt,
+    Expression<int>? number,
+    Expression<String>? chapters,
+    Expression<String>? chaptersUrl,
+    Expression<String>? people,
+    Expression<String>? transcripts,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -973,6 +1189,11 @@ class RssEpisodesCompanion extends UpdateCompanion<RssEpisode> {
       if (audioBytes != null) 'audio_bytes': audioBytes,
       if (duration != null) 'duration': duration,
       if (publishedAt != null) 'published_at': publishedAt,
+      if (number != null) 'number': number,
+      if (chapters != null) 'chapters': chapters,
+      if (chaptersUrl != null) 'chapters_url': chaptersUrl,
+      if (people != null) 'people': people,
+      if (transcripts != null) 'transcripts': transcripts,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -987,6 +1208,11 @@ class RssEpisodesCompanion extends UpdateCompanion<RssEpisode> {
     Value<int?>? audioBytes,
     Value<int?>? duration,
     Value<DateTime?>? publishedAt,
+    Value<int?>? number,
+    Value<String?>? chapters,
+    Value<String?>? chaptersUrl,
+    Value<String?>? people,
+    Value<String?>? transcripts,
     Value<int>? rowid,
   }) {
     return RssEpisodesCompanion(
@@ -999,6 +1225,11 @@ class RssEpisodesCompanion extends UpdateCompanion<RssEpisode> {
       audioBytes: audioBytes ?? this.audioBytes,
       duration: duration ?? this.duration,
       publishedAt: publishedAt ?? this.publishedAt,
+      number: number ?? this.number,
+      chapters: chapters ?? this.chapters,
+      chaptersUrl: chaptersUrl ?? this.chaptersUrl,
+      people: people ?? this.people,
+      transcripts: transcripts ?? this.transcripts,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1033,6 +1264,21 @@ class RssEpisodesCompanion extends UpdateCompanion<RssEpisode> {
     if (publishedAt.present) {
       map['published_at'] = Variable<DateTime>(publishedAt.value);
     }
+    if (number.present) {
+      map['number'] = Variable<int>(number.value);
+    }
+    if (chapters.present) {
+      map['chapters'] = Variable<String>(chapters.value);
+    }
+    if (chaptersUrl.present) {
+      map['chapters_url'] = Variable<String>(chaptersUrl.value);
+    }
+    if (people.present) {
+      map['people'] = Variable<String>(people.value);
+    }
+    if (transcripts.present) {
+      map['transcripts'] = Variable<String>(transcripts.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1051,6 +1297,11 @@ class RssEpisodesCompanion extends UpdateCompanion<RssEpisode> {
           ..write('audioBytes: $audioBytes, ')
           ..write('duration: $duration, ')
           ..write('publishedAt: $publishedAt, ')
+          ..write('number: $number, ')
+          ..write('chapters: $chapters, ')
+          ..write('chaptersUrl: $chaptersUrl, ')
+          ..write('people: $people, ')
+          ..write('transcripts: $transcripts, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -2586,6 +2837,11 @@ typedef $$RssEpisodesTableCreateCompanionBuilder =
       Value<int?> audioBytes,
       Value<int?> duration,
       Value<DateTime?> publishedAt,
+      Value<int?> number,
+      Value<String?> chapters,
+      Value<String?> chaptersUrl,
+      Value<String?> people,
+      Value<String?> transcripts,
       Value<int> rowid,
     });
 typedef $$RssEpisodesTableUpdateCompanionBuilder =
@@ -2599,6 +2855,11 @@ typedef $$RssEpisodesTableUpdateCompanionBuilder =
       Value<int?> audioBytes,
       Value<int?> duration,
       Value<DateTime?> publishedAt,
+      Value<int?> number,
+      Value<String?> chapters,
+      Value<String?> chaptersUrl,
+      Value<String?> people,
+      Value<String?> transcripts,
       Value<int> rowid,
     });
 
@@ -2653,6 +2914,31 @@ class $$RssEpisodesTableFilterComposer
 
   ColumnFilters<DateTime> get publishedAt => $composableBuilder(
     column: $table.publishedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get number => $composableBuilder(
+    column: $table.number,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get chapters => $composableBuilder(
+    column: $table.chapters,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get chaptersUrl => $composableBuilder(
+    column: $table.chaptersUrl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get people => $composableBuilder(
+    column: $table.people,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get transcripts => $composableBuilder(
+    column: $table.transcripts,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -2710,6 +2996,31 @@ class $$RssEpisodesTableOrderingComposer
     column: $table.publishedAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get number => $composableBuilder(
+    column: $table.number,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get chapters => $composableBuilder(
+    column: $table.chapters,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get chaptersUrl => $composableBuilder(
+    column: $table.chaptersUrl,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get people => $composableBuilder(
+    column: $table.people,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get transcripts => $composableBuilder(
+    column: $table.transcripts,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$RssEpisodesTableAnnotationComposer
@@ -2751,6 +3062,25 @@ class $$RssEpisodesTableAnnotationComposer
 
   GeneratedColumn<DateTime> get publishedAt => $composableBuilder(
     column: $table.publishedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get number =>
+      $composableBuilder(column: $table.number, builder: (column) => column);
+
+  GeneratedColumn<String> get chapters =>
+      $composableBuilder(column: $table.chapters, builder: (column) => column);
+
+  GeneratedColumn<String> get chaptersUrl => $composableBuilder(
+    column: $table.chaptersUrl,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get people =>
+      $composableBuilder(column: $table.people, builder: (column) => column);
+
+  GeneratedColumn<String> get transcripts => $composableBuilder(
+    column: $table.transcripts,
     builder: (column) => column,
   );
 }
@@ -2795,6 +3125,11 @@ class $$RssEpisodesTableTableManager
                 Value<int?> audioBytes = const Value.absent(),
                 Value<int?> duration = const Value.absent(),
                 Value<DateTime?> publishedAt = const Value.absent(),
+                Value<int?> number = const Value.absent(),
+                Value<String?> chapters = const Value.absent(),
+                Value<String?> chaptersUrl = const Value.absent(),
+                Value<String?> people = const Value.absent(),
+                Value<String?> transcripts = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => RssEpisodesCompanion(
                 feedUrl: feedUrl,
@@ -2806,6 +3141,11 @@ class $$RssEpisodesTableTableManager
                 audioBytes: audioBytes,
                 duration: duration,
                 publishedAt: publishedAt,
+                number: number,
+                chapters: chapters,
+                chaptersUrl: chaptersUrl,
+                people: people,
+                transcripts: transcripts,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -2819,6 +3159,11 @@ class $$RssEpisodesTableTableManager
                 Value<int?> audioBytes = const Value.absent(),
                 Value<int?> duration = const Value.absent(),
                 Value<DateTime?> publishedAt = const Value.absent(),
+                Value<int?> number = const Value.absent(),
+                Value<String?> chapters = const Value.absent(),
+                Value<String?> chaptersUrl = const Value.absent(),
+                Value<String?> people = const Value.absent(),
+                Value<String?> transcripts = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => RssEpisodesCompanion.insert(
                 feedUrl: feedUrl,
@@ -2830,6 +3175,11 @@ class $$RssEpisodesTableTableManager
                 audioBytes: audioBytes,
                 duration: duration,
                 publishedAt: publishedAt,
+                number: number,
+                chapters: chapters,
+                chaptersUrl: chaptersUrl,
+                people: people,
+                transcripts: transcripts,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:bunpod/bunpod.dart';
 import 'package:drift/drift.dart';
 
@@ -62,6 +64,29 @@ class EpisodesLocalData {
               audioBytes: Value(episode.audioBytes),
               duration: Value(episode.duration),
               publishedAt: Value(episode.publishedAt),
+              number: Value(episode.number),
+              chapters: Value(
+                _encode(
+                  episode.chapters?.map((chapter) {
+                    return chapter.toJson();
+                  }),
+                ),
+              ),
+              chaptersUrl: Value(episode.chaptersUrl),
+              people: Value(
+                _encode(
+                  episode.people?.map((person) {
+                    return person.toJson();
+                  }),
+                ),
+              ),
+              transcripts: Value(
+                _encode(
+                  episode.transcripts?.map((transcript) {
+                    return transcript.toJson();
+                  }),
+                ),
+              ),
             ),
         ]);
       });
@@ -167,6 +192,36 @@ class EpisodesLocalData {
       audioBytes: episode.audioBytes,
       position: progress?.position,
       completed: progress?.completed,
+      number: episode.number,
+      chapters: _decode(episode.chapters)?.map((chapter) {
+        return Chapter.fromJson(chapter);
+      }).toList(),
+      chaptersUrl: episode.chaptersUrl,
+      people: _decode(episode.people)?.map((person) {
+        return Person.fromJson(person);
+      }).toList(),
+      transcripts: _decode(episode.transcripts)?.map((transcript) {
+        return Transcript.fromJson(transcript);
+      }).toList(),
     );
+  }
+
+  String? _encode(Iterable<Map<String, dynamic>>? items) {
+    if (items == null) return null;
+
+    return jsonEncode(items.toList());
+  }
+
+  List<Map<String, dynamic>>? _decode(String? json) {
+    if (json == null) return null;
+
+    try {
+      return (jsonDecode(json) as List)
+          .whereType<Map<String, dynamic>>()
+          .toList();
+    } catch (_) {
+      // not what we wrote, so treat as missing
+      return null;
+    }
   }
 }

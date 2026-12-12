@@ -28,6 +28,11 @@ class RssEpisodes extends Table {
   IntColumn get audioBytes => integer().nullable()();
   IntColumn get duration => integer().nullable()();
   DateTimeColumn get publishedAt => dateTime().nullable()();
+  IntColumn get number => integer().nullable()();
+  TextColumn get chapters => text().nullable()();
+  TextColumn get chaptersUrl => text().nullable()();
+  TextColumn get people => text().nullable()();
+  TextColumn get transcripts => text().nullable()();
 
   @override
   Set<Column<Object>> get primaryKey => {feedUrl, guid};
@@ -85,7 +90,7 @@ class AppDatabase extends _$AppDatabase {
     : super(executor ?? driftDatabase(name: 'bunpod'));
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   // cached_subscriptions stays for LegacySubscriptionsMigration.
   @override
@@ -126,6 +131,20 @@ class AppDatabase extends _$AppDatabase {
                 WHERE instr(title, char(65533)) > 0
                   OR instr(description, char(65533)) > 0
               )
+          ''');
+        }
+
+        if (from < 6) {
+          await migrator.addColumn(rssEpisodes, rssEpisodes.number);
+          await migrator.addColumn(rssEpisodes, rssEpisodes.chapters);
+          await migrator.addColumn(rssEpisodes, rssEpisodes.chaptersUrl);
+          await migrator.addColumn(rssEpisodes, rssEpisodes.people);
+          await migrator.addColumn(rssEpisodes, rssEpisodes.transcripts);
+
+          // saved episodes lack the new fields, so download again
+          await customStatement('''
+            UPDATE rss_feeds
+            SET etag = NULL, last_modified = NULL, refreshed_at = 0
           ''');
         }
       },
