@@ -21,6 +21,23 @@ class Chapter {
     );
   }
 
+  // An entry of a podcast namespace chapters file.
+  factory Chapter.fromFile(Map<String, dynamic> json) {
+    final Object? start = json['startTime'];
+    final Object? title = json['title'];
+    final Object? url = json['url'];
+    final Object? image = json['img'];
+
+    return Chapter(
+      start: start is num && start.isFinite && start >= 0
+          ? start.round()
+          : null,
+      title: title is String && title.trim().isNotEmpty ? title.trim() : null,
+      url: url is String && url.startsWith('http') ? url : null,
+      image: image is String && image.startsWith('http') ? image : null,
+    );
+  }
+
   Map<String, dynamic> toJson() {
     return {
       'start': start,

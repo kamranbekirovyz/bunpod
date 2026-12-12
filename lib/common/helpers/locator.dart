@@ -15,6 +15,7 @@ Future<void> setupLocator() async {
     const ApplePodcastsRemoteData(),
   );
   locator.registerSingleton<RssRemoteData>(const RssRemoteData());
+  locator.registerSingleton<ChaptersRemoteData>(const ChaptersRemoteData());
 
   locator.registerSingleton<PreferencesLocalData>(
     PreferencesLocalData(
