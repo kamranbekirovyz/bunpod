@@ -1,6 +1,17 @@
 import 'package:bunpod/bunpod.dart';
 
 const Map<String, ChangelogRelease> changelogEntries = {
+  '1.3.0': ChangelogRelease(
+    changes: [
+      'Pull up from the bottom of the player to see more about the episode',
+      'Read the episode’s notes and open its links',
+      'See the chapters and tap one to jump to it',
+      'See who’s in the episode',
+      'Read along with the transcript while you listen',
+      'Not every show shares chapters, people or a transcript, so some '
+          'episodes have less to show',
+    ],
+  ),
   '1.2.0': ChangelogRelease(
     changes: [
       'You can save episodes to favorites now, just tap the heart',
