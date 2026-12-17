@@ -1,6 +1,6 @@
 enum PlayerSection {
-  chapters('Chapters'),
   notes('Notes'),
+  chapters('Chapters'),
   people('People'),
   transcript('Transcript');
 

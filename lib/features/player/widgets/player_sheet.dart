@@ -40,7 +40,7 @@ class _PlayerSheetState extends State<PlayerSheet>
 
   // far enough up for the tabs to be seen, also mid-drag
   final ValueNotifier<bool> _raised = ValueNotifier(false);
-  final ValueNotifier<PlayerSection> _section = ValueNotifier(.chapters);
+  final ValueNotifier<PlayerSection> _section = ValueNotifier(.notes);
 
   // distance between closed and open, known after layout
   double _travel = 1;
