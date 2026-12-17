@@ -10,6 +10,7 @@ const String _channelSeeds = 'channel_seeds';
 const String _lastSeenVersion = 'last_seen_version';
 const String _welcomed = 'welcomed';
 const String _exploreRegion = 'explore_region';
+const String _detailsOpened = 'details_opened';
 
 class PreferencesLocalData {
   const PreferencesLocalData({required this.sharedPreferences});
@@ -82,5 +83,12 @@ class PreferencesLocalData {
 
   Future<void> cacheExploreRegion(String code) {
     return sharedPreferences.setString(_exploreRegion, code);
+  }
+
+  /// Whether the player's details sheet was ever opened. Until then it peeks.
+  bool get detailsOpened => sharedPreferences.getBool(_detailsOpened) ?? false;
+
+  Future<void> cacheDetailsOpened() {
+    return sharedPreferences.setBool(_detailsOpened, true);
   }
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bunpod/bunpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:motor/motor.dart';
@@ -20,6 +22,9 @@ class PlayerSheet extends StatefulWidget {
 
   static const double _gap = 16;
   static const double _flick = 0.7;
+
+  // how far the closed sheet lifts to show it can be opened
+  static const double _peek = 48;
 
   // space the page leaves at its bottom for the closed sheet
   static double reservedOf(BuildContext context) {
@@ -48,6 +53,11 @@ class _PlayerSheetState extends State<PlayerSheet>
   // a list inside is dragging the sheet down
   bool _pulled = false;
 
+  // peeks up and down until the sheet was opened once, ever
+  Timer? _peekTimer;
+  bool _peeking = false;
+  bool _dragging = false;
+
   @override
   void initState() {
     super.initState();
@@ -57,6 +67,33 @@ class _PlayerSheetState extends State<PlayerSheet>
     );
     _section.addListener(_onSection);
     _extent.addListener(_onExtent);
+
+    if (!locator<PreferencesLocalData>().detailsOpened) {
+      // after the page has slid in
+      _peekTimer = Timer(const Duration(milliseconds: 900), _peekUp);
+    }
+  }
+
+  void _peekUp() {
+    final bool idle =
+        !_dragging &&
+        ModalRoute.of(context)?.isCurrent == true &&
+        !MediaQuery.disableAnimationsOf(context);
+
+    if (idle) {
+      _peeking = true;
+      _extent.animateTo(PlayerSheet._peek / _travel);
+    }
+
+    _peekTimer = Timer(const Duration(milliseconds: 450), _peekDown);
+  }
+
+  void _peekDown() {
+    // a finger may have taken over meanwhile
+    if (_peeking) _extent.animateTo(0);
+
+    _peeking = false;
+    _peekTimer = Timer(const Duration(milliseconds: 2000), _peekUp);
   }
 
   void _onExtent() {
@@ -73,6 +110,7 @@ class _PlayerSheetState extends State<PlayerSheet>
 
   @override
   void dispose() {
+    _peekTimer?.cancel();
     _extent.dispose();
     _open.dispose();
     _raised.dispose();
@@ -82,6 +120,16 @@ class _PlayerSheetState extends State<PlayerSheet>
 
   void _settle(bool open, {double velocity = 0}) {
     if (open != _open.value) HapticsHelper.light();
+
+    _dragging = false;
+    _peeking = false;
+
+    // found it, no more peeking
+    if (open && _peekTimer != null) {
+      _peekTimer?.cancel();
+      _peekTimer = null;
+      locator<PreferencesLocalData>().cacheDetailsOpened();
+    }
 
     _open.value = open;
     _extent.animateTo(open ? 1 : 0, withVelocity: velocity);
@@ -153,6 +201,8 @@ class _PlayerSheetState extends State<PlayerSheet>
           return GestureDetector(
             behavior: .translucent,
             onVerticalDragStart: (_) {
+              _dragging = true;
+              _peeking = false;
               _extent.stop();
             },
             onVerticalDragUpdate: (details) {
