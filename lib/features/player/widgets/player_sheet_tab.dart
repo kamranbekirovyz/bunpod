@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:bunpod/bunpod.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 class PlayerSheetTab extends StatelessWidget {
@@ -9,6 +10,8 @@ class PlayerSheetTab extends StatelessWidget {
     required this.section,
     required this.selected,
     required this.progress,
+    required this.photos,
+    required this.open,
     required this.scheme,
     required this.onTap,
   });
@@ -18,6 +21,10 @@ class PlayerSheetTab extends StatelessWidget {
 
   // 0 when narrow, 1 when it is the selected one, the spring may overshoot
   final double progress;
+
+  // people's photos, shown in place of the people icon when there are any
+  final List<String> photos;
+  final ValueListenable<bool> open;
   final ColorScheme scheme;
   final VoidCallback onTap;
 
@@ -30,10 +37,12 @@ class PlayerSheetTab extends StatelessWidget {
       t,
     )!;
 
+    final Color background = Color.lerp(scheme.surface, scheme.primary, t)!;
+
     return Tooltip(
       message: section.label,
       child: Material(
-        color: Color.lerp(scheme.surface, scheme.primary, t),
+        color: background,
         clipBehavior: .antiAlias,
         shape: RoundedRectangleBorder(
           borderRadius: .circular(lerpDouble(10, 22, t)!),
@@ -43,16 +52,31 @@ class PlayerSheetTab extends StatelessWidget {
           child: Row(
             mainAxisAlignment: .center,
             children: [
-              Icon(
-                switch (section) {
-                  .chapters => Icons.format_list_bulleted_rounded,
-                  .notes => Icons.notes_rounded,
-                  .people => Icons.group_outlined,
-                  .transcript => Icons.chat_bubble_outline_rounded,
-                },
-                size: 20,
-                color: foreground,
-              ),
+              if (section == .people && photos.isNotEmpty)
+                // shrinks instead of overflowing while the tab bounces
+                Flexible(
+                  child: FittedBox(
+                    fit: .scaleDown,
+                    child: PlayerPeopleStack(
+                      images: photos,
+                      open: open,
+                      wide: selected,
+                      ring: background,
+                      scheme: scheme,
+                    ),
+                  ),
+                )
+              else
+                Icon(
+                  switch (section) {
+                    .chapters => Icons.format_list_bulleted_rounded,
+                    .notes => Icons.notes_rounded,
+                    .people => Icons.group_outlined,
+                    .transcript => Icons.chat_bubble_outline_rounded,
+                  },
+                  size: 20,
+                  color: foreground,
+                ),
               if (selected)
                 Flexible(
                   child: Padding(

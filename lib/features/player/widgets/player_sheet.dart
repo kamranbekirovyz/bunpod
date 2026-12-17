@@ -37,6 +37,9 @@ class _PlayerSheetState extends State<PlayerSheet>
   // 0 closed, 1 open
   late final SingleMotionController _extent;
   final ValueNotifier<bool> _open = ValueNotifier(false);
+
+  // far enough up for the tabs to be seen, also mid-drag
+  final ValueNotifier<bool> _raised = ValueNotifier(false);
   final ValueNotifier<PlayerSection> _section = ValueNotifier(.chapters);
 
   // distance between closed and open, known after layout
@@ -53,6 +56,11 @@ class _PlayerSheetState extends State<PlayerSheet>
       vsync: this,
     );
     _section.addListener(_onSection);
+    _extent.addListener(_onExtent);
+  }
+
+  void _onExtent() {
+    _raised.value = _extent.value > 0.3;
   }
 
   // the file is big, fetched only once the tab is looked at
@@ -67,6 +75,7 @@ class _PlayerSheetState extends State<PlayerSheet>
   void dispose() {
     _extent.dispose();
     _open.dispose();
+    _raised.dispose();
     _section.dispose();
     super.dispose();
   }
@@ -113,6 +122,12 @@ class _PlayerSheetState extends State<PlayerSheet>
   @override
   Widget build(BuildContext context) {
     final ColorScheme cs = widget.scheme;
+
+    // the show's colour, darkened, reads cleaner than plain black
+    final Color tint = Color.alphaBlend(
+      cs.primary.withValues(alpha: 0.3),
+      cs.shadow,
+    );
     final EdgeInsets insets = MediaQuery.viewPaddingOf(context);
 
     return ValueListenableBuilder<bool>(
@@ -172,84 +187,113 @@ class _PlayerSheetState extends State<PlayerSheet>
                       child: child!,
                     );
                   },
-                  child: Material(
-                    // softer than the container, still solid
-                    color: Color.alphaBlend(
-                      cs.tertiaryContainer.withValues(alpha: 0.15),
-                      cs.surface,
-                    ),
-                    elevation: 16,
-                    shadowColor: cs.shadow,
-                    surfaceTintColor: Colors.transparent,
-                    clipBehavior: .antiAlias,
-                    shape: const RoundedRectangleBorder(
-                      borderRadius: .vertical(
+                  child: DecoratedBox(
+                    // cast upward, tinted like the page so it is never a grey
+                    // smudge, and pulled in so it stays off the controls
+                    decoration: BoxDecoration(
+                      borderRadius: const .vertical(
                         top: .circular(28),
                       ),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: .stretch,
-                      children: [
-                        PlayerSheetHandle(
-                          scheme: cs,
-                          onTap: () {
-                            _settle(!_open.value);
-                          },
+                      boxShadow: [
+                        BoxShadow(
+                          color: tint.withValues(alpha: 0.12),
+                          blurRadius: 20,
+                          spreadRadius: -6,
+                          offset: const Offset(0, -6),
                         ),
-                        AnimatedBuilder(
-                          animation: _extent,
-                          builder: (context, child) {
-                            // closed, only the handle shows
-                            return Opacity(
-                              opacity: (_extent.value * 4).clamp(0.0, 1.0),
-                              child: child,
-                            );
-                          },
-                          child: Padding(
-                            padding: const .fromLTRB(16, 24, 16, 16),
-                            child: PlayerSheetTabs(
-                              section: _section,
-                              scheme: cs,
-                            ),
-                          ),
+                        BoxShadow(
+                          color: tint.withValues(alpha: 0.08),
+                          blurRadius: 8,
+                          spreadRadius: -2,
+                          offset: const Offset(0, -2),
                         ),
-                        Expanded(
-                          child: Stack(
-                            children: [
-                              NotificationListener<ScrollNotification>(
-                                onNotification: _onScroll,
-                                child: ScrollConfiguration(
-                                  // no bounce or stretch, the sheet moves
-                                  behavior: ScrollConfiguration.of(context)
-                                      .copyWith(
-                                        overscroll: false,
-                                        physics: const ClampingScrollPhysics(),
-                                      ),
-                                  child: PlayerSheetBody(
-                                    section: _section,
-                                    episode: widget.episode,
-                                    chapters: widget.chapters,
-                                    transcript: widget.transcript,
-                                    scheme: cs,
-                                  ),
-                                ),
-                              ),
-                              Positioned(
-                                left: 16,
-                                right: 16,
-                                bottom: BottomPadding.of(context),
-                                child: PlayerMiniBar(
-                                  episode: widget.episode,
-                                  scheme: cs,
-                                  onTap: () {
-                                    _settle(false);
-                                  },
-                                ),
-                              ),
-                            ],
-                          ),
+                        BoxShadow(
+                          color: tint.withValues(alpha: 0.06),
+                          blurRadius: 1,
+                          offset: const Offset(0, -0.5),
                         ),
                       ],
+                    ),
+                    child: Material(
+                      // softer than the container, still solid
+                      color: Color.alphaBlend(
+                        cs.tertiaryContainer.withValues(alpha: 0.1),
+                        cs.surface,
+                      ),
+                      surfaceTintColor: Colors.transparent,
+                      clipBehavior: .antiAlias,
+                      shape: const RoundedRectangleBorder(
+                        borderRadius: .vertical(
+                          top: .circular(28),
+                        ),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: .stretch,
+                        children: [
+                          PlayerSheetHandle(
+                            scheme: cs,
+                            onTap: () {
+                              _settle(!_open.value);
+                            },
+                          ),
+                          AnimatedBuilder(
+                            animation: _extent,
+                            builder: (context, child) {
+                              // closed, only the handle shows
+                              return Opacity(
+                                opacity: (_extent.value * 4).clamp(0.0, 1.0),
+                                child: child,
+                              );
+                            },
+                            child: Padding(
+                              padding: const .fromLTRB(16, 24, 16, 16),
+                              child: PlayerSheetTabs(
+                                section: _section,
+                                people: widget.episode.people ?? const [],
+                                open: _raised,
+                                scheme: cs,
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            child: Stack(
+                              children: [
+                                NotificationListener<ScrollNotification>(
+                                  onNotification: _onScroll,
+                                  child: ScrollConfiguration(
+                                    // no bounce or stretch, the sheet moves
+                                    behavior: ScrollConfiguration.of(context)
+                                        .copyWith(
+                                          overscroll: false,
+                                          physics:
+                                              const ClampingScrollPhysics(),
+                                        ),
+                                    child: PlayerSheetBody(
+                                      section: _section,
+                                      episode: widget.episode,
+                                      chapters: widget.chapters,
+                                      transcript: widget.transcript,
+                                      scheme: cs,
+                                    ),
+                                  ),
+                                ),
+                                Positioned(
+                                  left: 16,
+                                  right: 16,
+                                  bottom: BottomPadding.of(context),
+                                  child: PlayerMiniBar(
+                                    episode: widget.episode,
+                                    scheme: cs,
+                                    onTap: () {
+                                      _settle(false);
+                                    },
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),

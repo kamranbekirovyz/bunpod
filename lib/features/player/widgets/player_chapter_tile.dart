@@ -32,14 +32,14 @@ class PlayerChapterTile extends StatelessWidget {
         final double t = progress.clamp(0.0, 1.0);
         final Color foreground = Color.lerp(
           resting,
-          scheme.onPrimary,
+          scheme.onSurface,
           t,
         )!;
 
         return Material(
           color: Color.lerp(
-            scheme.primary.withValues(alpha: 0),
-            scheme.primary,
+            scheme.surface.withValues(alpha: 0),
+            scheme.surface,
             t,
           ),
           clipBehavior: .antiAlias,
@@ -62,7 +62,9 @@ class PlayerChapterTile extends StatelessWidget {
                       child: Text(
                         Duration(seconds: chapter.start ?? 0).clockLabel,
                         style: tt.labelLarge?.copyWith(
-                          color: foreground,
+                          // only the time takes the accent
+                          color: Color.lerp(foreground, scheme.primary, t),
+                          fontWeight: current ? .w700 : null,
                           fontFeatures: const [
                             .tabularFigures(),
                           ],

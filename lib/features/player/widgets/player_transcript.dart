@@ -50,57 +50,10 @@ class PlayerTranscript extends StatelessWidget {
           );
         }
 
-        return EpisodeProgressBuilder(
+        return PlayerTranscriptList(
           episode: episode,
-          builder: (context, episode) {
-            final Duration listened = episode.listened;
-
-            // last one that already started
-            final int current = lines.lastIndexWhere((line) {
-              return line.start <= listened;
-            });
-
-            return MediaQuery.removePadding(
-              context: context,
-              removeTop: true,
-              child: ScrollConfiguration(
-                // paragraphs differ in height, the bar would jump around
-                behavior: ScrollConfiguration.of(context).copyWith(
-                  scrollbars: false,
-                ),
-                child: ListView.builder(
-                  padding: .fromLTRB(
-                    8,
-                    0,
-                    8,
-                    BottomPadding.of(context) + PlayerMiniBar.reserved + 16,
-                  ),
-                  itemCount: lines.length,
-                  itemBuilder: (context, index) {
-                    final TranscriptLine line = lines[index];
-
-                    return PlayerTranscriptTile(
-                      line: line,
-                      named:
-                          index == 0 ||
-                          lines[index - 1].speaker != line.speaker,
-                      current: index == current,
-                      passed: index < current,
-                      scheme: scheme,
-                      onTap: () async {
-                        HapticsHelper.light();
-
-                        final PlayerCubit player = locator<PlayerCubit>();
-
-                        await player.seekEpisode(episode, line.start);
-                        await player.play(episode);
-                      },
-                    );
-                  },
-                ),
-              ),
-            );
-          },
+          lines: lines,
+          scheme: scheme,
         );
       },
     );

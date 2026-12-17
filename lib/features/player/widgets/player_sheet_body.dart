@@ -24,6 +24,13 @@ class PlayerSheetBody extends StatelessWidget {
       builder: (context, selected, _) {
         return AnimatedSwitcher(
           duration: const Duration(milliseconds: 200),
+          // fill the sheet, so a short tab is not centred while it fades in
+          layoutBuilder: (current, previous) {
+            return Stack(
+              fit: .expand,
+              children: [...previous, ?current],
+            );
+          },
           child: KeyedSubtree(
             key: ValueKey(selected),
             child: switch (selected) {

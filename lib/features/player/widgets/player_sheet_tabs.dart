@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:bunpod/bunpod.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:motor/motor.dart';
 
@@ -8,10 +9,14 @@ class PlayerSheetTabs extends StatelessWidget {
   const PlayerSheetTabs({
     super.key,
     required this.section,
+    required this.people,
+    required this.open,
     required this.scheme,
   });
 
   final ValueNotifier<PlayerSection> section;
+  final List<Person> people;
+  final ValueListenable<bool> open;
   final ColorScheme scheme;
 
   static const double height = 48;
@@ -21,6 +26,15 @@ class PlayerSheetTabs extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final int others = PlayerSection.values.length - 1;
+    final List<String> photos = people
+        .map((person) {
+          return person.image ?? '';
+        })
+        .where((image) {
+          return image.isNotEmpty;
+        })
+        .toSet()
+        .toList();
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -52,6 +66,8 @@ class PlayerSheetTabs extends StatelessWidget {
                             section: tab,
                             selected: tab == selected,
                             progress: progress,
+                            photos: photos,
+                            open: open,
                             scheme: scheme,
                             onTap: () {
                               if (tab == selected) return;

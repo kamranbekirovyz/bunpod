@@ -24,29 +24,52 @@ class PlayerPeople extends StatelessWidget {
       );
     }
 
-    return MediaQuery.removePadding(
-      context: context,
-      removeTop: true,
-      child: ListView.separated(
-        padding: .fromLTRB(
-          16,
-          8,
-          16,
-          BottomPadding.of(context) + PlayerMiniBar.reserved + 16,
-        ),
-        itemCount: people.length,
+    // an odd one out leads on a full width card, the rest sit in pairs
+    final int lead = people.length.isOdd ? 1 : 0;
 
-        itemBuilder: (context, index) {
-          final Person person = people[index];
-
-          return PlayerPersonTile(
-            person: person,
-            scheme: scheme,
-          );
-        },
-        separatorBuilder: (context, index) {
-          return const SizedBox(height: 8);
-        },
+    return SingleChildScrollView(
+      padding: .fromLTRB(
+        16,
+        8,
+        16,
+        BottomPadding.of(context) + PlayerMiniBar.reserved + 16,
+      ),
+      child: Column(
+        spacing: 8,
+        children: [
+          if (lead == 1)
+            PlayerPersonCard(
+              person: people.first,
+              index: 0,
+              wide: true,
+              scheme: scheme,
+            ),
+          for (int i = lead; i < people.length; i += 2)
+            IntrinsicHeight(
+              child: Row(
+                spacing: 8,
+                crossAxisAlignment: .stretch,
+                children: [
+                  Expanded(
+                    child: PlayerPersonCard(
+                      person: people[i],
+                      index: i,
+                      wide: false,
+                      scheme: scheme,
+                    ),
+                  ),
+                  Expanded(
+                    child: PlayerPersonCard(
+                      person: people[i + 1],
+                      index: i + 1,
+                      wide: false,
+                      scheme: scheme,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
       ),
     );
   }
