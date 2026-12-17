@@ -26,6 +26,15 @@ class PlayerSheet extends StatefulWidget {
   // how far the closed sheet lifts to show it can be opened
   static const double _peek = 48;
 
+  static const Motion _spring = MaterialSpringMotion.expressiveSpatialDefault();
+
+  // the fast expressive spring, looser, so a peek visibly bounces
+  static final Motion _bounce =
+      const MaterialSpringMotion.expressiveSpatialFast().copyWith(
+        damping: 0.45,
+        stiffness: 500,
+      );
+
   // space the page leaves at its bottom for the closed sheet
   static double reservedOf(BuildContext context) {
     return _gap +
@@ -62,7 +71,7 @@ class _PlayerSheetState extends State<PlayerSheet>
   void initState() {
     super.initState();
     _extent = SingleMotionController(
-      motion: const MaterialSpringMotion.expressiveSpatialDefault(),
+      motion: PlayerSheet._spring,
       vsync: this,
     );
     _section.addListener(_onSection);
@@ -82,10 +91,11 @@ class _PlayerSheetState extends State<PlayerSheet>
 
     if (idle) {
       _peeking = true;
+      _extent.motion = PlayerSheet._bounce;
       _extent.animateTo(PlayerSheet._peek / _travel);
     }
 
-    _peekTimer = Timer(const Duration(milliseconds: 450), _peekDown);
+    _peekTimer = Timer(const Duration(milliseconds: 700), _peekDown);
   }
 
   void _peekDown() {
@@ -132,6 +142,7 @@ class _PlayerSheetState extends State<PlayerSheet>
     }
 
     _open.value = open;
+    _extent.motion = PlayerSheet._spring;
     _extent.animateTo(open ? 1 : 0, withVelocity: velocity);
   }
 
