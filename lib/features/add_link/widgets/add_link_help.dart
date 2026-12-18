@@ -4,35 +4,28 @@ import 'package:material_ui/material_ui.dart';
 class AddLinkHelp extends StatelessWidget {
   const AddLinkHelp({super.key});
 
-  static const List<(IconData, String, String)> _tips = [
-    (
-      Icons.volunteer_activism_rounded,
-      'Paid or members only show',
-      'Look for “RSS link” where you pay for it, like Patreon.',
-    ),
-    (
-      Icons.language_rounded,
-      'Show’s own website',
-      'Look for an “RSS” button. Website link often works too.',
-    ),
-    (
-      Icons.lock_rounded,
-      'Keep private links to yourself',
-      'They stay on this phone and are left out of exports.',
-    ),
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = context.l10n;
+
     return MenuSection(
-      label: 'Where do I find it?',
+      label: l10n.addLinkHelpTitle,
       children: [
-        for (final (IconData icon, String title, String text) in _tips)
-          AddLinkHelpTile(
-            icon: icon,
-            title: title,
-            text: text,
-          ),
+        AddLinkHelpTile(
+          icon: Icons.volunteer_activism_rounded,
+          title: l10n.addLinkHelpPaidTitle,
+          text: l10n.addLinkHelpPaidText,
+        ),
+        AddLinkHelpTile(
+          icon: Icons.language_rounded,
+          title: l10n.addLinkHelpWebsiteTitle,
+          text: l10n.addLinkHelpWebsiteText,
+        ),
+        AddLinkHelpTile(
+          icon: Icons.lock_rounded,
+          title: l10n.addLinkHelpPrivateTitle,
+          text: l10n.addLinkHelpPrivateText,
+        ),
       ],
     );
   }

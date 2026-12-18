@@ -27,7 +27,7 @@ class AddLinkButton extends StatelessWidget {
             final bool ready = value.text.trim().isNotEmpty;
 
             return ExpressiveActionButton(
-              label: 'Add show',
+              label: context.l10n.addLinkButton,
               busy: busy,
               onTap: ready ? onTap : null,
               background: ready ? cs.primary : cs.surfaceContainerHighest,

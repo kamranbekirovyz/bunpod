@@ -32,7 +32,7 @@ class AddLinkCubit extends Cubit<ViewState<Channel>> {
       // link may be secret, so only type is logged
       logarte.log('add link failed: ${error.runtimeType}');
 
-      return const ViewFailed('Something went wrong. Try again in a bit.');
+      return ViewFailed(l10n.commonSomethingWentWrongTryLater);
     }
   }
 }

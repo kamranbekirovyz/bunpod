@@ -62,20 +62,16 @@ abstract final class FeedLink {
     final Uri? uri = found == null ? null : Uri.tryParse(_https(found));
 
     if (uri == null || !uri.host.contains('.')) {
-      throw const FeedLinkException("That doesn't look like a link.");
+      throw FeedLinkException(l10n.addLinkErrorNotLink);
     }
 
     if (_audio.hasMatch(uri.path)) {
-      throw const FeedLinkException(
-        "That's a single episode. Paste the link of the whole show.",
-      );
+      throw FeedLinkException(l10n.addLinkErrorSingleEpisode);
     }
 
     final String? app = _appOf(uri.host);
     if (app != null) {
-      throw FeedLinkException(
-        "$app links don't work here. Try searching the show by its name.",
-      );
+      throw FeedLinkException(l10n.addLinkErrorOtherApp(app));
     }
 
     return uri;

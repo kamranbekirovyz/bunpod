@@ -46,7 +46,7 @@ class _AddLinkPageState extends State<AddLinkPage> {
     if (!mounted) return;
 
     if (text.isEmpty) {
-      _cubit.fail('Nothing to paste. Copy the RSS link first.');
+      _cubit.fail(context.l10n.addLinkNothingToPaste);
       return;
     }
 
@@ -98,7 +98,7 @@ class _AddLinkPageState extends State<AddLinkPage> {
             children: [
               (TopPadding.of(context) + 32).gap,
               Text(
-                'Add by link',
+                context.l10n.addLinkTitle,
                 style: GoogleFonts.unbounded(
                   textStyle: tt.titleLarge,
                   fontWeight: .w700,
@@ -107,8 +107,7 @@ class _AddLinkPageState extends State<AddLinkPage> {
               ),
               16.gap,
               Text(
-                'Got an RSS link? Paste it here.\n'
-                'Works for private shows too.',
+                context.l10n.addLinkMessage,
                 textAlign: .center,
                 style: tt.bodyLarge?.copyWith(
                   color: cs.onSurfaceVariant,

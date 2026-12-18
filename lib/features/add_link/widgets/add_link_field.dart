@@ -67,13 +67,13 @@ class AddLinkField extends StatelessWidget {
                     style: FilledButton.styleFrom(
                       minimumSize: const Size(80, 40),
                     ),
-                    child: const Text('Paste'),
+                    child: Text(context.l10n.commonPaste),
                   );
                 }
 
                 return IconButton(
                   onPressed: enabled ? onClear : null,
-                  tooltip: 'Clear',
+                  tooltip: context.l10n.commonClear,
                   icon: const Icon(Icons.close_rounded),
                 );
               },

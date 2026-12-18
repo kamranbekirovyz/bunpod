@@ -36,9 +36,7 @@ class FeedLinkFetcher {
       final Uri? found = page ? _feedIn(body.xml, uri) : null;
 
       if (found == null) {
-        throw const FeedLinkException(
-          "There's no podcast at this link. Make sure it's the RSS link.",
-        );
+        throw FeedLinkException(l10n.addLinkErrorNoPodcast);
       }
 
       return await _followed(found) ?? await _fetch(found, page: false);
@@ -49,9 +47,7 @@ class FeedLinkFetcher {
     });
 
     if (!playable) {
-      throw const FeedLinkException(
-        "This link works, but there's nothing to play in it yet.",
-      );
+      throw FeedLinkException(l10n.addLinkErrorNothingToPlay);
     }
 
     return _save(uri, body, feed);
@@ -134,15 +130,15 @@ class FeedLinkFetcher {
     return switch (error.type) {
       .connectionTimeout ||
       .sendTimeout ||
-      .receiveTimeout => 'This took too long. Try again in a bit.',
-      .badCertificate => "This link isn't secure, so we didn't open it.",
-      .cancel => 'This is too big to be a podcast feed.',
+      .receiveTimeout => l10n.addLinkErrorTimeout,
+      .badCertificate => l10n.addLinkErrorNotSecure,
+      .cancel => l10n.addLinkErrorTooBig,
       .badResponse when status == 401 || status == 403 =>
-        'This link is locked. It may have expired, so copy a fresh one.',
+        l10n.addLinkErrorLocked,
       .badResponse when status == 404 || status == 410 =>
-        "There's nothing at this link anymore.",
-      .badResponse => 'The website had a problem. Try again in a bit.',
-      _ => "Couldn't open this link. Check it and your internet.",
+        l10n.addLinkErrorGone,
+      .badResponse => l10n.addLinkErrorWebsite,
+      _ => l10n.addLinkErrorUnreachable,
     };
   }
 }
