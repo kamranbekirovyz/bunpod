@@ -90,7 +90,7 @@ class ChangelogSheet extends StatelessWidget {
                     ),
                     12.gap,
                     Text(
-                      'What\'s new?!',
+                      context.l10n.changelogTitle,
                       textAlign: .center,
                       style: GoogleFonts.unbounded(
                         textStyle: tt.headlineSmall,
@@ -150,7 +150,7 @@ class ChangelogSheet extends StatelessWidget {
                               crossAxisAlignment: .stretch,
                               children: [
                                 ExpressiveActionButton(
-                                  label: 'Nice, got it',
+                                  label: context.l10n.changelogDismissButton,
                                   background: cs.primary,
                                   foreground: cs.onPrimary,
                                   onTap: () {
