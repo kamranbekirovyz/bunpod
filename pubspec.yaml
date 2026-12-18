@@ -109,6 +109,5 @@ flutter:
 
   assets:
     - assets/vectors/
-    - assets/vectors/flags/
     - assets/images/
 
