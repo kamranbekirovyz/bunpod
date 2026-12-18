@@ -12,6 +12,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.3
   material_ui: ^1.9.0
   cupertino_ui: ^1.1.5
   google_fonts: ^9.0.0
@@ -99,11 +102,13 @@ flutter_launcher_icons:
 
 flutter:
   uses-material-design: true
+  generate: true
 
   config:
     enable-swift-package-manager: false
 
   assets:
     - assets/vectors/
+    - assets/vectors/flags/
     - assets/images/
 

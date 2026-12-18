@@ -8,5 +8,6 @@ formatter:
 analyzer:
   exclude:
     - build/**
+    - lib/common/l10n/generated/**
     - android/**
     - ios/**
