@@ -36,7 +36,7 @@ class _BodyState extends State<_Body> {
       children: [
         16.gap,
         MenuSection(
-          label: 'Library',
+          label: context.l10n.menuLibrarySection,
           children: [
             // MenuTile(
             //   icon: Icons.download_outlined,
@@ -60,14 +60,14 @@ class _BodyState extends State<_Body> {
             // ),
             MenuTile(
               icon: Icons.podcasts_outlined,
-              title: 'Subscriptions',
+              title: context.l10n.subscriptionsTitle,
               onTap: () {
                 Navigator.of(context).push(SubscriptionsPage.route());
               },
             ),
             MenuTile(
               icon: Icons.favorite_outline_rounded,
-              title: 'Favorites',
+              title: context.l10n.favoritesTitle,
               onTap: () {
                 Navigator.of(context).push(
                   MaterialPageRoute<void>(
@@ -82,18 +82,18 @@ class _BodyState extends State<_Body> {
         ),
         32.gap,
         MenuSection(
-          label: 'Switching apps?',
+          label: context.l10n.menuSwitchingSection,
           children: [
             const MenuMoveShows(),
           ],
         ),
         32.gap,
         MenuSection(
-          label: 'Preferences',
+          label: context.l10n.menuPreferencesSection,
           children: [
             MenuTile(
               icon: Icons.brightness_6_outlined,
-              title: 'Theme',
+              title: context.l10n.menuTheme,
               trailing: BlocBuilder<ThemeModeCubit, ThemeMode>(
                 bloc: locator<ThemeModeCubit>(),
                 builder: (context, themeMode) {
@@ -103,21 +103,21 @@ class _BodyState extends State<_Body> {
                       visualDensity: .compact,
                       tapTargetSize: .shrinkWrap,
                     ),
-                    segments: const [
+                    segments: [
                       ButtonSegment(
                         value: .system,
-                        icon: Icon(Icons.brightness_auto_rounded),
-                        tooltip: 'System',
+                        icon: const Icon(Icons.brightness_auto_rounded),
+                        tooltip: context.l10n.menuThemeSystem,
                       ),
                       ButtonSegment(
                         value: .light,
-                        icon: Icon(Icons.light_mode_rounded),
-                        tooltip: 'Light',
+                        icon: const Icon(Icons.light_mode_rounded),
+                        tooltip: context.l10n.menuThemeLight,
                       ),
                       ButtonSegment(
                         value: .dark,
-                        icon: Icon(Icons.dark_mode_rounded),
-                        tooltip: 'Dark',
+                        icon: const Icon(Icons.dark_mode_rounded),
+                        tooltip: context.l10n.menuThemeDark,
                       ),
                     ],
                     selected: {themeMode},
@@ -129,6 +129,42 @@ class _BodyState extends State<_Body> {
                   );
                 },
               ),
+            ),
+            MenuTile(
+              icon: Icons.translate_rounded,
+              title: context.l10n.menuLanguage,
+              trailing: BlocBuilder<LocaleCubit, Locale>(
+                bloc: locator<LocaleCubit>(),
+                builder: (context, locale) {
+                  final ThemeData theme = Theme.of(context);
+
+                  return Row(
+                    mainAxisSize: .min,
+                    children: [
+                      Text(
+                        AppLocales.nameOf(locale),
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                      4.gap,
+                      Icon(
+                        Icons.chevron_right_rounded,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ],
+                  );
+                },
+              ),
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) {
+                      return const LanguagePage();
+                    },
+                  ),
+                );
+              },
             ),
             // MenuTile(
             //   icon: Icons.download_outlined,
@@ -166,7 +202,7 @@ class _BodyState extends State<_Body> {
         ),
         32.gap,
         MenuSection(
-          label: 'Support',
+          label: context.l10n.menuSupportSection,
           children: [
             // MenuTile(
             //   icon: Icons.workspace_premium_outlined,
@@ -179,30 +215,30 @@ class _BodyState extends State<_Body> {
             // ),
             MenuTile(
               icon: Icons.lightbulb_outlined,
-              title: 'Suggest a feature',
+              title: context.l10n.menuSuggestFeature,
               onTap: () => UserOrient.openBoard(context),
             ),
             MenuTile(
               icon: Icons.alternate_email_outlined,
-              title: 'Report an issue',
+              title: context.l10n.menuReportIssue,
               onTap: () => ContactSupport.open(context),
             ),
           ],
         ),
         32.gap,
         MenuSection(
-          label: 'Legal',
+          label: context.l10n.menuLegalSection,
           children: [
             MenuTile(
               icon: Icons.description_outlined,
-              title: 'Terms of Service',
+              title: context.l10n.menuTerms,
               onTap: () {
                 launchUrl(Uri.parse(AppValues.termsUrl));
               },
             ),
             MenuTile(
               icon: Icons.privacy_tip_outlined,
-              title: 'Privacy Policy',
+              title: context.l10n.menuPrivacy,
               onTap: () {
                 launchUrl(Uri.parse(AppValues.privacyUrl));
               },
