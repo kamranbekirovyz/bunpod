@@ -337,7 +337,7 @@
   "playerTranscriptLoading": "Loading transcript",
   "playerTranscriptEmpty": "This episode has no transcript",
   "menuLanguage": "Language",
-  "languageName": "{code, select, en{English} es{Spanish} tr{Turkish} ru{Russian} other{{code}}}",
+  "languageName": "{code, select, en{English} es{Spanish} other{{code}}}",
   "@languageName": {
     "description": "A language's name in this language. Add a case for each language the app speaks",
     "placeholders": {

@@ -185,5 +185,5 @@
   "playerTranscriptLoading": "Cargando transcripción",
   "playerTranscriptEmpty": "Este episodio no tiene transcripción",
   "menuLanguage": "Idioma",
-  "languageName": "{code, select, en{Inglés} es{Español} tr{Turco} ru{Ruso} other{{code}}}"
+  "languageName": "{code, select, en{Inglés} es{Español} other{{code}}}"
 }
