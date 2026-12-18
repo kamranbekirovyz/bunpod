@@ -19,8 +19,8 @@ class MenuMoveShows extends StatelessWidget {
         children: [
           Expanded(
             child: _MoveCard(
-              title: 'Move in',
-              subtitle: 'From another app',
+              title: context.l10n.menuMoveInTitle,
+              subtitle: context.l10n.menuMoveInSubtitle,
               icon: Icons.south_west_rounded,
               shape: MaterialShapes.cookie4Sided,
               background: cs.primaryContainer,
@@ -47,8 +47,8 @@ class MenuMoveShows extends StatelessWidget {
           MenuSection.tileGap.gap,
           Expanded(
             child: _MoveCard(
-              title: 'Move out',
-              subtitle: 'To another app',
+              title: context.l10n.menuMoveOutTitle,
+              subtitle: context.l10n.menuMoveOutSubtitle,
               icon: Icons.north_east_rounded,
               shape: MaterialShapes.clover4Leaf,
               background: cs.tertiaryContainer,

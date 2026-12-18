@@ -73,8 +73,7 @@ class DeveloperSheet extends StatelessWidget {
                 Padding(
                   padding: const .symmetric(horizontal: 8),
                   child: Text(
-                    'Want your app built with this much care? '
-                    "Let's work together.",
+                    context.l10n.developerPitch,
                     textAlign: .center,
                     style: tt.bodyMedium?.copyWith(
                       color: cs.onSurfaceVariant,
@@ -93,7 +92,7 @@ class DeveloperSheet extends StatelessWidget {
                       );
                     },
                     icon: const Icon(Icons.alternate_email_rounded),
-                    label: const Text('Follow on X'),
+                    label: Text(context.l10n.developerFollowOnX),
                   ),
                 ),
                 8.gap,
@@ -108,7 +107,7 @@ class DeveloperSheet extends StatelessWidget {
                       );
                     },
                     icon: const Icon(Icons.language_rounded),
-                    label: const Text('Check my works'),
+                    label: Text(context.l10n.developerPortfolio),
                   ),
                 ),
                 8.gap,
@@ -123,12 +122,14 @@ class DeveloperSheet extends StatelessWidget {
                       Navigator.of(context).pop();
                       showExpressiveSnack(
                         context: context,
-                        message: '${AppValues.makerEmail} copied',
+                        message: context.l10n.developerEmailCopied(
+                          AppValues.makerEmail,
+                        ),
                         icon: Icons.copy_rounded,
                       );
                     },
                     icon: const Icon(Icons.copy_rounded),
-                    label: const Text('Copy my email'),
+                    label: Text(context.l10n.developerCopyEmail),
                   ),
                 ),
               ],

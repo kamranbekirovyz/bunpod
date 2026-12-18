@@ -33,7 +33,7 @@ class DeveloperSignature extends StatelessWidget {
             mainAxisSize: .min,
             children: [
               Text(
-                'Crafted by',
+                context.l10n.menuCraftedBy,
                 style: style,
               ),
               8.gap,
