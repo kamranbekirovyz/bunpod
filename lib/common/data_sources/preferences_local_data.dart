@@ -11,6 +11,7 @@ const String _lastSeenVersion = 'last_seen_version';
 const String _welcomed = 'welcomed';
 const String _exploreRegion = 'explore_region';
 const String _detailsOpened = 'details_opened';
+const String _languageCode = 'language_code';
 
 class PreferencesLocalData {
   const PreferencesLocalData({required this.sharedPreferences});
@@ -65,13 +66,17 @@ class PreferencesLocalData {
 
   /// The app version whose changelog the user last saw. Kept across sign
   /// outs, since it belongs to the install, not the account.
-  String? get lastSeenVersion => sharedPreferences.getString(_lastSeenVersion);
+  String? get lastSeenVersion {
+    return sharedPreferences.getString(_lastSeenVersion);
+  }
 
   Future<void> cacheLastSeenVersion(String version) {
     return sharedPreferences.setString(_lastSeenVersion, version);
   }
 
-  bool get welcomed => sharedPreferences.getBool(_welcomed) ?? false;
+  bool get welcomed {
+    return sharedPreferences.getBool(_welcomed) ?? false;
+  }
 
   Future<void> cacheWelcomed() {
     return sharedPreferences.setBool(_welcomed, true);
@@ -86,9 +91,19 @@ class PreferencesLocalData {
   }
 
   /// Whether the player's details sheet was ever opened. Until then it peeks.
-  bool get detailsOpened => sharedPreferences.getBool(_detailsOpened) ?? false;
+  bool get detailsOpened {
+    return sharedPreferences.getBool(_detailsOpened) ?? false;
+  }
 
   Future<void> cacheDetailsOpened() {
     return sharedPreferences.setBool(_detailsOpened, true);
+  }
+
+  String? get languageCode {
+    return sharedPreferences.getString(_languageCode);
+  }
+
+  Future<void> cacheLanguageCode(String code) {
+    return sharedPreferences.setString(_languageCode, code);
   }
 }
