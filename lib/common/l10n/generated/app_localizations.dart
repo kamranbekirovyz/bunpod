@@ -778,89 +778,11 @@ abstract class AppLocalizations {
   /// **'Menu'**
   String get feedMenuTooltip;
 
-  /// No description provided for @feedSyncLine1.
+  /// No description provided for @feedRefreshing.
   ///
   /// In en, this message translates to:
-  /// **'Googling…'**
-  String get feedSyncLine1;
-
-  /// No description provided for @feedSyncLine2.
-  ///
-  /// In en, this message translates to:
-  /// **'Fluttering…'**
-  String get feedSyncLine2;
-
-  /// No description provided for @feedSyncLine3.
-  ///
-  /// In en, this message translates to:
-  /// **'Bunning…'**
-  String get feedSyncLine3;
-
-  /// No description provided for @feedSyncLine4.
-  ///
-  /// In en, this message translates to:
-  /// **'Morphing…'**
-  String get feedSyncLine4;
-
-  /// No description provided for @feedSyncLine5.
-  ///
-  /// In en, this message translates to:
-  /// **'Springing…'**
-  String get feedSyncLine5;
-
-  /// No description provided for @feedSyncLine6.
-  ///
-  /// In en, this message translates to:
-  /// **'Squishing…'**
-  String get feedSyncLine6;
-
-  /// No description provided for @feedSyncLine7.
-  ///
-  /// In en, this message translates to:
-  /// **'Wiggling…'**
-  String get feedSyncLine7;
-
-  /// No description provided for @feedSyncLine8.
-  ///
-  /// In en, this message translates to:
-  /// **'Blooming…'**
-  String get feedSyncLine8;
-
-  /// No description provided for @feedSyncLine9.
-  ///
-  /// In en, this message translates to:
-  /// **'Tuning in…'**
-  String get feedSyncLine9;
-
-  /// No description provided for @feedSyncLine10.
-  ///
-  /// In en, this message translates to:
-  /// **'Mic check…'**
-  String get feedSyncLine10;
-
-  /// No description provided for @feedSyncLine11.
-  ///
-  /// In en, this message translates to:
-  /// **'Rewinding…'**
-  String get feedSyncLine11;
-
-  /// No description provided for @feedSyncLine12.
-  ///
-  /// In en, this message translates to:
-  /// **'Buffering…'**
-  String get feedSyncLine12;
-
-  /// No description provided for @feedSyncLine13.
-  ///
-  /// In en, this message translates to:
-  /// **'Recording…'**
-  String get feedSyncLine13;
-
-  /// No description provided for @feedSyncLine14.
-  ///
-  /// In en, this message translates to:
-  /// **'Listening…'**
-  String get feedSyncLine14;
+  /// **'Refreshing…'**
+  String get feedRefreshing;
 
   /// No description provided for @commonPaste.
   ///

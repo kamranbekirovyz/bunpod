@@ -12,3 +12,4 @@ export 'feed_tab_view.dart';
 export 'feed_section_header.dart';
 export 'feed_skeleton.dart';
 export 'feed_sync_logo.dart';
+export 'feed_sync_title.dart';

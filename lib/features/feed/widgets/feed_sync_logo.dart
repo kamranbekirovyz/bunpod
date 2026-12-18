@@ -3,7 +3,6 @@ import 'dart:math' as math;
 
 import 'package:bunpod/bunpod.dart';
 import 'package:expressive_shapes/expressive_shapes.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart'
     hide MaterialShapes, MaterialShapeBorder, RoundedPolygon, CornerRounding;
 import 'package:motor/motor.dart';
@@ -12,17 +11,17 @@ class FeedSyncLogo extends StatefulWidget {
   const FeedSyncLogo({
     super.key,
     required this.syncing,
+    required this.progress,
   });
 
   final bool syncing;
+  final double progress;
 
   @override
   State<FeedSyncLogo> createState() => _FeedSyncLogoState();
 }
 
 class _FeedSyncLogoState extends State<FeedSyncLogo> {
-  static const int _lineCount = 14;
-
   static final List<RoundedPolygon> _shapes = [
     MaterialShapes.bun,
     MaterialShapes.cookie4Sided,
@@ -32,7 +31,6 @@ class _FeedSyncLogoState extends State<FeedSyncLogo> {
 
   Timer? _timer;
   int _hop = 0;
-  int _line = 0;
   RoundedPolygon _from = MaterialShapes.bun;
   RoundedPolygon _to = MaterialShapes.bun;
 
@@ -64,7 +62,6 @@ class _FeedSyncLogoState extends State<FeedSyncLogo> {
   }
 
   void _start() {
-    _line = math.Random().nextInt(_lineCount);
     _hopTo(_shapes[(_hop + 1) % _shapes.length]);
 
     _timer = Timer.periodic(const Duration(milliseconds: 700), (_) {
@@ -83,24 +80,6 @@ class _FeedSyncLogoState extends State<FeedSyncLogo> {
     final bool reduceMotion =
         MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     const Motion fast = MaterialSpringMotion.expressiveSpatialFast();
-    final AppLocalizations l10n = context.l10n;
-
-    final List<String> lines = [
-      l10n.feedSyncLine1,
-      l10n.feedSyncLine2,
-      l10n.feedSyncLine3,
-      l10n.feedSyncLine4,
-      l10n.feedSyncLine5,
-      l10n.feedSyncLine6,
-      l10n.feedSyncLine7,
-      l10n.feedSyncLine8,
-      l10n.feedSyncLine9,
-      l10n.feedSyncLine10,
-      l10n.feedSyncLine11,
-      l10n.feedSyncLine12,
-      l10n.feedSyncLine13,
-      l10n.feedSyncLine14,
-    ];
 
     return Row(
       mainAxisSize: .min,
@@ -164,19 +143,10 @@ class _FeedSyncLogoState extends State<FeedSyncLogo> {
                   children: [...previous, ?current],
                 );
               },
-              child: Text(
-                widget.syncing ? lines[_line] : AppValues.title,
+              child: FeedSyncTitle(
                 key: ValueKey<bool>(widget.syncing),
-                maxLines: 1,
-                softWrap: false,
-                overflow: .fade,
-                style: GoogleFonts.unbounded(
-                  fontSize: 27,
-                  height: 1.3,
-                  fontWeight: .w800,
-                  letterSpacing: -0.8,
-                  color: Theme.of(context).colorScheme.onSurface,
-                ),
+                syncing: widget.syncing,
+                progress: widget.progress,
               ),
             ),
           ),

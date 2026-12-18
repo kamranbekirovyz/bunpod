@@ -23,8 +23,17 @@ class FeedAppBar extends StatelessWidget implements PreferredSizeWidget {
                 stream: locator<FeedCubit>().syncing$,
                 initialData: locator<FeedCubit>().syncing,
                 builder: (context, snapshot) {
-                  return FeedSyncLogo(
-                    syncing: snapshot.data ?? false,
+                  final bool syncing = snapshot.data ?? false;
+
+                  return StreamBuilder<double>(
+                    stream: locator<FeedCubit>().progress$,
+                    initialData: locator<FeedCubit>().progress,
+                    builder: (context, snapshot) {
+                      return FeedSyncLogo(
+                        syncing: syncing,
+                        progress: snapshot.data ?? 0,
+                      );
+                    },
                   );
                 },
               ),

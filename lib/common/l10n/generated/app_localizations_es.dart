@@ -409,46 +409,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get feedMenuTooltip => 'Menú';
 
   @override
-  String get feedSyncLine1 => 'Googleando…';
-
-  @override
-  String get feedSyncLine2 => 'Aleteando…';
-
-  @override
-  String get feedSyncLine3 => 'Horneando…';
-
-  @override
-  String get feedSyncLine4 => 'Transformando…';
-
-  @override
-  String get feedSyncLine5 => 'Rebotando…';
-
-  @override
-  String get feedSyncLine6 => 'Estrujando…';
-
-  @override
-  String get feedSyncLine7 => 'Meneando…';
-
-  @override
-  String get feedSyncLine8 => 'Floreciendo…';
-
-  @override
-  String get feedSyncLine9 => 'Sintonizando…';
-
-  @override
-  String get feedSyncLine10 => 'Probando micro…';
-
-  @override
-  String get feedSyncLine11 => 'Rebobinando…';
-
-  @override
-  String get feedSyncLine12 => 'Cargando…';
-
-  @override
-  String get feedSyncLine13 => 'Grabando…';
-
-  @override
-  String get feedSyncLine14 => 'Escuchando…';
+  String get feedRefreshing => 'Actualizando…';
 
   @override
   String get commonPaste => 'Pegar';

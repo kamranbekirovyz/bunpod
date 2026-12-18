@@ -404,46 +404,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get feedMenuTooltip => 'Menü';
 
   @override
-  String get feedSyncLine1 => 'Google’lanıyor…';
-
-  @override
-  String get feedSyncLine2 => 'Kanat çırpılıyor…';
-
-  @override
-  String get feedSyncLine3 => 'Çörekleniyor…';
-
-  @override
-  String get feedSyncLine4 => 'Dönüşüyor…';
-
-  @override
-  String get feedSyncLine5 => 'Zıplıyor…';
-
-  @override
-  String get feedSyncLine6 => 'Sıkışıyor…';
-
-  @override
-  String get feedSyncLine7 => 'Kıpırdıyor…';
-
-  @override
-  String get feedSyncLine8 => 'Çiçek açıyor…';
-
-  @override
-  String get feedSyncLine9 => 'Frekans ayarlanıyor…';
-
-  @override
-  String get feedSyncLine10 => 'Mikrofon kontrolü…';
-
-  @override
-  String get feedSyncLine11 => 'Geri sarılıyor…';
-
-  @override
-  String get feedSyncLine12 => 'Yükleniyor…';
-
-  @override
-  String get feedSyncLine13 => 'Kaydediliyor…';
-
-  @override
-  String get feedSyncLine14 => 'Dinleniyor…';
+  String get feedRefreshing => 'Yenileniyor…';
 
   @override
   String get commonPaste => 'Yapıştır';
