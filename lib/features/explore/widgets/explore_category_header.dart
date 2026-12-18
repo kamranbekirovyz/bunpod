@@ -39,7 +39,7 @@ class ExploreCategoryHeader extends StatelessWidget {
         title: FittedBox(
           fit: .scaleDown,
           child: Text(
-            category.name ?? '',
+            category.label(context.l10n),
             style: GoogleFonts.unbounded(
               textStyle: tt.titleMedium,
               fontWeight: .w700,

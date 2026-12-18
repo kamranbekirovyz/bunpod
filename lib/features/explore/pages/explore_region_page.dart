@@ -45,7 +45,7 @@ class _ExploreRegionPageState extends State<ExploreRegionPage> {
         children: [
           (TopPadding.of(context) + 24).gap,
           Text(
-            'Region',
+            context.l10n.exploreRegionTitle,
             style: GoogleFonts.unbounded(
               textStyle: tt.titleLarge,
               fontWeight: .w700,
@@ -57,7 +57,7 @@ class _ExploreRegionPageState extends State<ExploreRegionPage> {
             child: ExploreSearchField(
               controller: _search,
               focusNode: _searchFocus,
-              hint: 'Search countries',
+              hint: context.l10n.exploreRegionSearchHint,
               onChanged: locator<RegionsCubit>().search,
               onClear: _clearSearch,
             ),
@@ -67,10 +67,10 @@ class _ExploreRegionPageState extends State<ExploreRegionPage> {
               bloc: locator<RegionsCubit>(),
               builder: (context, regions) {
                 if (regions.isEmpty) {
-                  return const Center(
+                  return Center(
                     child: ExploreMessage(
                       icon: Icons.search_off_rounded,
-                      message: 'No country matches that.',
+                      message: context.l10n.exploreRegionEmpty,
                     ),
                   );
                 }

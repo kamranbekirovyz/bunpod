@@ -46,7 +46,7 @@ class ExploreAppBar extends StatelessWidget implements PreferredSizeWidget {
       title: ExploreSearchField(
         controller: controller,
         focusNode: focusNode,
-        hint: 'Search shows and hosts',
+        hint: context.l10n.exploreSearchHint,
         leading: const StyledBackButton(),
         trailing: const ExploreLinkButton(),
         onChanged: onChanged,

@@ -34,7 +34,7 @@ class ExploreHeader extends StatelessWidget {
         child: Column(
           crossAxisAlignment: .stretch,
           children: [
-            const ExploreRegionTitle(label: 'Top Charts in'),
+            ExploreRegionTitle(label: context.l10n.exploreTopChartsIn),
             20.gap,
             const SizedBox(
               height: 128,

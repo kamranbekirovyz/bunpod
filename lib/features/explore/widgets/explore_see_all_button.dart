@@ -24,7 +24,7 @@ class ExploreSeeAllButton extends StatelessWidget {
             mainAxisAlignment: .center,
             children: [
               Text(
-                'See all',
+                context.l10n.exploreSeeAll,
                 style: tt.titleMedium?.copyWith(
                   color: cs.onPrimaryContainer,
                   fontWeight: .w700,

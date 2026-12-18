@@ -5,13 +5,37 @@ import 'package:material_ui/material_ui.dart';
 class Category {
   const Category({
     this.id,
-    this.name,
     this.seed,
   });
 
   final int? id;
-  final String? name;
   final Color? seed;
+
+  String label(AppLocalizations l10n) {
+    return switch (id) {
+      null => l10n.exploreTopCharts,
+      1318 => l10n.exploreCategoryTechnology,
+      1489 => l10n.exploreCategoryNews,
+      1303 => l10n.exploreCategoryComedy,
+      1324 => l10n.exploreCategorySocietyCulture,
+      1488 => l10n.exploreCategoryTrueCrime,
+      1487 => l10n.exploreCategoryHistory,
+      1545 => l10n.exploreCategorySports,
+      1321 => l10n.exploreCategoryBusiness,
+      1304 => l10n.exploreCategoryEducation,
+      1512 => l10n.exploreCategoryHealthFitness,
+      1314 => l10n.exploreCategoryReligionSpirituality,
+      1483 => l10n.exploreCategoryFiction,
+      1533 => l10n.exploreCategoryScience,
+      1301 => l10n.exploreCategoryArts,
+      1310 => l10n.exploreCategoryMusic,
+      1309 => l10n.exploreCategoryTvFilm,
+      1502 => l10n.exploreCategoryLeisure,
+      1305 => l10n.exploreCategoryKidsFamily,
+      1511 => l10n.exploreCategoryGovernment,
+      _ => '',
+    };
+  }
 
   ColorScheme scheme(BuildContext context) {
     final ThemeData theme = Theme.of(context);

@@ -20,7 +20,7 @@ class ExploreRegionTitle extends StatelessWidget {
 
         return Semantics(
           button: true,
-          label: 'Change region',
+          label: context.l10n.exploreRegionChange,
           child: GestureDetector(
             behavior: .opaque,
             onTap: () {

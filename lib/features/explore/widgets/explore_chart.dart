@@ -27,7 +27,7 @@ class ExploreChart extends StatelessWidget {
           SliverToBoxAdapter(
             child: ExploreMessage(
               icon: Icons.cloud_off_rounded,
-              message: "Couldn't load these shows.",
+              message: context.l10n.exploreChartFailed,
               onRetry: onRetry,
             ),
           ),
@@ -36,10 +36,10 @@ class ExploreChart extends StatelessWidget {
     }
 
     if (chart.data?.isEmpty ?? false) {
-      return const SliverToBoxAdapter(
+      return SliverToBoxAdapter(
         child: ExploreMessage(
           icon: Icons.podcasts_rounded,
-          message: 'No shows here in this region yet.',
+          message: context.l10n.exploreChartEmpty,
         ),
       );
     }

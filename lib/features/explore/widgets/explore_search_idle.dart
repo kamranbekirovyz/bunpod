@@ -34,7 +34,7 @@ class ExploreSearchIdle extends StatelessWidget {
           ),
           16.gap,
           Text(
-            'Find your next show.',
+            context.l10n.exploreSearchIdle,
             style: tt.bodyLarge?.copyWith(color: cs.onSurfaceVariant),
             textAlign: .center,
           ),

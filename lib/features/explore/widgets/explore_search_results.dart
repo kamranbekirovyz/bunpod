@@ -32,12 +32,12 @@ class ExploreSearchResults extends StatelessWidget {
     }
 
     if (!search.loading && search.results.isEmpty) {
-      return const SliverFillRemaining(
+      return SliverFillRemaining(
         hasScrollBody: false,
         child: Center(
           child: ExploreMessage(
             icon: Icons.search_off_rounded,
-            message: 'No shows match that.',
+            message: context.l10n.exploreSearchEmpty,
           ),
         ),
       );

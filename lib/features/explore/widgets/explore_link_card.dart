@@ -39,7 +39,7 @@ class ExploreLinkCard extends StatelessWidget {
                   crossAxisAlignment: .start,
                   children: [
                     Text(
-                      'Add this link',
+                      context.l10n.exploreLinkCardTitle,
                       style: tt.titleMedium?.copyWith(
                         color: cs.onTertiaryContainer,
                         fontWeight: .w700,

@@ -7,7 +7,7 @@ class ExploreLinkButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IconButton(
-      tooltip: 'Add by link',
+      tooltip: context.l10n.exploreAddByLink,
       onPressed: () {
         // or keyboard comes back
         FocusManager.instance.primaryFocus?.unfocus();

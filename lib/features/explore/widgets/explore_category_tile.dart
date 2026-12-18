@@ -39,7 +39,7 @@ class ExploreCategoryTile extends StatelessWidget {
                 fit: .scaleDown,
                 alignment: .centerLeft,
                 child: Text(
-                  category.name ?? '',
+                  category.label(context.l10n),
                   style: GoogleFonts.unbounded(
                     textStyle: tt.labelLarge,
                     fontWeight: .w600,

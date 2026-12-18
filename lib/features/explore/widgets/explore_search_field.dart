@@ -124,7 +124,7 @@ class _ClearButton extends StatelessWidget {
       },
       child: IconButton(
         onPressed: onPressed,
-        tooltip: 'Clear',
+        tooltip: context.l10n.commonClear,
         icon: Icon(
           Icons.close_rounded,
           color: Theme.of(context).colorScheme.onSurfaceVariant,

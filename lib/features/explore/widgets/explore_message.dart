@@ -36,7 +36,7 @@ class ExploreMessage extends StatelessWidget {
             20.gap,
             FilledButton.tonal(
               onPressed: onRetry,
-              child: const Text('Try again'),
+              child: Text(context.l10n.commonTryAgain),
             ),
           ],
         ],
