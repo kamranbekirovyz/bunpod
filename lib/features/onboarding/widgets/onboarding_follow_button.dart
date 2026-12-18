@@ -40,11 +40,7 @@ class OnboardingFollowButton extends StatelessWidget {
                     final bool busy = state == null;
 
                     return ExpressiveActionButton(
-                      label: switch (count) {
-                        0 => 'Pick a show to continue',
-                        1 => 'Follow 1 show',
-                        _ => 'Follow $count shows',
-                      },
+                      label: context.l10n.onboardingFollowButton(count),
                       busy: busy,
                       onTap: ready ? followPicksCubit.follow : null,
                       background: ready

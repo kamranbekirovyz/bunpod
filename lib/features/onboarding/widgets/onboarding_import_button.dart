@@ -31,7 +31,7 @@ class OnboardingImportButton extends StatelessWidget {
               ),
               8.gap,
               Text(
-                'Import',
+                context.l10n.onboardingImport,
                 style: tt.labelLarge?.copyWith(
                   color: cs.onPrimaryContainer,
                   fontWeight: .w700,

@@ -13,8 +13,8 @@ class OnboardingHeader extends StatelessWidget {
       padding: .fromLTRB(24, TopPadding.of(context) + 24, 16, 24),
       child: Row(
         children: [
-          const Expanded(
-            child: ExploreRegionTitle(label: 'Pick from top charts in'),
+          Expanded(
+            child: ExploreRegionTitle(label: context.l10n.onboardingHeader),
           ),
           12.gap,
           OnboardingImportButton(onTap: onImport),
