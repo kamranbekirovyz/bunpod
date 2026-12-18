@@ -41,7 +41,9 @@ List<(Version, ChangelogRelease)> _releasesWhere(
   return [
     for (final MapEntry(:key, :value) in changelogEntries.entries)
       if (_parse(key) case final Version version when test(version))
-        (version, value),
+        if (value[l10n.localeName] ?? value['en']
+            case final ChangelogRelease release)
+          (version, release),
   ]..sort((a, b) => b.$1.compareTo(a.$1));
 }
 
