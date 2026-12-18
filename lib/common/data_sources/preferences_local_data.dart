@@ -8,7 +8,6 @@ const String _lastEpisode = 'last_episode';
 const String _themeMode = 'theme_mode';
 const String _channelSeeds = 'channel_seeds';
 const String _lastSeenVersion = 'last_seen_version';
-const String _welcomed = 'welcomed';
 const String _exploreRegion = 'explore_region';
 const String _detailsOpened = 'details_opened';
 const String _languageCode = 'language_code';
@@ -72,14 +71,6 @@ class PreferencesLocalData {
 
   Future<void> cacheLastSeenVersion(String version) {
     return sharedPreferences.setString(_lastSeenVersion, version);
-  }
-
-  bool get welcomed {
-    return sharedPreferences.getBool(_welcomed) ?? false;
-  }
-
-  Future<void> cacheWelcomed() {
-    return sharedPreferences.setBool(_welcomed, true);
   }
 
   String? get exploreRegion {

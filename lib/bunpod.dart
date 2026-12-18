@@ -1,5 +1,4 @@
 export 'features/launch/launch.dart';
-export 'features/welcome/welcome.dart';
 export 'features/onboarding/onboarding.dart';
 export 'features/feed/feed.dart';
 export 'features/explore/explore.dart';
