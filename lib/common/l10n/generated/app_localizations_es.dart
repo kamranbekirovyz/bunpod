@@ -727,6 +727,7 @@ class AppLocalizationsEs extends AppLocalizations {
       {
         'en': 'Inglés',
         'es': 'Español',
+        'tr': 'Turco',
         'other': '$code',
       },
     );
