@@ -5,13 +5,15 @@ import 'package:material_ui/material_ui.dart';
 
 abstract final class ContactSupport {
   static Future<void> open(BuildContext context) async {
+    final AppLocalizations l10n = context.l10n;
+
     try {
       await FlutterEmailSender.send(
         Email(
           recipients: [
             AppValues.supportEmail,
           ],
-          subject: 'Something feels off in BunPod',
+          subject: l10n.supportEmailSubject,
         ),
       );
     } on FlutterEmailSenderNotAvailableException {
@@ -19,7 +21,7 @@ abstract final class ContactSupport {
 
       showExpressiveSnack(
         context: context,
-        message: 'No mail app. Write to ${AppValues.supportEmail}',
+        message: l10n.supportNoMailApp(AppValues.supportEmail),
         icon: Icons.mail_outline_rounded,
       );
     }
