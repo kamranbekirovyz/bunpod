@@ -7,6 +7,7 @@ import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
 import 'app_localizations_es.dart';
+import 'app_localizations_ru.dart';
 import 'app_localizations_tr.dart';
 
 // ignore_for_file: type=lint
@@ -97,6 +98,7 @@ abstract class AppLocalizations {
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
     Locale('es'),
+    Locale('ru'),
     Locale('tr'),
   ];
 
@@ -1213,7 +1215,7 @@ abstract class AppLocalizations {
   /// A language's name in this language. Add a case for each language the app speaks
   ///
   /// In en, this message translates to:
-  /// **'{code, select, en{English} es{Spanish} tr{Turkish} other{{code}}}'**
+  /// **'{code, select, en{English} es{Spanish} tr{Turkish} ru{Russian} other{{code}}}'**
   String languageName(String code);
 }
 
@@ -1228,7 +1230,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['en', 'es', 'tr'].contains(locale.languageCode);
+      <String>['en', 'es', 'ru', 'tr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -1241,6 +1243,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsEn();
     case 'es':
       return AppLocalizationsEs();
+    case 'ru':
+      return AppLocalizationsRu();
     case 'tr':
       return AppLocalizationsTr();
   }

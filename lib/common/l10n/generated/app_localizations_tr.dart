@@ -658,6 +658,7 @@ class AppLocalizationsTr extends AppLocalizations {
         'en': 'İngilizce',
         'es': 'İspanyolca',
         'tr': 'Türkçe',
+        'ru': 'Rusça',
         'other': '$code',
       },
     );

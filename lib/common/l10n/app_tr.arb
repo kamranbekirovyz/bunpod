@@ -185,5 +185,5 @@
   "playerTranscriptLoading": "Döküm yükleniyor",
   "playerTranscriptEmpty": "Bu bölümün dökümü yok",
   "menuLanguage": "Dil",
-  "languageName": "{code, select, en{İngilizce} es{İspanyolca} tr{Türkçe} other{{code}}}"
+  "languageName": "{code, select, en{İngilizce} es{İspanyolca} tr{Türkçe} ru{Rusça} other{{code}}}"
 }

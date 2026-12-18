@@ -33,6 +33,7 @@ abstract final class AppLocales {
     'en': 'English',
     'es': 'Español',
     'tr': 'Türkçe',
+    'ru': 'Русский',
   };
 
   static String nameOf(Locale locale) {
