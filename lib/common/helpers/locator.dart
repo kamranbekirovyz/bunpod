@@ -25,6 +25,7 @@ Future<void> setupLocator() async {
       sharedPreferences: await SharedPreferences.getInstance(),
     ),
   );
+  locator.registerSingleton<LocaleCubit>(LocaleCubit());
   locator.registerSingleton<AppDatabase>(AppDatabase());
   locator.registerSingleton<SubscriptionsLocalData>(
     const SubscriptionsLocalData(),
