@@ -636,7 +636,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get playerChaptersLoading => 'Kısımlar yükleniyor';
 
   @override
-  String get playerChaptersEmpty => 'Bu bölümün kısımları yok';
+  String get playerChaptersEmpty => 'Bu bölüm kısımlara ayrılmamış';
 
   @override
   String get playerTranscriptFailed => 'Döküm yüklenemedi';

@@ -180,7 +180,7 @@
   "playerPeopleEmpty": "Bu bölümde kişi belirtilmemiş",
   "playerChaptersFailed": "Kısımlar yüklenemedi",
   "playerChaptersLoading": "Kısımlar yükleniyor",
-  "playerChaptersEmpty": "Bu bölümün kısımları yok",
+  "playerChaptersEmpty": "Bu bölüm kısımlara ayrılmamış",
   "playerTranscriptFailed": "Döküm yüklenemedi",
   "playerTranscriptLoading": "Döküm yükleniyor",
   "playerTranscriptEmpty": "Bu bölümün dökümü yok",
