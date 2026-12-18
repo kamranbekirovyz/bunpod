@@ -20,7 +20,7 @@ class SubscriptionsPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         leading: const StyledBackButton(),
-        title: const Text('Subscriptions'),
+        title: Text(context.l10n.subscriptionsTitle),
       ),
       body: BlocBuilder<SubscriptionsCubit, List<Channel>?>(
         bloc: locator<SubscriptionsCubit>(),
@@ -30,7 +30,7 @@ class SubscriptionsPage extends StatelessWidget {
           }
 
           if (channels.isEmpty) {
-            return const Center(child: Text('No subscriptions yet'));
+            return Center(child: Text(context.l10n.subscriptionsEmpty));
           }
 
           return ExpressiveRefreshIndicator(

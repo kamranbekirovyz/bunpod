@@ -117,7 +117,9 @@ class _SubscribeToggle extends StatelessWidget {
     final ColorScheme cs = Theme.of(context).colorScheme;
 
     return Tooltip(
-      message: subscribed ? 'Unsubscribe' : 'Subscribe',
+      message: subscribed
+          ? context.l10n.subscriptionsUnsubscribe
+          : context.l10n.subscriptionsSubscribe,
       child: InkResponse(
         onTap: onPressed,
         radius: 26,
