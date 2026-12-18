@@ -30,14 +30,15 @@ class OpmlExportIdleView extends StatelessWidget {
           ),
           32.gap,
           OpmlImportHero(
-            title: 'Your shows are yours',
-            message:
-                'They’ll fit right into any podcast app. No hard feelings.'
-                '${hasPrivate ? ' Your private shows stay here.' : ''}',
+            title: context.l10n.opmlExportIdleTitle,
+            message: hasPrivate
+                ? '${context.l10n.opmlExportIdleMessage} '
+                      '${context.l10n.opmlExportIdlePrivateNote}'
+                : context.l10n.opmlExportIdleMessage,
           ),
           64.gap,
           ExpressiveActionButton(
-            label: 'Save OPML file',
+            label: context.l10n.opmlExportSaveButton,
             icon: Icons.download_rounded,
             busy: busy,
             onTap: onSave,

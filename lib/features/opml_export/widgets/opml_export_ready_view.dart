@@ -24,13 +24,12 @@ class OpmlExportReadyView extends StatelessWidget {
           ),
           32.gap,
           OpmlImportHero(
-            title: 'Packed and ready',
-            message:
-                'Your ${channels.length} shows are saved. The door’s always open.',
+            title: context.l10n.opmlExportReadyTitle,
+            message: context.l10n.opmlExportReadyMessage(channels.length),
           ),
           64.gap,
           ExpressiveActionButton(
-            label: 'Done',
+            label: context.l10n.commonDone,
             onTap: Navigator.of(context).pop,
             background: cs.tertiary,
             foreground: cs.onTertiary,

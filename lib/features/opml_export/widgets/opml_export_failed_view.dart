@@ -19,14 +19,13 @@ class OpmlExportFailedView extends StatelessWidget {
         mainAxisAlignment: .end,
         crossAxisAlignment: .stretch,
         children: [
-          const OpmlImportHero(
-            title: 'That didn’t work',
-            message:
-                'The file couldn’t be saved. Trying again is totally fine.',
+          OpmlImportHero(
+            title: context.l10n.commonThatDidntWork,
+            message: context.l10n.opmlExportFailedMessage,
           ),
           64.gap,
           ExpressiveActionButton(
-            label: 'Save OPML file',
+            label: context.l10n.opmlExportSaveButton,
             icon: Icons.download_rounded,
             onTap: onSave,
             background: cs.primary,
