@@ -11,4 +11,8 @@ abstract final class AssetValues {
   // renderable by flutter_svg, so it's rasterized once at 340px.
   static const String googleG = '$_images/google-g.png';
   static const String appleLogo = '$_vectors/apple-logo.svg';
+
+  static String flag(String languageCode) {
+    return '$_vectors/flags/$languageCode.svg';
+  }
 }
