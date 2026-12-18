@@ -43,7 +43,7 @@ class ExploreRegionTitle extends StatelessWidget {
                   child: Row(
                     children: [
                       Text(
-                        region.name,
+                        region.label(context.l10n),
                         style: GoogleFonts.unbounded(
                           textStyle: tt.headlineMedium,
                           fontWeight: .w700,

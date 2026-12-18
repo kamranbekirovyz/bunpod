@@ -5,13 +5,20 @@ import 'package:bunpod/bunpod.dart';
 class Region {
   const Region({
     required this.code,
-    required this.name,
     required this.color,
   });
 
   final String code;
-  final String name;
   final Color color;
+
+  String get name {
+    return exploreRegionNames['en']?[code] ?? code.toUpperCase();
+  }
+
+  // the english name stands in for a language with no names yet
+  String label(AppLocalizations l10n) {
+    return exploreRegionNames[l10n.localeName]?[code] ?? name;
+  }
 
   // turns "us" into a flag
   String get flag {
@@ -26,7 +33,6 @@ class Region {
 
   static const Region fallback = Region(
     code: 'us',
-    name: 'United States',
     color: Color(0xFF3C3B6E),
   );
 

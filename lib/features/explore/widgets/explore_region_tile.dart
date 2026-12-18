@@ -42,7 +42,7 @@ class ExploreRegionTile extends StatelessWidget {
               16.gap,
               Expanded(
                 child: Text(
-                  region.name,
+                  region.label(context.l10n),
                   style: tt.bodyLarge?.copyWith(
                     color: foreground,
                     fontWeight: selected ? .w700 : .w500,
