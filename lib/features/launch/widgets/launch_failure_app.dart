@@ -11,6 +11,10 @@ class LaunchFailureApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: MaterialThemes.light,
+      // the locator may be what failed, so this asks the phone directly
+      locale: AppLocales.device,
+      supportedLocales: AppLocales.supported,
+      localizationsDelegates: AppLocales.delegates,
       home: const _View(),
     );
   }
@@ -50,14 +54,13 @@ class _View extends StatelessWidget {
             ),
             24.gap,
             Text(
-              'BunPod couldn\'t start.',
+              context.l10n.launchFailedTitle,
               textAlign: .center,
               style: tt.titleLarge?.copyWith(fontWeight: .w600),
             ),
             12.gap,
             Text(
-              'Close it from the app switcher and open it again. We\'ve '
-              'been alerted and are fixing it.',
+              context.l10n.launchFailedMessage,
               textAlign: .center,
               style: tt.bodyLarge?.copyWith(
                 color: cs.onSurfaceVariant,
