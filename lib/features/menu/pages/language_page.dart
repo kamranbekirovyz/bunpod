@@ -32,6 +32,8 @@ class LanguagePage extends StatelessWidget {
                   HapticsHelper.selection();
 
                   locator<LocaleCubit>().set(locale);
+                  // country names and their order follow the language
+                  locator<RegionsCubit>().search('');
 
                   Navigator.of(context).pop();
                 },
