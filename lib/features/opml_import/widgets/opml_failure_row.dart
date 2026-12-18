@@ -48,7 +48,7 @@ class OpmlFailureRow extends StatelessWidget {
               crossAxisAlignment: .start,
               children: [
                 Text(
-                  title.isEmpty ? 'Untitled show' : title,
+                  title.isEmpty ? context.l10n.opmlImportUntitledShow : title,
                   maxLines: 1,
                   overflow: .ellipsis,
                   style: tt.titleMedium?.copyWith(

@@ -23,11 +23,8 @@ class OpmlImportIdleView extends StatelessWidget {
           const OpmlShapeStack(),
           32.gap,
           OpmlImportHero(
-            title: 'Move to BunPod',
-            message:
-                'Export your subscriptions from your old, less favorite '
-                'podcast app, import the file here, and relax. We’ll '
-                'take it from there.',
+            title: context.l10n.opmlImportIdleTitle,
+            message: context.l10n.opmlImportIdleMessage,
           ),
           32.gap,
           Material(
@@ -41,16 +38,14 @@ class OpmlImportIdleView extends StatelessWidget {
                 crossAxisAlignment: .start,
                 children: [
                   Text(
-                    'Wait, what file?',
+                    context.l10n.opmlImportHelpTitle,
                     style: tt.titleMedium?.copyWith(
                       fontWeight: .w600,
                     ),
                   ),
                   8.gap,
                   Text(
-                    'Poke around your old app’s settings for “Export”. '
-                    'It gives you a small file (often ending in .opml) '
-                    'with all your shows in it. That’s the one.',
+                    context.l10n.opmlImportHelpMessage,
                     style: tt.bodyMedium?.copyWith(
                       color: cs.onSurfaceVariant,
                     ),
@@ -61,7 +56,7 @@ class OpmlImportIdleView extends StatelessWidget {
           ),
           64.gap,
           ExpressiveActionButton(
-            label: 'Choose OPML file',
+            label: context.l10n.opmlImportChooseOpmlButton,
             icon: Icons.upload_file_rounded,
             onTap: onPick,
             background: cs.primary,

@@ -27,7 +27,7 @@ class OpmlMissingSection extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  '$count didn’t make it',
+                  context.l10n.opmlImportMissingTitle(count),
                   style: GoogleFonts.unbounded(
                     textStyle: tt.titleMedium,
                     fontWeight: .w700,
@@ -40,7 +40,7 @@ class OpmlMissingSection extends StatelessWidget {
               FilledButton.tonalIcon(
                 onPressed: onRetry,
                 icon: const Icon(Icons.refresh_rounded),
-                label: const Text('Try again'),
+                label: Text(context.l10n.commonTryAgain),
               ),
             ],
           ),

@@ -91,7 +91,7 @@ class OpmlImportCubit extends Cubit<ViewState<OpmlImport>> {
       _fail(feed, error.message);
     } catch (error) {
       logarte.log('opml feed failed: ${error.runtimeType}');
-      _fail(feed, 'Something went wrong.');
+      _fail(feed, l10n.commonSomethingWentWrong);
     }
   }
 

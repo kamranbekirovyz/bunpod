@@ -11,16 +11,8 @@ class OpmlImportSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = context.l10n;
     final int added = result.arrived.length;
-
-    final String title = switch (added) {
-      0 => 'Hmm, nothing came along',
-      1 => '1 show moved in',
-      _ => '$added shows moved in',
-    };
-    final String message = added == 0
-        ? 'None of these shows answered. Check your internet and try again.'
-        : 'They’re in your feed now.';
 
     return Column(
       crossAxisAlignment: .start,
@@ -32,8 +24,10 @@ class OpmlImportSummary extends StatelessWidget {
           24.gap,
         ],
         OpmlImportHero(
-          title: title,
-          message: message,
+          title: l10n.opmlImportSummaryTitle(added),
+          message: added == 0
+              ? l10n.opmlImportSummaryEmptyMessage
+              : l10n.opmlImportSummaryMessage,
         ),
       ],
     );

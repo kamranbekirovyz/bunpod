@@ -1,3 +1,4 @@
+import 'package:bunpod/bunpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:material_wavy_progress_indicator/material_wavy_progress_indicator.dart';
 import 'package:motor/motor.dart';
@@ -22,7 +23,7 @@ class OpmlMovingProgress extends StatelessWidget {
           trackColor: cs.secondaryContainer,
           stopIndicatorColor: cs.primary,
           strokeWidth: 8,
-          semanticsLabel: 'Moving shows',
+          semanticsLabel: context.l10n.opmlImportMovingSemantics,
         );
       },
     );

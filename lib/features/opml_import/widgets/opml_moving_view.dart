@@ -30,7 +30,7 @@ class OpmlMovingView extends StatelessWidget {
           ),
           32.gap,
           Text(
-            '${import.done} of ${import.total}',
+            context.l10n.opmlImportProgress(import.done, import.total),
             style: GoogleFonts.unbounded(
               textStyle: tt.headlineMedium,
               fontWeight: .w700,

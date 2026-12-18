@@ -43,7 +43,7 @@ class _OpmlCoverStackState extends State<OpmlCoverStack> {
     );
 
     return Semantics(
-      label: '${widget.channels.length} shows added',
+      label: context.l10n.opmlImportShowsAdded(widget.channels.length),
       excludeSemantics: true,
       // scrolls sideways past the screen edge when there are many
       child: SingleChildScrollView(
