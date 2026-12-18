@@ -61,6 +61,14 @@ class _BodyState extends State<_Body> {
             MenuTile(
               icon: Icons.podcasts_outlined,
               title: context.l10n.subscriptionsTitle,
+              trailing: BlocBuilder<SubscriptionsCubit, List<Channel>?>(
+                bloc: locator<SubscriptionsCubit>(),
+                builder: (context, channels) {
+                  return MenuTileValue(
+                    value: channels?.length.toString(),
+                  );
+                },
+              ),
               onTap: () {
                 Navigator.of(context).push(SubscriptionsPage.route());
               },
@@ -68,6 +76,14 @@ class _BodyState extends State<_Body> {
             MenuTile(
               icon: Icons.favorite_outline_rounded,
               title: context.l10n.favoritesTitle,
+              trailing: BlocBuilder<FavoritesCubit, List<Episode>?>(
+                bloc: locator<FavoritesCubit>(),
+                builder: (context, favorites) {
+                  return MenuTileValue(
+                    value: favorites?.length.toString(),
+                  );
+                },
+              ),
               onTap: () {
                 Navigator.of(context).push(
                   MaterialPageRoute<void>(
@@ -136,24 +152,7 @@ class _BodyState extends State<_Body> {
               trailing: BlocBuilder<LocaleCubit, Locale>(
                 bloc: locator<LocaleCubit>(),
                 builder: (context, locale) {
-                  final ThemeData theme = Theme.of(context);
-
-                  return Row(
-                    mainAxisSize: .min,
-                    children: [
-                      Text(
-                        AppLocales.nameOf(locale),
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                      4.gap,
-                      Icon(
-                        Icons.chevron_right_rounded,
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                    ],
-                  );
+                  return MenuTileValue(value: AppLocales.nameOf(locale));
                 },
               ),
               onTap: () {
