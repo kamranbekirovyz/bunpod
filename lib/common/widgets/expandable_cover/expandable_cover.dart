@@ -20,7 +20,7 @@ class ExpandableCover extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: 'Show cover',
+      label: context.l10n.commonShowCover,
       child: GestureDetector(
         behavior: .opaque,
         onTap: art.image.isEmpty

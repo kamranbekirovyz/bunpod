@@ -7,7 +7,7 @@ class StyledBackButton extends StatelessWidget {
     super.key,
     this.onPressed,
     this.color,
-    this.tooltip = 'Back',
+    this.tooltip,
   });
 
   final VoidCallback? onPressed;
@@ -25,7 +25,7 @@ class StyledBackButton extends StatelessWidget {
             },
         icon: const Icon(Icons.arrow_back),
         color: color,
-        tooltip: tooltip,
+        tooltip: tooltip ?? MaterialLocalizations.of(context).backButtonTooltip,
       ),
     );
   }

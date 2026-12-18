@@ -166,7 +166,7 @@ class _ExpandChevron extends StatelessWidget {
             child: Center(
               child: IconButton(
                 onPressed: onPressed,
-                tooltip: 'Read more',
+                tooltip: context.l10n.commonReadMore,
                 color: scheme.onSurfaceVariant,
                 icon: const Icon(Icons.keyboard_arrow_down_rounded),
               ),

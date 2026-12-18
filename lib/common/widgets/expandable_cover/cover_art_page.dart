@@ -51,7 +51,7 @@ class CoverArtPage extends StatelessWidget {
 
     return Semantics(
       button: true,
-      label: 'Close cover',
+      label: context.l10n.commonCloseCover,
       child: CoverArtDraggable(
         onClose: () {
           _close(context);

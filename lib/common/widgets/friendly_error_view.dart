@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:bunpod/bunpod.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -54,6 +55,7 @@ class _FriendlyErrorViewState extends State<FriendlyErrorView> {
   @override
   Widget build(BuildContext context) {
     final ColorScheme cs = Theme.of(context).colorScheme;
+    final AppLocalizations l10n = context.l10nOrDevice;
 
     // The view can land anywhere in the tree, including where no Material or
     // Directionality ancestor exists, so it provides its own. The transparent
@@ -64,7 +66,7 @@ class _FriendlyErrorViewState extends State<FriendlyErrorView> {
         type: MaterialType.transparency,
         child: Semantics(
           container: true,
-          label: 'Something went wrong. Restarting the app should fix it.',
+          label: '${l10n.errorViewTitle}. ${l10n.errorViewMessage}',
           child: ExcludeSemantics(
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
@@ -119,6 +121,7 @@ class _FullView extends StatelessWidget {
   Widget build(BuildContext context) {
     final ColorScheme cs = Theme.of(context).colorScheme;
     final TextTheme tt = Theme.of(context).textTheme;
+    final AppLocalizations l10n = context.l10nOrDevice;
 
     final Widget header = Column(
       mainAxisSize: .min,
@@ -129,7 +132,7 @@ class _FullView extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         Text(
-          'Something went wrong',
+          l10n.errorViewTitle,
           textAlign: TextAlign.center,
           style: tt.titleLarge?.copyWith(
             color: cs.onPrimaryContainer,
@@ -138,7 +141,7 @@ class _FullView extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Text(
-          'Restarting the app should fix it.',
+          l10n.errorViewMessage,
           textAlign: TextAlign.center,
           style: tt.bodyMedium?.copyWith(
             color: cs.onPrimaryContainer.withValues(alpha: 0.75),
