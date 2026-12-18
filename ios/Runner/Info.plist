@@ -10,8 +10,6 @@
 	<array>
 		<string>en</string>
 		<string>es</string>
-		<string>tr</string>
-		<string>ru</string>
 	</array>
 	<key>CFBundleDisplayName</key>
 	<string>BunPod</string>
