@@ -11,15 +11,11 @@ const String _output = 'lib/features/explore/values/explore_region_names.dart';
 
 // cldr's main name for these is the long political one
 const Set<String> _short = {'HK', 'MO', 'MM'};
-const Map<String, Set<String>> _shortIn = {
-  'ru': {'US'},
-};
 
 // and for these its other name is the one people use
 const Set<String> _variant = {'CD', 'CG'};
 const Map<String, Set<String>> _variantIn = {
   'es': {'CI'},
-  'tr': {'CI'},
 };
 
 Future<void> main() async {
@@ -87,9 +83,7 @@ Future<Map<String, dynamic>> _territories(String language) async {
 }
 
 String? _nameOf(Map<String, dynamic> names, String language, String code) {
-  if (_short.contains(code) || (_shortIn[language]?.contains(code) ?? false)) {
-    return names['$code-alt-short'] ?? names[code];
-  }
+  if (_short.contains(code)) return names['$code-alt-short'] ?? names[code];
 
   if (_variant.contains(code) ||
       (_variantIn[language]?.contains(code) ?? false)) {
@@ -101,8 +95,8 @@ String? _nameOf(Map<String, dynamic> names, String language, String code) {
 
 // so that "Á" sorts with "A"
 String _fold(String text) {
-  const String from = 'áàâäãåéèêëíìîïóòôöõúùûüñçşğıøæœßё';
-  const String to = 'aaaaaaeeeeiiiiooooouuuuncsgioaosе';
+  const String from = 'áàâäãåéèêëíìîïóòôöõúùûüñçşğıøæœß';
+  const String to = 'aaaaaaeeeeiiiiooooouuuuncsgioaos';
 
   final StringBuffer folded = StringBuffer();
   for (final String letter in text.toLowerCase().split('')) {

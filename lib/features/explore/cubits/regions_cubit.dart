@@ -12,7 +12,7 @@ class RegionsCubit extends Cubit<List<Region>> {
   }
 
   void search(String text) {
-    final String query = _plain(text.trim());
+    final String query = text.trim().toLowerCase();
     final AppLocalizations strings = l10n;
 
     // generated names come already sorted for their language
@@ -31,16 +31,10 @@ class RegionsCubit extends Cubit<List<Region>> {
     emit(
       regions.where((region) {
         // english too, since many type the name they know
-        return _plain(region.label(strings)).contains(query) ||
-            _plain(region.name).contains(query);
+        return region.label(strings).toLowerCase().contains(query) ||
+            region.name.toLowerCase().contains(query);
       }).toList(),
     );
-  }
-
-  // turkish has a dotted and a dotless i, both are read as a plain one here
-  // so that typing "isp" finds "İspanya"
-  String _plain(String text) {
-    return text.toLowerCase().replaceAll('\u0307', '').replaceAll('ı', 'i');
   }
 
   Future<void> save(Region region) async {
