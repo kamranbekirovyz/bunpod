@@ -40,7 +40,6 @@ abstract final class Bootstrap {
       );
     };
 
-    await precacheLogos();
     await precacheFonts();
 
     await Firebase.initializeApp(
