@@ -497,16 +497,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get menuPrivacy => 'Política de privacidad';
 
   @override
-  String get menuMoveInTitle => 'Mudarme aquí';
+  String get menuMoveInTitle => 'Traer programas';
 
   @override
-  String get menuMoveInSubtitle => 'Desde otra app';
-
-  @override
-  String get menuMoveOutTitle => 'Mudarme';
-
-  @override
-  String get menuMoveOutSubtitle => 'A otra app';
+  String get menuMoveOutTitle => 'Llevar programas';
 
   @override
   String get menuCraftedBy => 'Hecho por';

@@ -958,23 +958,11 @@ abstract class AppLocalizations {
   /// **'Move in'**
   String get menuMoveInTitle;
 
-  /// No description provided for @menuMoveInSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'From another app'**
-  String get menuMoveInSubtitle;
-
   /// No description provided for @menuMoveOutTitle.
   ///
   /// In en, this message translates to:
   /// **'Move out'**
   String get menuMoveOutTitle;
-
-  /// No description provided for @menuMoveOutSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'To another app'**
-  String get menuMoveOutSubtitle;
 
   /// The maker's name comes right after it
   ///

@@ -492,16 +492,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get menuPrivacy => 'Gizlilik Politikası';
 
   @override
-  String get menuMoveInTitle => 'Buraya taşın';
+  String get menuMoveInTitle => 'Buraya taşı';
 
   @override
-  String get menuMoveInSubtitle => 'Başka uygulamadan';
-
-  @override
-  String get menuMoveOutTitle => 'Taşın';
-
-  @override
-  String get menuMoveOutSubtitle => 'Başka uygulamaya';
+  String get menuMoveOutTitle => 'Buradan taşı';
 
   @override
   String get menuCraftedBy => 'Tasarlayan';

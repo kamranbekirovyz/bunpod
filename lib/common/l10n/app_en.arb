@@ -261,9 +261,7 @@
   "menuTerms": "Terms of Service",
   "menuPrivacy": "Privacy Policy",
   "menuMoveInTitle": "Move in",
-  "menuMoveInSubtitle": "From another app",
   "menuMoveOutTitle": "Move out",
-  "menuMoveOutSubtitle": "To another app",
   "menuCraftedBy": "Crafted by",
   "@menuCraftedBy": {
     "description": "The maker's name comes right after it"

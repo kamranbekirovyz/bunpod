@@ -20,7 +20,6 @@ class MenuMoveShows extends StatelessWidget {
           Expanded(
             child: _MoveCard(
               title: context.l10n.menuMoveInTitle,
-              subtitle: context.l10n.menuMoveInSubtitle,
               icon: Icons.south_west_rounded,
               shape: MaterialShapes.cookie4Sided,
               background: cs.primaryContainer,
@@ -48,7 +47,6 @@ class MenuMoveShows extends StatelessWidget {
           Expanded(
             child: _MoveCard(
               title: context.l10n.menuMoveOutTitle,
-              subtitle: context.l10n.menuMoveOutSubtitle,
               icon: Icons.north_east_rounded,
               shape: MaterialShapes.clover4Leaf,
               background: cs.tertiaryContainer,
@@ -79,7 +77,6 @@ class MenuMoveShows extends StatelessWidget {
 class _MoveCard extends StatelessWidget {
   const _MoveCard({
     required this.title,
-    required this.subtitle,
     required this.icon,
     required this.shape,
     required this.background,
@@ -91,7 +88,6 @@ class _MoveCard extends StatelessWidget {
   });
 
   final String title;
-  final String subtitle;
   final IconData icon;
   final RoundedPolygon shape;
   final Color background;
@@ -140,13 +136,6 @@ class _MoveCard extends StatelessWidget {
                   textStyle: tt.titleMedium,
                   fontWeight: .w700,
                   color: foreground,
-                ),
-              ),
-              2.gap,
-              Text(
-                subtitle,
-                style: tt.bodyMedium?.copyWith(
-                  color: foreground.withValues(alpha: 0.8),
                 ),
               ),
             ],

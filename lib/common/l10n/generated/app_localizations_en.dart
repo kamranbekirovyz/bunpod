@@ -496,13 +496,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get menuMoveInTitle => 'Move in';
 
   @override
-  String get menuMoveInSubtitle => 'From another app';
-
-  @override
   String get menuMoveOutTitle => 'Move out';
-
-  @override
-  String get menuMoveOutSubtitle => 'To another app';
 
   @override
   String get menuCraftedBy => 'Crafted by';
