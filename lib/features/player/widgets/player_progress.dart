@@ -86,10 +86,11 @@ class _PlayerProgressState extends State<PlayerProgress> {
       children: [
         Text(
           switch (shown) {
-            Episode(played: true) when scrub == null => 'Played',
+            Episode(played: true) when scrub == null =>
+              context.l10n.commonPlayed,
             Episode(listened: > Duration.zero) =>
-              '-${shown.remaining.remainingLabel}',
-            _ => shown.total.remainingLabel,
+              '-${shown.remaining.remainingLabel(context.l10n)}',
+            _ => shown.total.remainingLabel(context.l10n),
           },
           textAlign: .right,
           style: GoogleFonts.unbounded(

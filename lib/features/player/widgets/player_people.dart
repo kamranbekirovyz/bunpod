@@ -19,7 +19,7 @@ class PlayerPeople extends StatelessWidget {
 
     if (people.isEmpty) {
       return PlayerSheetMessage(
-        text: 'This episode lists no people',
+        text: context.l10n.playerPeopleEmpty,
         scheme: scheme,
       );
     }

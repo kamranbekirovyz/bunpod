@@ -89,8 +89,12 @@ class PlayerMiniBar extends StatelessWidget {
                                   ),
                                   Text(
                                     episode.played
-                                        ? 'Played'
-                                        : '${episode.remaining.remainingLabel} left',
+                                        ? context.l10n.commonPlayed
+                                        : context.l10n.durationLeft(
+                                            episode.remaining.remainingLabel(
+                                              context.l10n,
+                                            ),
+                                          ),
                                     maxLines: 1,
                                     style: tt.labelMedium?.copyWith(
                                       color: scheme.onPrimary.withValues(

@@ -1,3 +1,4 @@
+import 'package:bunpod/bunpod.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:motor/motor.dart';
@@ -62,7 +63,7 @@ class PlayerTranscriptFollow extends StatelessWidget {
                     color: scheme.onPrimary,
                   ),
                   Text(
-                    'Back to now',
+                    context.l10n.playerBackToNow,
                     style: Theme.of(context).textTheme.labelLarge?.copyWith(
                       color: scheme.onPrimary,
                       fontWeight: .w700,

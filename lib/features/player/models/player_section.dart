@@ -1,10 +1,17 @@
+import 'package:bunpod/bunpod.dart';
+
 enum PlayerSection {
-  notes('Notes'),
-  chapters('Chapters'),
-  people('People'),
-  transcript('Transcript');
+  notes,
+  chapters,
+  people,
+  transcript;
 
-  const PlayerSection(this.label);
-
-  final String label;
+  String label(AppLocalizations l10n) {
+    return switch (this) {
+      .notes => l10n.playerSectionNotes,
+      .chapters => l10n.playerSectionChapters,
+      .people => l10n.playerSectionPeople,
+      .transcript => l10n.playerSectionTranscript,
+    };
+  }
 }

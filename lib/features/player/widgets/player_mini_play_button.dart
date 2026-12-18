@@ -59,7 +59,7 @@ class PlayerMiniPlayButton extends StatelessWidget {
                 child: LoadingIndicator(
                   activeIndicatorColor: scheme.primary,
                   containerColor: Colors.transparent,
-                  semanticsLabel: 'Loading',
+                  semanticsLabel: context.l10n.commonLoading,
                 ),
               ),
               AnimatedOpacity(
@@ -69,7 +69,9 @@ class PlayerMiniPlayButton extends StatelessWidget {
                   playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
                   color: scheme.primary,
                   size: 28,
-                  semanticLabel: playing ? 'Pause' : 'Play',
+                  semanticLabel: playing
+                      ? context.l10n.playerPause
+                      : context.l10n.playerPlay,
                 ),
               ),
             ],

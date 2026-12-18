@@ -22,9 +22,9 @@ class PlayerChapters extends StatelessWidget {
       builder: (context, state) {
         if (state is ViewFailed) {
           return PlayerSheetMessage(
-            text: 'Could not load the chapters',
+            text: context.l10n.playerChaptersFailed,
             scheme: scheme,
-            action: 'Try again',
+            action: context.l10n.commonTryAgain,
             onAction: () {
               cubit.load(episode);
             },
@@ -41,7 +41,7 @@ class PlayerChapters extends StatelessWidget {
               child: LoadingIndicator(
                 activeIndicatorColor: scheme.primary,
                 containerColor: Colors.transparent,
-                semanticsLabel: 'Loading chapters',
+                semanticsLabel: context.l10n.playerChaptersLoading,
               ),
             ),
           );
@@ -49,7 +49,7 @@ class PlayerChapters extends StatelessWidget {
 
         if (chapters.isEmpty) {
           return PlayerSheetMessage(
-            text: 'This episode has no chapters',
+            text: context.l10n.playerChaptersEmpty,
             scheme: scheme,
           );
         }

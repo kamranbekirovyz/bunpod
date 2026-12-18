@@ -19,15 +19,16 @@ class PlayerNotes extends StatelessWidget {
 
     if (notes.isEmpty) {
       return PlayerSheetMessage(
-        text: 'This episode has no notes',
+        text: context.l10n.playerNotesEmpty,
         scheme: scheme,
       );
     }
 
     final String about = [
-      if (number != null) 'Episode $number',
-      if (episode.publishedAt != null) episode.date,
-      if (episode.total > Duration.zero) episode.total.remainingLabel,
+      if (number != null) context.l10n.playerEpisodeNumber('$number'),
+      if (episode.publishedAt != null) episode.dateLabel(context.l10n),
+      if (episode.total > Duration.zero)
+        episode.total.remainingLabel(context.l10n),
     ].join(' · ');
 
     return MediaQuery.removePadding(

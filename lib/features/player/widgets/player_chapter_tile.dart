@@ -73,7 +73,7 @@ class PlayerChapterTile extends StatelessWidget {
                     ),
                     Expanded(
                       child: Text(
-                        chapter.title ?? 'Untitled',
+                        chapter.title ?? context.l10n.commonUntitled,
                         style: tt.bodyLarge?.copyWith(
                           color: foreground,
                           fontWeight: current ? .w700 : .w500,

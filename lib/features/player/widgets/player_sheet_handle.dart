@@ -1,3 +1,4 @@
+import 'package:bunpod/bunpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 class PlayerSheetHandle extends StatelessWidget {
@@ -16,7 +17,7 @@ class PlayerSheetHandle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: 'Episode details',
+      label: context.l10n.playerEpisodeDetails,
       child: GestureDetector(
         behavior: .opaque,
         onTap: onTap,

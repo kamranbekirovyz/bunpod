@@ -40,7 +40,7 @@ class PlayerSheetTab extends StatelessWidget {
     final Color background = Color.lerp(scheme.surface, scheme.primary, t)!;
 
     return Tooltip(
-      message: section.label,
+      message: section.label(context.l10n),
       child: Material(
         color: background,
         clipBehavior: .antiAlias,
@@ -82,7 +82,7 @@ class PlayerSheetTab extends StatelessWidget {
                   child: Padding(
                     padding: const .only(left: 8),
                     child: Text(
-                      section.label,
+                      section.label(context.l10n),
                       maxLines: 1,
                       softWrap: false,
                       overflow: .fade,

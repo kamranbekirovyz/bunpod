@@ -22,9 +22,9 @@ class PlayerTranscript extends StatelessWidget {
       builder: (context, state) {
         if (state is ViewFailed) {
           return PlayerSheetMessage(
-            text: 'Could not load the transcript',
+            text: context.l10n.playerTranscriptFailed,
             scheme: scheme,
-            action: 'Try again',
+            action: context.l10n.commonTryAgain,
             onAction: () {
               cubit.load(episode);
             },
@@ -38,14 +38,14 @@ class PlayerTranscript extends StatelessWidget {
             child: LoadingIndicator(
               activeIndicatorColor: scheme.primary,
               containerColor: Colors.transparent,
-              semanticsLabel: 'Loading transcript',
+              semanticsLabel: context.l10n.playerTranscriptLoading,
             ),
           );
         }
 
         if (lines.isEmpty) {
           return PlayerSheetMessage(
-            text: 'This episode has no transcript',
+            text: context.l10n.playerTranscriptEmpty,
             scheme: scheme,
           );
         }
