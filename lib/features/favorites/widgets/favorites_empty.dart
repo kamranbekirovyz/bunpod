@@ -34,7 +34,7 @@ class FavoritesEmpty extends StatelessWidget {
           ),
           16.gap,
           Text(
-            'Tap the heart on an episode to keep it here.',
+            context.l10n.favoritesEmpty,
             textAlign: .center,
             style: tt.bodyLarge?.copyWith(
               color: cs.onSurfaceVariant,

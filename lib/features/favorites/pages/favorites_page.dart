@@ -27,7 +27,7 @@ class _AppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       leading: const StyledBackButton(),
-      title: const Text('Favorites'),
+      title: Text(context.l10n.favoritesTitle),
     );
   }
 }
