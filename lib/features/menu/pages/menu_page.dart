@@ -215,7 +215,16 @@ class _BodyState extends State<_Body> {
             MenuTile(
               icon: Icons.lightbulb_outlined,
               title: context.l10n.menuSuggestFeature,
-              onTap: () => UserOrient.openBoard(context),
+              onTap: () {
+                // set here and not at startup, the language can change
+                // while the app is open
+                UserOrient.configure(
+                  apiKey: AppConfig.userOrientApiKey,
+                  language: Language.fromCode(context.l10n.localeName),
+                );
+
+                UserOrient.openBoard(context);
+              },
             ),
             MenuTile(
               icon: Icons.alternate_email_outlined,
