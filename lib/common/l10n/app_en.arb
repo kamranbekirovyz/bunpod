@@ -1,0 +1,381 @@
+{
+  "@@locale": "en",
+  "commonDone": "Done",
+  "commonTryAgain": "Try again",
+  "commonSomethingWentWrong": "Something went wrong.",
+  "commonThatDidntWork": "That didn’t work",
+  "opmlExportIdleTitle": "Your shows are yours",
+  "opmlExportIdleMessage": "They’ll fit right into any podcast app. No hard feelings.",
+  "opmlExportIdlePrivateNote": "Your private shows stay here.",
+  "opmlExportSaveButton": "Save OPML file",
+  "opmlExportFailedMessage": "The file couldn’t be saved. Trying again is totally fine.",
+  "opmlExportReadyTitle": "Packed and ready",
+  "opmlExportReadyMessage": "{count, plural, one{Your show is saved. The door’s always open.} other{Your {count} shows are saved. The door’s always open.}}",
+  "@opmlExportReadyMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "opmlExportEmptyTitle": "Nothing to take yet",
+  "opmlExportEmptyMessage": "Your bag is empty. Follow a few shows and they’ll be ready to go wherever you do.",
+  "opmlExportFindShowsButton": "Find shows",
+  "opmlImportShowsAdded": "{count, plural, one{{count} show added} other{{count} shows added}}",
+  "@opmlImportShowsAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "opmlImportSummaryTitle": "{count, plural, =0{Hmm, nothing came along} one{{count} show moved in} other{{count} shows moved in}}",
+  "@opmlImportSummaryTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "opmlImportSummaryEmptyMessage": "None of these shows answered. Check your internet and try again.",
+  "opmlImportSummaryMessage": "They’re in your feed now.",
+  "opmlImportProgress": "{done} of {total}",
+  "@opmlImportProgress": {
+    "description": "How many shows are moved so far, like \"3 of 12\"",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "opmlImportMovingLine1": "Packing your shows…",
+  "opmlImportMovingLine2": "Carrying the heavy ones…",
+  "opmlImportMovingLine3": "Dusting off old episodes…",
+  "opmlImportMovingLine4": "Finding each one a good spot…",
+  "opmlImportMovingLine5": "Plugging in the speakers…",
+  "opmlImportMovingLine6": "Putting the kettle on…",
+  "opmlImportMovingLine7": "Almost feels like home…",
+  "opmlImportMovingSemantics": "Moving shows",
+  "opmlImportUntitledShow": "Untitled show",
+  "opmlImportFailedMessage": "Make sure it’s the file your old app gave you when you hit “Export”, and that you’re online. Trying again is totally fine.",
+  "opmlImportChooseFileButton": "Choose file",
+  "opmlImportIdleTitle": "Move to BunPod",
+  "opmlImportIdleMessage": "Export your subscriptions from your old, less favorite podcast app, import the file here, and relax. We’ll take it from there.",
+  "opmlImportHelpTitle": "Wait, what file?",
+  "opmlImportHelpMessage": "Poke around your old app’s settings for “Export”. It gives you a small file (often ending in .opml) with all your shows in it. That’s the one.",
+  "opmlImportChooseOpmlButton": "Choose OPML file",
+  "opmlImportTryAnotherFileButton": "Try another file",
+  "opmlImportMissingTitle": "{count} didn’t make it",
+  "@opmlImportMissingTitle": {
+    "description": "Heading over the shows that failed to import",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonPlayed": "Played",
+  "commonClear": "Clear",
+  "commonUpdate": "Update",
+  "durationHoursMinutes": "{hours}h {minutes}m",
+  "@durationHoursMinutes": {
+    "description": "Compact time, like \"2h 25m\"",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHours": "{hours}h",
+  "@durationHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "durationMinutes": "{minutes}m",
+  "@durationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "durationSeconds": "{seconds}s",
+  "@durationSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "durationLeft": "{time} left",
+  "@durationLeft": {
+    "description": "Time left in an episode, like \"34m left\"",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "favoritesTitle": "Favorites",
+  "favoritesEmpty": "Tap the heart on an episode to keep it here.",
+  "changelogTitle": "What's new?!",
+  "changelogDismissButton": "Nice, got it",
+  "launchFailedTitle": "BunPod couldn't start.",
+  "launchFailedMessage": "Close it from the app switcher and open it again. We've been alerted and are fixing it.",
+  "forceUpdateTitle": "A newer BunPod is waiting",
+  "forceUpdateMessage": "Everything you saved is already on the other side.",
+  "forceUpdateButton": "Update now",
+  "forceUpdateVersion": "Version {version}",
+  "@forceUpdateVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "appUnavailableTitle": "BunPod is taking a short break",
+  "appUnavailableMessage": "Back before your next episode ends.",
+  "appUnavailableChecking": "Checking",
+  "appUnavailableChip": "Maintenance",
+  "updateAvailableTitle": "BunPod just got better",
+  "exploreTopCharts": "Top Charts",
+  "exploreTopChartsIn": "Top Charts in",
+  "@exploreTopChartsIn": {
+    "description": "Sits right above the name of the picked country"
+  },
+  "exploreCategoryTechnology": "Technology",
+  "exploreCategoryNews": "News",
+  "exploreCategoryComedy": "Comedy",
+  "exploreCategorySocietyCulture": "Society & Culture",
+  "exploreCategoryTrueCrime": "True Crime",
+  "exploreCategoryHistory": "History",
+  "exploreCategorySports": "Sports",
+  "exploreCategoryBusiness": "Business",
+  "exploreCategoryEducation": "Education",
+  "exploreCategoryHealthFitness": "Health & Fitness",
+  "exploreCategoryReligionSpirituality": "Religion & Spirituality",
+  "exploreCategoryFiction": "Fiction",
+  "exploreCategoryScience": "Science",
+  "exploreCategoryArts": "Arts",
+  "exploreCategoryMusic": "Music",
+  "exploreCategoryTvFilm": "TV & Film",
+  "exploreCategoryLeisure": "Leisure",
+  "exploreCategoryKidsFamily": "Kids & Family",
+  "exploreCategoryGovernment": "Government",
+  "exploreRegionTitle": "Region",
+  "exploreRegionSearchHint": "Search countries",
+  "exploreRegionEmpty": "No country matches that.",
+  "exploreRegionChange": "Change region",
+  "exploreLinkCardTitle": "Add this link",
+  "exploreSearchHint": "Search shows and hosts",
+  "exploreSearchEmpty": "No shows match that.",
+  "exploreSearchIdle": "Find your next show.",
+  "exploreSeeAll": "See all",
+  "exploreAddByLink": "Add by link",
+  "exploreChartFailed": "Couldn't load these shows.",
+  "exploreChartEmpty": "No shows here in this region yet.",
+  "onboardingHeader": "Pick from top charts in",
+  "@onboardingHeader": {
+    "description": "Sits right above the name of the picked country"
+  },
+  "welcomeTitle": "Podcasts, meet expression.",
+  "welcomeMessage": "Pick a few shows and press play.",
+  "welcomeLegal": "By continuing you agree to the <link>{terms}</link> and <link>{privacy}</link>.",
+  "@welcomeLegal": {
+    "description": "Keep the <link> tags, they make the words inside tappable",
+    "placeholders": {
+      "terms": {
+        "type": "String"
+      },
+      "privacy": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeLegalTerms": "Terms",
+  "welcomeLegalPrivacy": "Privacy Policy",
+  "welcomeButton": "Start listening",
+  "subscriptionsTitle": "Subscriptions",
+  "subscriptionsEmpty": "No subscriptions yet",
+  "subscriptionsSubscribe": "Subscribe",
+  "subscriptionsSubscribed": "Subscribed",
+  "subscriptionsUnsubscribe": "Unsubscribe",
+  "subscriptionsResubscribedTo": "Resubscribed to {show}",
+  "@subscriptionsResubscribedTo": {
+    "placeholders": {
+      "show": {
+        "type": "String"
+      }
+    }
+  },
+  "subscriptionsUnsubscribedFrom": "Unsubscribed from {show}",
+  "@subscriptionsUnsubscribedFrom": {
+    "placeholders": {
+      "show": {
+        "type": "String"
+      }
+    }
+  },
+  "feedAllTab": "All",
+  "feedToday": "Today",
+  "feedYesterday": "Yesterday",
+  "feedPickShows": "Pick some shows",
+  "feedExploreTooltip": "Explore",
+  "feedMenuTooltip": "Menu",
+  "feedSyncLine1": "Googling…",
+  "feedSyncLine2": "Fluttering…",
+  "feedSyncLine3": "Bunning…",
+  "feedSyncLine4": "Morphing…",
+  "feedSyncLine5": "Springing…",
+  "feedSyncLine6": "Squishing…",
+  "feedSyncLine7": "Wiggling…",
+  "feedSyncLine8": "Blooming…",
+  "feedSyncLine9": "Tuning in…",
+  "feedSyncLine10": "Mic check…",
+  "feedSyncLine11": "Rewinding…",
+  "feedSyncLine12": "Buffering…",
+  "feedSyncLine13": "Recording…",
+  "feedSyncLine14": "Listening…",
+  "commonPaste": "Paste",
+  "commonSomethingWentWrongTryLater": "Something went wrong. Try again in a bit.",
+  "menuLibrarySection": "Library",
+  "menuSwitchingSection": "Switching apps?",
+  "menuPreferencesSection": "Preferences",
+  "menuSupportSection": "Support",
+  "menuLegalSection": "Legal",
+  "menuTheme": "Theme",
+  "menuThemeSystem": "System",
+  "menuThemeLight": "Light",
+  "menuThemeDark": "Dark",
+  "menuSuggestFeature": "Suggest a feature",
+  "menuReportIssue": "Report an issue",
+  "menuTerms": "Terms of Service",
+  "menuPrivacy": "Privacy Policy",
+  "menuMoveInTitle": "Move in",
+  "menuMoveInSubtitle": "From another app",
+  "menuMoveOutTitle": "Move out",
+  "menuMoveOutSubtitle": "To another app",
+  "menuCraftedBy": "Crafted by",
+  "@menuCraftedBy": {
+    "description": "The maker's name comes right after it"
+  },
+  "developerPitch": "Want your app built with this much care? Let's work together.",
+  "developerFollowOnX": "Follow on X",
+  "developerPortfolio": "Check my works",
+  "developerCopyEmail": "Copy my email",
+  "developerEmailCopied": "{email} copied",
+  "@developerEmailCopied": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "addLinkTitle": "Add by link",
+  "addLinkMessage": "Got an RSS link? Paste it here.\nWorks for private shows too.",
+  "addLinkButton": "Add show",
+  "addLinkNothingToPaste": "Nothing to paste. Copy the RSS link first.",
+  "addLinkHelpTitle": "Where do I find it?",
+  "addLinkHelpPaidTitle": "Paid or members only show",
+  "addLinkHelpPaidText": "Look for “RSS link” where you pay for it, like Patreon.",
+  "addLinkHelpWebsiteTitle": "Show’s own website",
+  "addLinkHelpWebsiteText": "Look for an “RSS” button. Website link often works too.",
+  "addLinkHelpPrivateTitle": "Keep private links to yourself",
+  "addLinkHelpPrivateText": "They stay on this phone and are left out of exports.",
+  "addLinkErrorNotLink": "That doesn't look like a link.",
+  "addLinkErrorSingleEpisode": "That's a single episode. Paste the link of the whole show.",
+  "addLinkErrorOtherApp": "{app} links don't work here. Try searching the show by its name.",
+  "@addLinkErrorOtherApp": {
+    "description": "app is a name like Spotify or YouTube",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "addLinkErrorNoPodcast": "There's no podcast at this link. Make sure it's the RSS link.",
+  "addLinkErrorNothingToPlay": "This link works, but there's nothing to play in it yet.",
+  "addLinkErrorTimeout": "This took too long. Try again in a bit.",
+  "addLinkErrorNotSecure": "This link isn't secure, so we didn't open it.",
+  "addLinkErrorTooBig": "This is too big to be a podcast feed.",
+  "addLinkErrorLocked": "This link is locked. It may have expired, so copy a fresh one.",
+  "addLinkErrorGone": "There's nothing at this link anymore.",
+  "addLinkErrorWebsite": "The website had a problem. Try again in a bit.",
+  "addLinkErrorUnreachable": "Couldn't open this link. Check it and your internet.",
+  "onboardingImport": "Import",
+  "onboardingFollowButton": "{count, plural, =0{Pick a show to continue} one{Follow {count} show} other{Follow {count} shows}}",
+  "@onboardingFollowButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonLoading": "Loading",
+  "commonUntitled": "Untitled",
+  "commonComingSoon": "Coming soon — stay tuned!",
+  "commonReadMore": "Read more",
+  "commonShowCover": "Show cover",
+  "commonCloseCover": "Close cover",
+  "errorViewTitle": "Something went wrong",
+  "errorViewMessage": "Restarting the app should fix it.",
+  "supportEmailSubject": "Something feels off in BunPod",
+  "supportNoMailApp": "No mail app. Write to {email}",
+  "@supportNoMailApp": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "playerSectionNotes": "Notes",
+  "playerSectionChapters": "Chapters",
+  "playerSectionPeople": "People",
+  "playerSectionTranscript": "Transcript",
+  "playerNotificationChannel": "Playback",
+  "@playerNotificationChannel": {
+    "description": "Name of the Android notification channel, shown in system settings"
+  },
+  "playerEpisodeDetails": "Episode details",
+  "playerPlay": "Play",
+  "playerPause": "Pause",
+  "playerBackToNow": "Back to now",
+  "@playerBackToNow": {
+    "description": "Button that scrolls the transcript back to the line being spoken"
+  },
+  "playerNotesEmpty": "This episode has no notes",
+  "playerEpisodeNumber": "Episode {number}",
+  "@playerEpisodeNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "playerPeopleEmpty": "This episode lists no people",
+  "playerChaptersFailed": "Could not load the chapters",
+  "playerChaptersLoading": "Loading chapters",
+  "playerChaptersEmpty": "This episode has no chapters",
+  "playerTranscriptFailed": "Could not load the transcript",
+  "playerTranscriptLoading": "Loading transcript",
+  "playerTranscriptEmpty": "This episode has no transcript",
+  "menuLanguage": "Language",
+  "languageName": "{code, select, en{English} other{{code}}}",
+  "@languageName": {
+    "description": "A language's name in this language. Add a case for each language the app speaks",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  }
+}
