@@ -47,8 +47,8 @@ class AppUnavailablePage extends StatelessWidget {
         opacity: 0.65,
       ),
       eyebrow: const _MaintenanceChip(),
-      title: 'BunPod is taking a short break',
-      body: message ?? 'Back before your next episode ends.',
+      title: context.l10n.appUnavailableTitle,
+      body: message ?? context.l10n.appUnavailableMessage,
       titleStyle: text.headlineMedium?.copyWith(
         color: cs.onSurfaceVariant,
         fontWeight: FontWeight.w700,
@@ -79,11 +79,11 @@ class AppUnavailablePage extends StatelessWidget {
                       child: LoadingIndicator(
                         activeIndicatorColor: cs.onSurfaceVariant,
                         containerColor: Colors.transparent,
-                        semanticsLabel: 'Checking',
+                        semanticsLabel: context.l10n.appUnavailableChecking,
                       ),
                     ),
                   )
-                : const Text('Try again'),
+                : Text(context.l10n.commonTryAgain),
           ),
         ),
       ],
@@ -119,7 +119,7 @@ class _MaintenanceChip extends StatelessWidget {
             ),
             const SizedBox(width: 7),
             Text(
-              'Maintenance',
+              context.l10n.appUnavailableChip,
               style: text.labelLarge?.copyWith(
                 color: cs.onSurfaceVariant,
                 fontWeight: FontWeight.w700,

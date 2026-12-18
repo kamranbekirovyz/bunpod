@@ -39,8 +39,8 @@ class ForceUpdatePage extends StatelessWidget {
       eyebrow: latestVersion == null
           ? null
           : _VersionChip(version: latestVersion!),
-      title: 'A newer BunPod is waiting',
-      body: 'Everything you saved is already on the other side.',
+      title: context.l10n.forceUpdateTitle,
+      body: context.l10n.forceUpdateMessage,
       titleStyle: text.headlineMedium?.copyWith(
         color: cs.onSurface,
         fontWeight: FontWeight.w700,
@@ -53,7 +53,7 @@ class ForceUpdatePage extends StatelessWidget {
       ),
       actions: <Widget>[
         ExpressiveActionButton(
-          label: 'Update now',
+          label: context.l10n.forceUpdateButton,
           icon: Icons.arrow_outward_rounded,
           background: cs.primary,
           foreground: cs.onPrimary,
@@ -96,7 +96,7 @@ class _VersionChip extends StatelessWidget {
             ),
             const SizedBox(width: 7),
             Text(
-              'Version $version',
+              context.l10n.forceUpdateVersion(version),
               style: text.labelLarge?.copyWith(
                 color: cs.onSurfaceVariant,
                 fontWeight: FontWeight.w700,

@@ -116,7 +116,7 @@ class _UpdateAvailableNoticeState extends State<UpdateAvailableNotice> {
                       // an offer, so it should sound like one.
                       Expanded(
                         child: Text(
-                          'BunPod just got better',
+                          context.l10n.updateAvailableTitle,
                           style: text.titleSmall?.copyWith(
                             color: cs.onInverseSurface,
                             fontWeight: FontWeight.w700,
@@ -145,7 +145,7 @@ class _UpdateAvailableNoticeState extends State<UpdateAvailableNotice> {
                             fontWeight: FontWeight.w600,
                           ),
                         ),
-                        child: const Text('Update'),
+                        child: Text(context.l10n.commonUpdate),
                       ),
                     ],
                   ),
