@@ -41,8 +41,6 @@ class _LaunchGateState extends State<LaunchGate> {
             } else if (destination == .feed) {
               FlutterNativeSplash.remove();
               locator<ChangelogCubit>().initialize();
-            } else if (destination == .welcome) {
-              FlutterNativeSplash.remove();
             }
           },
         ),
@@ -65,7 +63,6 @@ class _LaunchGateState extends State<LaunchGate> {
             null || .preparing => ColoredBox(
               color: Theme.of(context).colorScheme.surface,
             ),
-            .welcome => const WelcomePage(),
             .feed => const FeedPage(),
           };
         },

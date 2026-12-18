@@ -17,9 +17,7 @@ class LaunchCubit extends Cubit<LaunchDestination?> {
       logarte.log('legacy subscriptions migration cut short: $error');
     }
 
-    final bool welcomed = locator<PreferencesLocalData>().welcomed;
-
-    emit(welcomed ? .preparing : .welcome);
+    emit(.preparing);
   }
 
   void prepared() {
