@@ -1,8 +1,5 @@
 import 'package:bunpod/bunpod.dart';
-import 'package:expressive_shapes/expressive_shapes.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:material_ui/material_ui.dart'
-    hide MaterialShapes, MaterialShapeBorder, RoundedPolygon, CornerRounding;
+import 'package:material_ui/material_ui.dart';
 
 class LanguageTile extends StatelessWidget {
   const LanguageTile({
@@ -36,25 +33,9 @@ class LanguageTile extends StatelessWidget {
         pressedRadius: .circular(MenuSection.outerRadius),
         onTap: onTap,
         child: Padding(
-          padding: const .symmetric(horizontal: 16, vertical: 12),
+          padding: const .symmetric(horizontal: 20, vertical: 14),
           child: Row(
             children: [
-              ExcludeSemantics(
-                child: ClipPath(
-                  clipper: ShapeBorderClipper(
-                    shape: MaterialShapeBorder(
-                      shape: MaterialShapes.cookie9Sided,
-                    ),
-                  ),
-                  child: SvgPicture.asset(
-                    AssetValues.flag(locale.languageCode),
-                    width: 44,
-                    height: 44,
-                    fit: .cover,
-                  ),
-                ),
-              ),
-              16.gap,
               Expanded(
                 child: Column(
                   crossAxisAlignment: .start,
