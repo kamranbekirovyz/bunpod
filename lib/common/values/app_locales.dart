@@ -32,6 +32,7 @@ abstract final class AppLocales {
   static const Map<String, String> names = {
     'en': 'English',
     'es': 'Español',
+    'tr': 'Türkçe',
   };
 
   static String nameOf(Locale locale) {
