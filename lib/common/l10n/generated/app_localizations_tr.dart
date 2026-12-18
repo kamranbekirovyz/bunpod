@@ -239,7 +239,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get updateAvailableTitle => 'BunPod daha da iyi oldu';
 
   @override
-  String get exploreTopCharts => 'Üst Sıralar';
+  String get exploreTopCharts => 'Üst sıralar';
 
   @override
   String get exploreTopChartsIn => 'Üst sıralar';
@@ -254,10 +254,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get exploreCategoryComedy => 'Komedi';
 
   @override
-  String get exploreCategorySocietyCulture => 'Toplum ve Kültür';
+  String get exploreCategorySocietyCulture => 'Toplum ve kültür';
 
   @override
-  String get exploreCategoryTrueCrime => 'Gerçek Suçlar';
+  String get exploreCategoryTrueCrime => 'Gerçek suçlar';
 
   @override
   String get exploreCategoryHistory => 'Tarih';
@@ -272,10 +272,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get exploreCategoryEducation => 'Eğitim';
 
   @override
-  String get exploreCategoryHealthFitness => 'Sağlık ve Fitness';
+  String get exploreCategoryHealthFitness => 'Sağlık ve fitness';
 
   @override
-  String get exploreCategoryReligionSpirituality => 'Din ve Maneviyat';
+  String get exploreCategoryReligionSpirituality => 'Din ve maneviyat';
 
   @override
   String get exploreCategoryFiction => 'Kurgu';
@@ -290,13 +290,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get exploreCategoryMusic => 'Müzik';
 
   @override
-  String get exploreCategoryTvFilm => 'TV ve Film';
+  String get exploreCategoryTvFilm => 'TV ve film';
 
   @override
   String get exploreCategoryLeisure => 'Hobi';
 
   @override
-  String get exploreCategoryKidsFamily => 'Çocuklar ve Aile';
+  String get exploreCategoryKidsFamily => 'Çocuklar ve aile';
 
   @override
   String get exploreCategoryGovernment => 'Devlet';
@@ -341,19 +341,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String get onboardingHeader => 'Üst sıralardan seç';
 
   @override
-  String get subscriptionsTitle => 'Takip Edilenler';
+  String get subscriptionsTitle => 'Takip edilenler';
 
   @override
   String get subscriptionsEmpty => 'Henüz takip ettiğin program yok';
 
   @override
-  String get subscriptionsSubscribe => 'Takip Et';
+  String get subscriptionsSubscribe => 'Takip et';
 
   @override
-  String get subscriptionsSubscribed => 'Takip Ediliyor';
+  String get subscriptionsSubscribed => 'Takip ediliyor';
 
   @override
-  String get subscriptionsUnsubscribe => 'Takibi Bırak';
+  String get subscriptionsUnsubscribe => 'Takibi bırak';
 
   @override
   String subscriptionsResubscribedTo(String show) {
@@ -427,10 +427,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get menuReportIssue => 'Sorun bildir';
 
   @override
-  String get menuTerms => 'Hizmet Koşulları';
+  String get menuTerms => 'Hizmet koşulları';
 
   @override
-  String get menuPrivacy => 'Gizlilik Politikası';
+  String get menuPrivacy => 'Gizlilik politikası';
 
   @override
   String get menuMoveInTitle => 'Buraya taşı';
@@ -623,7 +623,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String playerEpisodeNumber(String number) {
-    return '$number. Bölüm';
+    return '$number. bölüm';
   }
 
   @override

@@ -463,13 +463,13 @@ abstract class AppLocalizations {
   /// No description provided for @exploreTopCharts.
   ///
   /// In en, this message translates to:
-  /// **'Top Charts'**
+  /// **'Top charts'**
   String get exploreTopCharts;
 
   /// Sits right above the name of the picked country
   ///
   /// In en, this message translates to:
-  /// **'Top Charts in'**
+  /// **'Top charts in'**
   String get exploreTopChartsIn;
 
   /// No description provided for @exploreCategoryTechnology.
@@ -493,13 +493,13 @@ abstract class AppLocalizations {
   /// No description provided for @exploreCategorySocietyCulture.
   ///
   /// In en, this message translates to:
-  /// **'Society & Culture'**
+  /// **'Society & culture'**
   String get exploreCategorySocietyCulture;
 
   /// No description provided for @exploreCategoryTrueCrime.
   ///
   /// In en, this message translates to:
-  /// **'True Crime'**
+  /// **'True crime'**
   String get exploreCategoryTrueCrime;
 
   /// No description provided for @exploreCategoryHistory.
@@ -529,13 +529,13 @@ abstract class AppLocalizations {
   /// No description provided for @exploreCategoryHealthFitness.
   ///
   /// In en, this message translates to:
-  /// **'Health & Fitness'**
+  /// **'Health & fitness'**
   String get exploreCategoryHealthFitness;
 
   /// No description provided for @exploreCategoryReligionSpirituality.
   ///
   /// In en, this message translates to:
-  /// **'Religion & Spirituality'**
+  /// **'Religion & spirituality'**
   String get exploreCategoryReligionSpirituality;
 
   /// No description provided for @exploreCategoryFiction.
@@ -565,7 +565,7 @@ abstract class AppLocalizations {
   /// No description provided for @exploreCategoryTvFilm.
   ///
   /// In en, this message translates to:
-  /// **'TV & Film'**
+  /// **'TV & film'**
   String get exploreCategoryTvFilm;
 
   /// No description provided for @exploreCategoryLeisure.
@@ -577,7 +577,7 @@ abstract class AppLocalizations {
   /// No description provided for @exploreCategoryKidsFamily.
   ///
   /// In en, this message translates to:
-  /// **'Kids & Family'**
+  /// **'Kids & family'**
   String get exploreCategoryKidsFamily;
 
   /// No description provided for @exploreCategoryGovernment.
@@ -829,13 +829,13 @@ abstract class AppLocalizations {
   /// No description provided for @menuTerms.
   ///
   /// In en, this message translates to:
-  /// **'Terms of Service'**
+  /// **'Terms of service'**
   String get menuTerms;
 
   /// No description provided for @menuPrivacy.
   ///
   /// In en, this message translates to:
-  /// **'Privacy Policy'**
+  /// **'Privacy policy'**
   String get menuPrivacy;
 
   /// No description provided for @menuMoveInTitle.

@@ -240,10 +240,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get updateAvailableTitle => 'BunPod just got better';
 
   @override
-  String get exploreTopCharts => 'Top Charts';
+  String get exploreTopCharts => 'Top charts';
 
   @override
-  String get exploreTopChartsIn => 'Top Charts in';
+  String get exploreTopChartsIn => 'Top charts in';
 
   @override
   String get exploreCategoryTechnology => 'Technology';
@@ -255,10 +255,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exploreCategoryComedy => 'Comedy';
 
   @override
-  String get exploreCategorySocietyCulture => 'Society & Culture';
+  String get exploreCategorySocietyCulture => 'Society & culture';
 
   @override
-  String get exploreCategoryTrueCrime => 'True Crime';
+  String get exploreCategoryTrueCrime => 'True crime';
 
   @override
   String get exploreCategoryHistory => 'History';
@@ -273,10 +273,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exploreCategoryEducation => 'Education';
 
   @override
-  String get exploreCategoryHealthFitness => 'Health & Fitness';
+  String get exploreCategoryHealthFitness => 'Health & fitness';
 
   @override
-  String get exploreCategoryReligionSpirituality => 'Religion & Spirituality';
+  String get exploreCategoryReligionSpirituality => 'Religion & spirituality';
 
   @override
   String get exploreCategoryFiction => 'Fiction';
@@ -291,13 +291,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exploreCategoryMusic => 'Music';
 
   @override
-  String get exploreCategoryTvFilm => 'TV & Film';
+  String get exploreCategoryTvFilm => 'TV & film';
 
   @override
   String get exploreCategoryLeisure => 'Leisure';
 
   @override
-  String get exploreCategoryKidsFamily => 'Kids & Family';
+  String get exploreCategoryKidsFamily => 'Kids & family';
 
   @override
   String get exploreCategoryGovernment => 'Government';
@@ -428,10 +428,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get menuReportIssue => 'Report an issue';
 
   @override
-  String get menuTerms => 'Terms of Service';
+  String get menuTerms => 'Terms of service';
 
   @override
-  String get menuPrivacy => 'Privacy Policy';
+  String get menuPrivacy => 'Privacy policy';
 
   @override
   String get menuMoveInTitle => 'Move in';
