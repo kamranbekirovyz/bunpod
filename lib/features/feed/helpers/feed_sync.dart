@@ -11,9 +11,19 @@ class FeedSync {
 
   EpisodesLocalData get _local => locator<EpisodesLocalData>();
 
-  Future<void> syncAll(List<Channel> channels, {bool force = false}) {
-    return mapWithLimit(channels, _concurrency, (channel) {
-      return sync(channel, force: force);
+  // onProgress gets how much of the list is done, from 0 to 1
+  Future<void> syncAll(
+    List<Channel> channels, {
+    bool force = false,
+    void Function(double progress)? onProgress,
+  }) {
+    int done = 0;
+
+    return mapWithLimit(channels, _concurrency, (channel) async {
+      await sync(channel, force: force);
+
+      done++;
+      onProgress?.call(done / channels.length);
     });
   }
 

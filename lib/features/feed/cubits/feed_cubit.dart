@@ -21,15 +21,22 @@ class FeedCubit extends Cubit<Map<int?, Feed>> {
 
   final _channelId = BehaviorSubject<int?>();
   final _syncing = BehaviorSubject<bool>.seeded(false);
+  final _progress = BehaviorSubject<double>.seeded(0);
 
   Stream<int?> get channelId$ => _channelId.stream;
   Stream<bool> get syncing$ => _syncing.stream;
+  Stream<double> get progress$ => _progress.stream;
 
   int? get channelId => _channelId.valueOrNull;
   bool get syncing => _syncing.value;
+  double get progress => _progress.value;
 
   void setSyncing(bool value) {
     _syncing.add(value);
+  }
+
+  void setProgress(double value) {
+    _progress.add(value);
   }
 
   void setChannelId(int? channelId) {
@@ -43,6 +50,7 @@ class FeedCubit extends Cubit<Map<int?, Feed>> {
     }
     _channelId.close();
     _syncing.close();
+    _progress.close();
     return super.close();
   }
 
@@ -122,9 +130,14 @@ class FeedCubit extends Cubit<Map<int?, Feed>> {
     // nothing followed yet, or feed looks empty after
     if (_channels?.isEmpty ?? true) return;
 
+    setProgress(0);
     setSyncing(true);
     try {
-      await locator<FeedSync>().syncAll(_channels ?? const [], force: force);
+      await locator<FeedSync>().syncAll(
+        _channels ?? const [],
+        force: force,
+        onProgress: setProgress,
+      );
     } finally {
       setSyncing(false);
     }
