@@ -95,7 +95,11 @@ class _TimeLeft extends StatelessWidget {
     final TextTheme tt = Theme.of(context).textTheme;
 
     return Text(
-      episode.played ? 'Played' : '${episode.remaining.remainingLabel} left',
+      episode.played
+          ? context.l10n.commonPlayed
+          : context.l10n.durationLeft(
+              episode.remaining.remainingLabel(context.l10n),
+            ),
       style: tt.labelMedium?.copyWith(
         color: scheme.onPrimary.withValues(alpha: 0.8),
         fontWeight: FontWeight.w600,

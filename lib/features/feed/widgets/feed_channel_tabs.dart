@@ -133,7 +133,7 @@ class _FeedChannelTabsState extends State<FeedChannelTabs>
     final List<_Tab> tabs = [
       _Tab(
         channel: null,
-        label: 'All',
+        label: context.l10n.feedAllTab,
         accent: cs.primary,
         onAccent: cs.onPrimary,
         icon: Icons.grid_view_rounded,

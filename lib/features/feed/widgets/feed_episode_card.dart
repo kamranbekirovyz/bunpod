@@ -211,7 +211,9 @@ class _EpisodeCardState extends State<_EpisodeCard>
     final Duration remaining = episode.remaining;
 
     return Text(
-      started ? '-${remaining.remainingLabel}' : remaining.remainingLabel,
+      started
+          ? '-${remaining.remainingLabel(context.l10n)}'
+          : remaining.remainingLabel(context.l10n),
       style: GoogleFonts.unbounded(
         color: fg,
         fontSize: 15,

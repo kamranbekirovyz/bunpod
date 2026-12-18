@@ -1,4 +1,5 @@
 import 'package:bunpod/bunpod.dart';
+import 'package:intl/intl.dart';
 
 /// One loaded feed, already grouped by date.
 class Feed {
@@ -23,12 +24,27 @@ class Feed {
 
 class FeedDateGroup {
   const FeedDateGroup({
-    required this.label,
+    required this.bucket,
     required this.episodes,
   });
 
-  final String label;
+  static const String today = 'today';
+  static const String yesterday = 'yesterday';
+
+  final String bucket;
   final List<Episode> episodes;
+
+  String label(AppLocalizations l10n) {
+    if (bucket == today) return l10n.feedToday;
+    if (bucket == yesterday) return l10n.feedYesterday;
+
+    final DateTime date = episodes.first.publishedAt ?? DateTime.now();
+
+    // LLLL is the month standing alone, some languages spell it differently
+    return date.year == DateTime.now().year
+        ? DateFormat.LLLL(l10n.localeName).format(date)
+        : DateFormat.yMMMM(l10n.localeName).format(date);
+  }
 
   static List<FeedDateGroup> group(List<Episode> episodes) {
     final Map<String, List<Episode>> groups = {};
@@ -38,8 +54,8 @@ class FeedDateGroup {
     }
 
     return [
-      for (final MapEntry(key: label, value: group) in groups.entries)
-        FeedDateGroup(label: label, episodes: group),
+      for (final MapEntry(key: bucket, value: group) in groups.entries)
+        FeedDateGroup(bucket: bucket, episodes: group),
     ];
   }
 }

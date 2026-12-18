@@ -25,7 +25,7 @@ class FeedDateGroupSliver extends StatelessWidget {
       slivers: [
         SliverToBoxAdapter(
           child: FeedSectionHeader(
-            label: group.label,
+            label: group.label(context.l10n),
             count: episodes.length,
             topPadding: first ? 16 : 32,
           ),

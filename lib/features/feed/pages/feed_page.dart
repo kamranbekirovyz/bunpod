@@ -64,7 +64,7 @@ class _FeedPageState extends State<FeedPage> {
                 ? LoadingIndicator()
                 : TextButton(
                     onPressed: _showOnboarding,
-                    child: const Text('Pick some shows'),
+                    child: Text(context.l10n.feedPickShows),
                   ),
           ),
         );

@@ -307,7 +307,7 @@ class _ChannelView extends StatelessWidget {
                     slivers: [
                       for (final (int i, FeedDateGroup group) in groups.indexed)
                         FeedDateGroupSliver(
-                          key: ValueKey<String>(group.label),
+                          key: ValueKey<String>(group.bucket),
                           group: group,
                           first: i == 0,
                           fromChannel: true,
@@ -631,7 +631,9 @@ class _SubscribeButtonState extends State<_SubscribeButton> {
                   ),
                   10.gap,
                   Text(
-                    widget.subscribed == true ? 'Subscribed' : 'Subscribe',
+                    widget.subscribed == true
+                        ? context.l10n.subscriptionsSubscribed
+                        : context.l10n.subscriptionsSubscribe,
                     style: tt.titleMedium?.copyWith(
                       color: fg,
                       fontWeight: .w700,

@@ -1,4 +1,5 @@
 import 'package:bunpod/bunpod.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 class Episode {
@@ -166,6 +167,7 @@ class Episode {
   double get progress =>
       total.inSeconds == 0 ? 0 : listened.inSeconds / total.inSeconds;
 
+  // what the feed groups by: today, yesterday, then one per month
   String get bucket {
     final DateTime date = publishedAt ?? DateTime.now();
     final DateTime now = DateTime.now();
@@ -175,52 +177,21 @@ class Episode {
       now.day,
     ).difference(DateTime(date.year, date.month, date.day)).inDays;
 
-    if (daysAgo <= 0) return 'Today';
-    if (daysAgo == 1) return 'Yesterday';
+    if (daysAgo <= 0) return FeedDateGroup.today;
+    if (daysAgo == 1) return FeedDateGroup.yesterday;
 
-    final String month = _fullMonths[date.month - 1];
-
-    return date.year == now.year ? month : '$month ${date.year}';
+    return '${date.year}-${date.month}';
   }
 
-  String get date {
+  String dateLabel(AppLocalizations l10n) {
     final DateTime date = publishedAt ?? DateTime.now();
-    final String short = '${_months[date.month - 1]} ${date.day}';
 
-    return date.year == DateTime.now().year ? short : '$short, ${date.year}';
+    return date.year == DateTime.now().year
+        ? DateFormat.MMMd(l10n.localeName).format(date)
+        : DateFormat.yMMMd(l10n.localeName).format(date);
   }
 
   ColorScheme scheme(BuildContext context) {
     return Channel.schemeOf(context, id: channelId, image: cover);
   }
 }
-
-const List<String> _fullMonths = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
-];
-
-const List<String> _months = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
-];
