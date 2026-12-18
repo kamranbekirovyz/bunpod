@@ -3,6 +3,20 @@ import 'package:bunpod/bunpod.dart';
 // version, then language. a release with no entry for the app's language
 // falls back to english
 const Map<String, Map<String, ChangelogRelease>> changelogEntries = {
+  '1.4.0': {
+    'en': ChangelogRelease(
+      changes: [
+        'BunPod now speaks Spanish. Pick your language in the menu',
+        'Lots of small touches, so everything feels smoother',
+      ],
+    ),
+    'es': ChangelogRelease(
+      changes: [
+        'BunPod ahora habla español. Elige tu idioma en el menú',
+        'Muchos pequeños detalles para que todo se sienta más fluido',
+      ],
+    ),
+  },
   '1.3.0': {
     'en': ChangelogRelease(
       changes: [
