@@ -187,23 +187,6 @@
   "@onboardingHeader": {
     "description": "Sits right above the name of the picked country"
   },
-  "welcomeTitle": "Podcasts, meet expression.",
-  "welcomeMessage": "Pick a few shows and press play.",
-  "welcomeLegal": "By continuing you agree to the <link>{terms}</link> and <link>{privacy}</link>.",
-  "@welcomeLegal": {
-    "description": "Keep the <link> tags, they make the words inside tappable",
-    "placeholders": {
-      "terms": {
-        "type": "String"
-      },
-      "privacy": {
-        "type": "String"
-      }
-    }
-  },
-  "welcomeLegalTerms": "Terms",
-  "welcomeLegalPrivacy": "Privacy Policy",
-  "welcomeButton": "Start listening",
   "subscriptionsTitle": "Subscriptions",
   "subscriptionsEmpty": "No subscriptions yet",
   "subscriptionsSubscribe": "Subscribe",

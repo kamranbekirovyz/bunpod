@@ -342,26 +342,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingHeader => 'Pick from top charts in';
 
   @override
-  String get welcomeTitle => 'Podcasts, meet expression.';
-
-  @override
-  String get welcomeMessage => 'Pick a few shows and press play.';
-
-  @override
-  String welcomeLegal(String terms, String privacy) {
-    return 'By continuing you agree to the <link>$terms</link> and <link>$privacy</link>.';
-  }
-
-  @override
-  String get welcomeLegalTerms => 'Terms';
-
-  @override
-  String get welcomeLegalPrivacy => 'Privacy Policy';
-
-  @override
-  String get welcomeButton => 'Start listening';
-
-  @override
   String get subscriptionsTitle => 'Subscriptions';
 
   @override

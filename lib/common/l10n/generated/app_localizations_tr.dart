@@ -341,26 +341,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get onboardingHeader => 'Üst sıralardan seç';
 
   @override
-  String get welcomeTitle => 'Podcast’ler, ifadeyle tanışın.';
-
-  @override
-  String get welcomeMessage => 'Birkaç program seç ve oynata bas.';
-
-  @override
-  String welcomeLegal(String terms, String privacy) {
-    return 'Devam ederek <link>$terms</link> ile <link>$privacy</link> metinlerini kabul etmiş olursun.';
-  }
-
-  @override
-  String get welcomeLegalTerms => 'Koşullar';
-
-  @override
-  String get welcomeLegalPrivacy => 'Gizlilik Politikası';
-
-  @override
-  String get welcomeButton => 'Dinlemeye başla';
-
-  @override
   String get subscriptionsTitle => 'Takip Edilenler';
 
   @override

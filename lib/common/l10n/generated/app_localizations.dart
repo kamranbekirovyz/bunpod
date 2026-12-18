@@ -664,42 +664,6 @@ abstract class AppLocalizations {
   /// **'Pick from top charts in'**
   String get onboardingHeader;
 
-  /// No description provided for @welcomeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Podcasts, meet expression.'**
-  String get welcomeTitle;
-
-  /// No description provided for @welcomeMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick a few shows and press play.'**
-  String get welcomeMessage;
-
-  /// Keep the <link> tags, they make the words inside tappable
-  ///
-  /// In en, this message translates to:
-  /// **'By continuing you agree to the <link>{terms}</link> and <link>{privacy}</link>.'**
-  String welcomeLegal(String terms, String privacy);
-
-  /// No description provided for @welcomeLegalTerms.
-  ///
-  /// In en, this message translates to:
-  /// **'Terms'**
-  String get welcomeLegalTerms;
-
-  /// No description provided for @welcomeLegalPrivacy.
-  ///
-  /// In en, this message translates to:
-  /// **'Privacy Policy'**
-  String get welcomeLegalPrivacy;
-
-  /// No description provided for @welcomeButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Start listening'**
-  String get welcomeButton;
-
   /// No description provided for @subscriptionsTitle.
   ///
   /// In en, this message translates to:
