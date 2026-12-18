@@ -16,6 +16,7 @@ const Set<String> _short = {'HK', 'MO', 'MM'};
 const Set<String> _variant = {'CD', 'CG'};
 const Map<String, Set<String>> _variantIn = {
   'es': {'CI'},
+  'tr': {'CI'},
 };
 
 Future<void> main() async {
