@@ -1,9 +1,9 @@
 import 'package:bunpod/bunpod.dart';
-import 'package:material_ui/material_ui.dart' hide MaterialShapes, MaterialShapeBorder, RoundedPolygon, CornerRounding;
+import 'package:material_ui/material_ui.dart'
+    hide MaterialShapes, MaterialShapeBorder, RoundedPolygon, CornerRounding;
 import 'package:google_fonts/google_fonts.dart';
 import 'package:expressive_shapes/expressive_shapes.dart';
 
-/// "Crafted by {bun} Kamran Bekirov" footer; opens the [DeveloperSheet].
 class DeveloperSignature extends StatelessWidget {
   const DeveloperSignature({super.key});
 
