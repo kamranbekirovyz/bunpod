@@ -443,22 +443,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get menuCraftedBy => 'Crafted by';
 
   @override
-  String get developerPitch =>
-      'Want your app built with this much care? Let\'s work together.';
+  String get developerPitch => 'I build Flutter apps with this much care.';
 
   @override
   String get developerFollowOnX => 'Follow on X';
 
   @override
-  String get developerPortfolio => 'Check my works';
+  String get developerPortfolio => 'See my work';
 
   @override
-  String get developerCopyEmail => 'Copy my email';
+  String get developerEmailCopied => 'Copied';
 
   @override
-  String developerEmailCopied(String email) {
-    return '$email copied';
-  }
+  String get developerRole => 'Flutter developer';
 
   @override
   String get addLinkTitle => 'Add by link';

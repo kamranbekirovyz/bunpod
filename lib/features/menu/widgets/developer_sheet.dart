@@ -1,12 +1,9 @@
 import 'package:bunpod/bunpod.dart';
 import 'package:expressive_sheet/expressive_sheet.dart';
-import 'package:expressive_snack/expressive_snack.dart';
 import 'package:material_ui/material_ui.dart'
     hide MaterialShapes, MaterialShapeBorder, RoundedPolygon, CornerRounding;
-import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:expressive_shapes/expressive_shapes.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class DeveloperSheet extends StatelessWidget {
   const DeveloperSheet({super.key});
@@ -19,6 +16,12 @@ class DeveloperSheet extends StatelessWidget {
       },
     );
   }
+
+  // outer corners sit concentric with the sheet's, inner ones stay tight so
+  // the email and the two links read as one block
+  static const Radius _outer = .circular(28);
+  static const Radius _inner = .circular(8);
+  static const double _gap = 2;
 
   @override
   Widget build(BuildContext context) {
@@ -34,17 +37,18 @@ class DeveloperSheet extends StatelessWidget {
         child: Material(
           color: cs.surfaceContainerHigh,
           shape: RoundedRectangleBorder(
-            // Concentric with the 28-radius buttons behind 24 padding.
             borderRadius: .circular(52),
           ),
-          clipBehavior: Clip.antiAlias,
+          clipBehavior: .antiAlias,
           child: Padding(
             padding: const .all(24),
             child: Column(
               mainAxisSize: .min,
               crossAxisAlignment: .stretch,
               children: [
-                Center(
+                8.gap,
+                Align(
+                  alignment: .centerLeft,
                   child: ClipPath(
                     clipper: ShapeBorderClipper(
                       shape: MaterialShapeBorder(
@@ -52,85 +56,77 @@ class DeveloperSheet extends StatelessWidget {
                       ),
                     ),
                     child: SizedBox(
-                      width: 80,
-                      height: 80,
+                      width: 96,
+                      height: 96,
                       child: SmoothImage(
                         url: AppValues.makerImageUrl,
                       ),
                     ),
                   ),
                 ),
-                16.gap,
+                24.gap,
+                Text(
+                  context.l10n.developerRole.toUpperCase(),
+                  style: GoogleFonts.googleSansCode(
+                    textStyle: tt.labelMedium,
+                    fontWeight: .w700,
+                    letterSpacing: 1.4,
+                    color: cs.primary,
+                  ),
+                ),
+                6.gap,
                 Text(
                   AppValues.makerName,
-                  textAlign: TextAlign.center,
-                  style: GoogleFonts.googleSansCode(
-                    textStyle: tt.titleLarge,
+                  style: GoogleFonts.unbounded(
+                    textStyle: tt.headlineSmall,
                     fontWeight: .w700,
+                    letterSpacing: -0.6,
+                    color: cs.onSurface,
                   ),
                 ),
-                16.gap,
-                Padding(
-                  padding: const .symmetric(horizontal: 8),
-                  child: Text(
-                    context.l10n.developerPitch,
-                    textAlign: .center,
-                    style: tt.bodyMedium?.copyWith(
-                      color: cs.onSurfaceVariant,
-                    ),
+                12.gap,
+                Text(
+                  context.l10n.developerPitch,
+                  style: tt.titleMedium?.copyWith(
+                    height: 1.35,
+                    fontWeight: .w400,
+                    color: cs.onSurfaceVariant,
                   ),
                 ),
-                24.gap,
-                SizedBox(
-                  height: 56,
-                  child: FilledButton.icon(
-                    style: FilledButton.styleFrom(textStyle: tt.titleMedium),
-                    onPressed: () {
-                      launchUrl(
-                        Uri.parse(AppValues.makerXUrl),
-                        mode: LaunchMode.externalApplication,
-                      );
-                    },
-                    icon: const Icon(Icons.alternate_email_rounded),
-                    label: Text(context.l10n.developerFollowOnX),
-                  ),
+                28.gap,
+                const DeveloperEmail(
+                  borderRadius: .vertical(top: _outer, bottom: _inner),
                 ),
-                8.gap,
-                SizedBox(
-                  height: 56,
-                  child: FilledButton.tonalIcon(
-                    style: FilledButton.styleFrom(textStyle: tt.titleMedium),
-                    onPressed: () {
-                      launchUrl(
-                        Uri.parse(AppValues.makerPortfolioUrl),
-                        mode: LaunchMode.externalApplication,
-                      );
-                    },
-                    icon: const Icon(Icons.language_rounded),
-                    label: Text(context.l10n.developerPortfolio),
-                  ),
-                ),
-                8.gap,
-                SizedBox(
-                  height: 56,
-                  child: FilledButton.tonalIcon(
-                    style: FilledButton.styleFrom(textStyle: tt.titleMedium),
-                    onPressed: () {
-                      Clipboard.setData(
-                        ClipboardData(text: AppValues.makerEmail),
-                      );
-                      Navigator.of(context).pop();
-                      showExpressiveSnack(
-                        context: context,
-                        message: context.l10n.developerEmailCopied(
-                          AppValues.makerEmail,
+                _gap.gap,
+                Row(
+                  children: [
+                    Expanded(
+                      child: DeveloperLinkButton(
+                        label: context.l10n.developerPortfolio,
+                        url: AppValues.makerPortfolioUrl,
+                        prominent: true,
+                        borderRadius: const .only(
+                          topLeft: _inner,
+                          topRight: _inner,
+                          bottomLeft: _outer,
+                          bottomRight: _inner,
                         ),
-                        icon: Icons.copy_rounded,
-                      );
-                    },
-                    icon: const Icon(Icons.copy_rounded),
-                    label: Text(context.l10n.developerCopyEmail),
-                  ),
+                      ),
+                    ),
+                    _gap.gap,
+                    Expanded(
+                      child: DeveloperLinkButton(
+                        label: context.l10n.developerFollowOnX,
+                        url: AppValues.makerXUrl,
+                        borderRadius: const .only(
+                          topLeft: _inner,
+                          topRight: _inner,
+                          bottomLeft: _inner,
+                          bottomRight: _outer,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),

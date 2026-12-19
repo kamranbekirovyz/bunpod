@@ -857,7 +857,7 @@ abstract class AppLocalizations {
   /// No description provided for @developerPitch.
   ///
   /// In en, this message translates to:
-  /// **'Want your app built with this much care? Let\'s work together.'**
+  /// **'I build Flutter apps with this much care.'**
   String get developerPitch;
 
   /// No description provided for @developerFollowOnX.
@@ -869,20 +869,20 @@ abstract class AppLocalizations {
   /// No description provided for @developerPortfolio.
   ///
   /// In en, this message translates to:
-  /// **'Check my works'**
+  /// **'See my work'**
   String get developerPortfolio;
-
-  /// No description provided for @developerCopyEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy my email'**
-  String get developerCopyEmail;
 
   /// No description provided for @developerEmailCopied.
   ///
   /// In en, this message translates to:
-  /// **'{email} copied'**
-  String developerEmailCopied(String email);
+  /// **'Copied'**
+  String get developerEmailCopied;
+
+  /// No description provided for @developerRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Flutter developer'**
+  String get developerRole;
 
   /// No description provided for @addLinkTitle.
   ///

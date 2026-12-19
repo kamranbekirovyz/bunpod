@@ -236,18 +236,11 @@
   "@menuCraftedBy": {
     "description": "The maker's name comes right after it"
   },
-  "developerPitch": "Want your app built with this much care? Let's work together.",
+  "developerPitch": "I build Flutter apps with this much care.",
   "developerFollowOnX": "Follow on X",
-  "developerPortfolio": "Check my works",
-  "developerCopyEmail": "Copy my email",
-  "developerEmailCopied": "{email} copied",
-  "@developerEmailCopied": {
-    "placeholders": {
-      "email": {
-        "type": "String"
-      }
-    }
-  },
+  "developerPortfolio": "See my work",
+  "developerEmailCopied": "Copied",
+  "developerRole": "Flutter developer",
   "addLinkTitle": "Add by link",
   "addLinkMessage": "Got an RSS link? Paste it here.\nWorks for private shows too.",
   "addLinkButton": "Add show",

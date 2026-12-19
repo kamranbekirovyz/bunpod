@@ -447,22 +447,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get menuCraftedBy => 'Hecho por';
 
   @override
-  String get developerPitch =>
-      '¿Quieres que tu app se haga con este cuidado? Trabajemos juntos.';
+  String get developerPitch => 'Hago apps en Flutter con este cuidado.';
 
   @override
   String get developerFollowOnX => 'Seguir en X';
 
   @override
-  String get developerPortfolio => 'Ver mis trabajos';
+  String get developerPortfolio => 'Ver mi trabajo';
 
   @override
-  String get developerCopyEmail => 'Copiar mi correo';
+  String get developerEmailCopied => 'Copiado';
 
   @override
-  String developerEmailCopied(String email) {
-    return '$email copiado';
-  }
+  String get developerRole => 'Desarrollador Flutter';
 
   @override
   String get addLinkTitle => 'Añadir por enlace';
