@@ -9,7 +9,10 @@ import 'package:material_ui/material_ui.dart'
 import 'package:motor/motor.dart';
 
 class ChangelogSheet extends StatelessWidget {
-  const ChangelogSheet({super.key, required this.changelog});
+  const ChangelogSheet({
+    super.key,
+    required this.changelog,
+  });
 
   final Changelog changelog;
 
@@ -33,7 +36,7 @@ class ChangelogSheet extends StatelessWidget {
   static const Duration _rowStagger = Duration(milliseconds: 70);
 
   // list scrolls behind button and signature
-  static const double _footerHeight = 148;
+  static const double _footerHeight = 96;
 
   @override
   Widget build(BuildContext context) {
@@ -145,27 +148,17 @@ class ChangelogSheet extends StatelessWidget {
                             left: 0,
                             right: 0,
                             bottom: 0,
-                            child: Column(
-                              mainAxisSize: .min,
-                              crossAxisAlignment: .stretch,
-                              children: [
-                                ExpressiveActionButton(
-                                  label: context.l10n.changelogDismissButton,
-                                  background: cs.primary,
-                                  foreground: cs.onPrimary,
-                                  onTap: () {
-                                    locator<ChangelogCubit>().dismiss();
+                            child: ExpressiveActionButton(
+                              label: context.l10n.changelogDismissButton,
+                              background: cs.primary,
+                              foreground: cs.onPrimary,
+                              onTap: () {
+                                locator<ChangelogCubit>().dismiss();
 
-                                    Navigator.of(context).pop();
+                                Navigator.of(context).pop();
 
-                                    HapticsHelper.light();
-                                  },
-                                ),
-                                8.gap,
-                                const Center(
-                                  child: DeveloperSignature(),
-                                ),
-                              ],
+                                HapticsHelper.light();
+                              },
                             ),
                           ),
                         ],
@@ -183,7 +176,9 @@ class ChangelogSheet extends StatelessWidget {
 }
 
 class _VersionPill extends StatelessWidget {
-  const _VersionPill({required this.version});
+  const _VersionPill({
+    required this.version,
+  });
 
   final String version;
 
@@ -287,7 +282,10 @@ class _ChangeRow extends StatelessWidget {
 }
 
 class _RiseIn extends StatefulWidget {
-  const _RiseIn({required this.delay, required this.child});
+  const _RiseIn({
+    required this.delay,
+    required this.child,
+  });
 
   final Duration delay;
   final Widget child;
