@@ -122,26 +122,27 @@ class ChangelogSheet extends StatelessWidget {
                             edge: .bottomCenter,
                             inset: 24,
                             height: 120,
-                            child: ListView.separated(
-                              shrinkWrap: true,
+                            // not a lazy list: every row is built up front, so
+                            // each rises in once and is there when scrolled to
+                            child: SingleChildScrollView(
                               padding: const .only(bottom: _footerHeight),
-                              itemCount: changes.length,
-
-                              itemBuilder: (context, index) {
-                                final String change = changes.elementAt(index);
-
-                                return _RiseIn(
-                                  delay: _firstRowDelay + _rowStagger * index,
-                                  child: _ChangeRow(
-                                    index: index,
-                                    total: changes.length,
-                                    text: change,
-                                  ),
-                                );
-                              },
-                              separatorBuilder: (_, _) {
-                                return MenuSection.tileGap.gap;
-                              },
+                              child: Column(
+                                crossAxisAlignment: .stretch,
+                                spacing: MenuSection.tileGap,
+                                children: [
+                                  for (final (int index, String change)
+                                      in changes.indexed)
+                                    _RiseIn(
+                                      delay:
+                                          _firstRowDelay + _rowStagger * index,
+                                      child: _ChangeRow(
+                                        index: index,
+                                        total: changes.length,
+                                        text: change,
+                                      ),
+                                    ),
+                                ],
+                              ),
                             ),
                           ),
                           Positioned(
